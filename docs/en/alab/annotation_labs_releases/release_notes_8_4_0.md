@@ -435,7 +435,7 @@ The enhanced search functionality allows users to search directly for the output
 
 This functionality is available on both the **Online Models** and **Local Models** pages, simplifying model discovery across the available model catalog and locally available resources.
 
-![Model discovery using prediction label search](/assets/images/annotation_lab/8.4.0/Model_Label_Search.png)
+![Model discovery using prediction label search](/assets/images/annotation_lab/8.4.0/Model_Label_Search.gif)
 
 *<center>The enhanced Models Hub search allows users to discover models based on their prediction labels, classes, assertion statuses, and relations.</center>*
 
