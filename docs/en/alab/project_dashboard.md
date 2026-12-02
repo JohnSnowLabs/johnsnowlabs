@@ -6,26 +6,36 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Dashboard
 permalink: /docs/en/alab/project_dashboard
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-11"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
   nav: annotation-lab
 ---
 
-When logging in to the Generative AI Lab, the user sees the main `Projects Dashboard`. For each project, details like description, task counts, assigned groups, team members, etc. are available on the main dashboard so users can quickly identify the projects they need to work on, without navigating to the `Project Details` page.
+When logging in to the Generative AI Lab, the user sees the main `Projects` dashboard. Each project is shown as a card with its name, project type (for example *Text Project*, *De-id Project*, *DICOM Project*), description, team members, number of tasks, creation date and any assigned group, so users can quickly identify the projects they need to work on without opening the project. The actions menu (**⋮**) on each card gives quick access to project-level operations.
 
-Projects can be filtered based on the creator: **My Projects**, created by the current user or **Shared With Me**, created by other users and shared with the current one.
-**All Projects** option combines the list of the projects created by the current user and those shared by others.
+The toolbar at the top of the dashboard holds the **Search Projects** box, the **Filters** and **Sort** menus, and the **Assign Groups**, **Import** and **New Project** buttons.
 
-![Dashboard](/assets/images/annotation_lab/4.1.0/dashboardShared.png "lit_shadow")
+### Filter projects
 
-The list of projects can be sorted according to the name of the project. Also, projects can be sorted in ascending or descending order according to the creation date.
+Click **Filters** to narrow the list of projects:
 
-![Dashboard](/assets/images/annotation_lab/4.1.0/dashboardSort.png "lit_shadow")
+- **Groups** shows only the projects assigned to the selected group.
+- **Projects** filters projects by owner: **All Projects** (projects created by the current user plus those shared with them), **My Projects** (created by the current user) or **Shared With Me** (created by other users and shared with the current user). The number of matching projects is shown next to each option.
 
-The filters associated with the `Projects Dashboard` are clear, simple, and precise to make the users more productive and efficient while working with a large number of projects.
+![Projects dashboard Filters menu](/assets/images/annotation_lab/new_ui/dashboard/dashboard_filters.png "lit_shadow")
 
-![DashboardFilterGIF](https://user-images.githubusercontent.com/46840490/193030380-df251a49-07fa-48a6-85b0-ce342c1fcb65.gif "lit_shadow")
+### Sort projects
 
-Searching features are also available and help users identify projects based on their name.
+Click **Sort** to order the projects **By Date** or **By Project Name**. When sorting by date, click the order toggle (for example **Oldest First**) to switch between ascending and descending order. A dot on the **Sort** button indicates that a custom sort order is applied.
+
+![Projects dashboard Sort menu](/assets/images/annotation_lab/new_ui/dashboard/dashboard_sort.png "lit_shadow")
+
+### Search projects
+
+Type in **Search Projects** to find projects by name. Search works together with the selected filters and sort order, which keeps the dashboard efficient even when working with a large number of projects.
+
+![Filtering and searching projects on the dashboard](/assets/images/annotation_lab/new_ui/dashboard/dashboard_filter_search.gif "lit_shadow")
+
+Use the **Show** selector at the bottom of the page to change how many projects are displayed per page, and the page navigation to move between pages.

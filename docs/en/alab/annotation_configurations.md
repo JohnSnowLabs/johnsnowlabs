@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Configurations
 permalink: /docs/en/alab/annotation_configurations
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -52,7 +52,12 @@ When predictions are available for a task, Annotator can accept the predictions 
 
 ## Labeling editor Settings
 
-The labeling editor offers some configurable features. For example, you can modify the editor's layout, show or hide predictions, annotations, or the confidence panel, show or hide various controls and information. It is also possible to keep a label selected after creating a region, display labels on bounding boxes, polygons and other regions while labeling, and show line numbers for text labeling. 
+The labeling editor offers some configurable features. For example, you can modify the editor's layout, show or hide predictions, annotations, or the confidence panel, show or hide various controls and information. It is also possible to keep a label selected after creating a region, display labels on bounding boxes, polygons and other regions while labeling, and show line numbers for text labeling.
+
+To open the labeling editor settings, click the gear icon in the toolbar of the labeling page. The **Settings** dialog groups the options in the **General**, **Visual NER**, **Hotkeys**, **Layout** and **Section Definition** tabs. The options described below are in the **General** tab.
+
+![Labeling editor settings](/assets/images/annotation_lab/new_ui/annotation_configurations/labeling_settings.png "lit_shadow")
+
 
 </div><div class="h3-box" markdown="1">
 
@@ -66,9 +71,7 @@ This option enables/disable the hotkeys assigned to taxonomy labels to use the h
 
 This option shows/hides the hotkey and tooltip on the taxonomy label and the control buttons. _Enable labeling hotkeys_ must be enabled for this option to work.
 
-![Show hotkey tooltips](/assets/images/annotation_lab/4.1.0/toggle_show_hotkey_tooltips.png "lit_shadow")
-
-![Show hotkey tooltips](/assets/images/annotation_lab/4.1.0/show_hotkey_tooltips.png "lit_shadow")
+![Hotkeys shown on the labels and buttons](/assets/images/annotation_lab/new_ui/annotation/labeling_page.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 
@@ -76,7 +79,7 @@ This option shows/hides the hotkey and tooltip on the taxonomy label and the con
 
 When you enable this option, the labels assigned to each annotated region are displayed on the respective region.
 
-![Show labels inside the regions](/assets/images/annotation_lab/4.1.0/show_labels_inside_regions.png "lit_shadow")
+![Show labels inside the regions](/assets/images/annotation_lab/new_ui/annotation/regions_view.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 
@@ -84,13 +87,9 @@ When you enable this option, the labels assigned to each annotated region are di
 
 This option helps users quickly annotate sequences of the same label by keeping the label selected after the annotation of a region.
 
-With the option unchecked:
+With the option unchecked, the label is deselected after each annotation and must be selected again before annotating the next chunk. With the option checked, the label stays selected, so you can annotate several chunks in a row:
 
-![Keep label selected after creating a region](/assets/images/annotation_lab/4.1.0/keep_label_selected_off-min.gif "lit_shadow")
-
-With the option checked:
-
-![Keep label selected after creating a region](/assets/images/annotation_lab/4.1.0/keep_label_selected_on-min.gif "lit_shadow")
+![Keep label selected after creating a region](/assets/images/annotation_lab/new_ui/annotation_configurations/keep_label_selected_on.gif "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 
@@ -106,7 +105,7 @@ This option keeps the annotated region selected after annotation. In this way, i
 
 This option adds line numbers to the text content to annotate in the labeling editor.
 
-![Show line numbers for Text](/assets/images/annotation_lab/4.1.0/toggle_line_number.png "lit_shadow")
+![Show line numbers for Text](/assets/images/annotation_lab/new_ui/annotation/labeling_page.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 
@@ -236,9 +235,9 @@ we'll obtain the output illustrated below:
 Generative AI Lab provides an enhanced **Comments** feature on the labeling page, enabling users to add, update, and delete comments directly within annotation tasks.  
 This capability improves communication between team members, streamlines collaboration, and boosts overall annotation efficiency.  
 
-To use this feature, open the **burger menu** at the top-right corner of the labeling page and choose the **Comments** option from the dropdown to manage task-level discussions.
+To use this feature, click the comments icon (speech bubble) in the toolbar of the labeling page. Type the comment and click **Add**; use the icons next to a comment to edit or delete it.
 
-![Comments on the Labeling Page](/assets/images/annotation_lab/4.10.0/2-min.gif)
+![Comments on the Labeling Page](/assets/images/annotation_lab/new_ui/tasks/task_comments.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 
@@ -247,11 +246,9 @@ To use this feature, open the **burger menu** at the top-right corner of the lab
 Generative AI Lab includes an enhanced **Tags** feature on the labeling page, allowing users to create, attach, and delete tags directly while annotating.  
 This feature improves organization and productivity by streamlining task management, making it easier to classify and monitor labeled data.  
 
-The tags option is available from the **burger menu** at the top-right corner of the labeling page.  
-From the dropdown, select **Assign Tags** to manage task tagging.
+Click the tag icon in the toolbar of the labeling page to open the **Assign Tags** popover. Select one or more tags from the list (use the search box to find a tag, or **Add New Tag** to create one) and click **Done**. Click the **×** on a tag to remove it from the task.
 
-
-![Tags from the Labeling Screen](/assets/images/annotation_lab/4.10.0/3-min.gif)
+![Tags from the Labeling Screen](/assets/images/annotation_lab/new_ui/annotation_configurations/labeling_assign_tags.png "lit_shadow")
 
 Once the users select the tag/tags, they will be displayed against the tasks on the tasks page.
 
@@ -268,13 +265,13 @@ Label configuration editor and <es>Preview Window</es> covers 50/50 part of the 
 ## Switch Role
 
 For users with multiple roles (_Annotator_, _Reviewer_, or _Manager_), the labeling page can display role-specific views to simplify the interface.  
-The **Switch Role** filter, located in the top-right corner of the labeling page, allows users to change their active role and instantly adjust the workspace accordingly.  
+The **Annotator** / **Reviewer** / **Manager** switch, located in the top-right corner of the labeling page, allows users to change their active role and instantly adjust the workspace accordingly.  
 
 Selecting the **Annotator** option focuses the view on annotation tasks, while choosing **Reviewer** or **Manager** displays the appropriate tools and controls for those roles.  
 The selected view preference is automatically saved and persists across sessions.
 
 
-![Switch Role](/assets/images/annotation_lab/4.1.0/switch_role.png "lit_shadow")
+![Switch Role](/assets/images/annotation_lab/new_ui/annotation/labeling_page.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 

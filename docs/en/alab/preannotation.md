@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Pre-Annotation
 permalink: /docs/en/alab/preannotation
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -38,17 +38,19 @@ A dialog will appear displaying information about the currently deployed model s
 
 This information is important, especially when multiple users are training and deploying models simultaneously. Always review the list of deployed models and their corresponding labels before starting pre-annotation to ensure alignment with your project configuration.
 
-If needed, users can deploy models defined in the current project (based on its Labeling Config) by clicking **Deploy**. Once deployment completes, pre-annotation can be triggered immediately.
+If needed, users can deploy models defined in the current project (based on its Labeling Config) by selecting **Deploy a New Server** in the **Pre-Annotate** dialog and clicking **Deploy**. Once deployment completes, pre-annotation can be triggered immediately.
 
-<img class="image image__shadow image__align--center" src="/assets/images/annotation_lab/4.1.0/preannotate_dialog.png" style="width:40%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/preannotation/preannotate_dialog.png" style="width:100%;"/>
 
 ### Selecting Pre-Annotation Servers
 
 Generative AI Lab supports multiple pre-annotation servers, enabling parallel annotation across different projects or configurations.  
-When clicking **Pre-Annotate**, the dialog lists all available servers. <es>Project Owners</es> or <es>Managers</es> can select the desired server, and details of its deployed configuration are shown for verification before proceeding.
+When clicking **Pre-Annotate**, select **Use an Existing Server** to list all available servers in the **Server Selection** dropdown. <es>Project Owners</es> or <es>Managers</es> can select the desired server, and details of its deployed configuration are shown for verification before proceeding.
 
 If no pre-annotation server currently exists for the project, the dialog provides an option to **deploy a new server** using the active labeling configuration.  
-If sufficient resources and licensing are available, the deployment begins automatically and pre-annotation starts once the server is ready.  
+If sufficient resources and licensing are available, the deployment begins automatically and pre-annotation starts once the server is ready. While the server is being deployed, a **Deploying new pre-annotation server** message is shown on the Tasks page; you will be notified once the deployment is finished.
+
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/preannotation/preannotation_server_deploying.png" style="width:100%;"/>  
 If resources are unavailable, users can delete older or idle servers from the **Clusters** page under **Settings** to free capacity.
 
 ![preannotation_dialog](https://user-images.githubusercontent.com/26042994/161700555-1a46ef82-1ed4-41b8-b518-9c97767b1469.gif)

@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Annotations Export
 permalink: /docs/en/alab/export
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -28,7 +28,7 @@ pre {
 }
 </style>
 
-Annotations can be exported in various format for storage and later use. You can export the annotations applied to the tasks of any project by going to the <bl>Tasks</bl> page and clicking on the `Export` button on the top-right corner of this page. You will be navigated to the Export page and from there you can select the format and configure the export options to export the annotations to a file/s.
+Annotations can be exported in various format for storage and later use. You can export the annotations applied to the tasks of any project by going to the <bl>Tasks</bl> page and clicking on the export icon in the toolbar of this page. You will be navigated to the Export page and from there you can select the format and configure the export options to export the annotations to a file/s.
 
 ## Supported Formats for Text Projects
 
@@ -1987,7 +1987,7 @@ Below is a sample format:
 
 ## Export Options
 
-![add-filter-for-export](/assets/images/annotation_lab/4.10.0/4.gif)
+![Export page](/assets/images/annotation_lab/new_ui/export/export_page.png "lit_shadow")
 
 **Filter Exported Annotations by Task**
 
@@ -1995,12 +1995,17 @@ This filter allows users to select annotations based on the task (NER, Classific
 
 **Select Annotations to Include In the Export**
 
-This filter can be used to select available labels, classes, assertion labels, or relations.
-![add-filter-for-export](/assets/images/annotation_lab/4.10.0/4.gif)
+This filter can be used to select available labels, classes, assertion labels, or relations. It is displayed once a task type is selected in **Filter Exported Annotations by Task**.
 
 **Tags**
 
 Only allow export of tasks having the specified tags.
+
+**Filter by Annotators**
+
+Click the **+** button under **Filter by Annotators** to open the list of annotators of the project, with the number of completions of each one. Select the annotators whose completions should be exported and click **Add**.
+
+![Filter by Annotators](/assets/images/annotation_lab/new_ui/export/export_filter_annotators.png "lit_shadow")
 
 **Only Ground Truth**
 
@@ -2011,6 +2016,10 @@ If this option is enabled then only the tasks having ground truth in the complet
 You can choose whether to include tasks that have no completions in the export.  
 Enable **Exclude tasks without Completions** on the Export page to export only tasks that contain at least one completion (useful when you don’t want empty tasks in downstream workflows).  
 Leave it unchecked to include all tasks—completed and empty—such as when cloning or archiving full projects.
+
+**Exclude tasks without Predictions**
+
+Enable this option to export only the tasks that have at least one prediction.
 
 
 
@@ -2027,7 +2036,9 @@ S3 credentials can be entered manually and securely saved for future use.
 > **Note:** When running on an **AWS EC2 instance** with an attached **IAM role**, Generative AI Lab automatically uses that role’s permissions for S3 exports—no manual AWS keys are required.
 
 
-![exports3](/assets/images/annotation_lab/5.2.2/2.gif)
+Clicking **EXPORT** on the Export page opens the **Export Task** dialog with the **Local Export** and **Cloud Export** tabs. On the **Cloud Export** tab, choose **AWS S3** or **Azure BLOB** and fill in the connection details.
+
+![Export Task dialog](/assets/images/annotation_lab/new_ui/export/export_cloud.gif "lit_shadow")
 
 ### Seamless Task Export to Azure Blob Storage:
 
@@ -2035,42 +2046,42 @@ Exporting projects to Azure Blob storage is now an equally streamlined process:
 
 - **Access Export Page:** Navigate to the "Export Tasks" page within the Generative AI Lab platform.
 - **Specify the Tasks to Export:** Use the filter on the page to select the tasks you want to export as well as the target format and click the Export button.
-- **Select Cloud Export Option:** Navigate to the "Cloud Export" tab on the pop-up and select "Azure BLOB" from the available cloud storage options.
-- **Enter Azure Credentials:** Provide the Azure connection details: Azure Container Name, Azure Account Name, and Azure Account Secret Key.
+- **Select Cloud Export Option:** Navigate to the **Cloud Export** tab on the **Export Task** dialog and select **Azure BLOB**.
+- **Enter Azure Credentials:** Provide the Azure connection details: **Account Name**, **Account Key** and **Container Name**.
 - **Optionally Save Credentials:** Save the credentials for future use to expedite subsequent exports to Azure Blob storage.
 - **Initiate Export Process:** Click the "Export" button to seamlessly transfer the selected project tasks into the specified Azure Blob container, ensuring effortless data backup and management.
 
 This integration with Azure Blob storage empowers Generative AI Lab users to manage tasks with unparalleled efficiency and flexibility. By leveraging the power of Azure, users can seamlessly import and export tasks, streamline data handling processes, and enhance their overall Generative AI Lab experience.
 
-![1](/assets/images/annotation_lab/5.8.0/11.gif)
+
 
 **Steps to export a project to S3:**
-- Navigate to "Projects"
-- Choose the desired project and Click "Export Project"
-- Select "Cloud Export"
-- Click "AWS S3"
-- Input S3 Access Key and S3 Secret Key 
-- Specify the S3 path for export (e.g., s3://bucket/folder/)
-- Optionally, provide Session Token for MFA Account
-- You click on Save Credentils as well for the future use
-- Optionally, save credentials for future use
-- Click "EXPORT"
+- Navigate to **Projects**
+- Open the menu (⋮) of the desired project card and click **Export Project**
+- Select the **Cloud Export** tab
+- Select **AWS S3**
+- Specify the **S3 Path** for export (e.g., s3://bucket/folder/)
+- Input the **S3 Access Key** and **S3 Secret Key**
+- Optionally, provide a **Session Token** for MFA accounts
+- Optionally, check **Save Credentials** for future use
+- Click **Export**
 
 > **Note:**  
 > When exporting projects to **AWS S3**, if Generative AI Lab is running on an **AWS EC2 instance** with an attached **IAM role**, the platform can automatically use that role’s credentials for authentication.  
 > In this case, you do **not** need to manually enter or store AWS Access or Secret Keys—the system securely uses the IAM role permissions assigned to the instance to perform the export operation.
 
-![s3_export](/assets/images/annotation_lab/5.9.0/17.gif)
+![Export project to S3](/assets/images/annotation_lab/new_ui/export/export_project_s3.png "lit_shadow")
 
 **Steps to export a project to Azure Blob:**
-- Navigate to "Projects"
-- Select the project and Click "Export Project"
-- Choose "Cloud Export"
-- Select "Azure Blob"
-- Enter Account Name, Account Key, and Container Name
-- Optionally, save credentials for future use
-- Click "EXPORT"
-![azure_export](/assets/images/annotation_lab/5.9.0/18.gif)
+- Navigate to **Projects**
+- Open the menu (⋮) of the project card and click **Export Project**
+- Select the **Cloud Export** tab
+- Select **Azure BLOB**
+- Enter the **Account Name**, **Account Key** and **Container Name**
+- Optionally, check **Save Credentials** for future use
+- Click **Export**
+
+![Export project to Azure Blob](/assets/images/annotation_lab/new_ui/export/export_project_azure.png "lit_shadow")
 
 ## Improved HIPAA Compliance with Restricted Local Exports
 
@@ -2081,7 +2092,9 @@ This ensures sensitive information remains protected while still allowing flexib
 
 **Disable Local Export:**
 
-System administrators can now manage export settings from the system settings page. By enabling the "Disable Local Export" option, the export to a local workstation for all projects is turned off.
+System administrators can manage export settings from **Settings > System Settings**, on the **General** tab, under **Manage Project & Task Import/Export (Local)** > **Export**. By enabling the **Disable Local Export** option, the export to a local workstation for all projects is turned off.
+
+![Disable Local Export setting](/assets/images/annotation_lab/new_ui/export/disable_local_export_setting.png "lit_shadow")
 
 **Selective Export Exceptions:**
 

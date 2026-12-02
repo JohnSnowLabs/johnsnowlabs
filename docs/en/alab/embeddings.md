@@ -60,7 +60,7 @@ Each embedding includes version metadata that ensures compatibility with the cur
 
 ---
 
-![Embeddings](/assets/images/annotation_lab/4.1.0/embeddings.png "lit_shadow")
+![Embeddings](/assets/images/annotation_lab/new_ui/Resources Hub/Embeddings/embeddings.png "lit_shadow")
 
 ## Custom Embeddings Upload
 
@@ -70,7 +70,7 @@ Uploaded embeddings must follow the Spark NLP format. The system validates each 
 After upload, validated embeddings appear in the list and can be reused across projects.  
 All embedding uploads and updates are recorded in the **Audit Trail**.
 
-![Custom Embeddings Upload](/assets/images/annotation_lab/4.1.0/upload_embeddings.png "lit_shadow w_80")
+![Custom Embeddings Upload](/assets/images/annotation_lab/new_ui/Resources Hub/Embeddings/upload_embeddings.png "lit_shadow w_80")
 
 > **Note:** The embeddings to upload need to be Spark NLP compatible.
 

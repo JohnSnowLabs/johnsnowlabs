@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: De-Identification
 permalink: /docs/en/alab/de_identify
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -71,7 +71,7 @@ This project type is intended for document-centric workflows where the visual fo
 
 ### 1. Create a Text De-Identification Project
 
-Create a new project and select the **De-identification** template under the **TEXT** tab.
+Create a new project and, in the **Content Type** step of the project configuration, select the **Text** content type and the **De-identification** template.
 
 This configures the project for text-based de-identification, including:
 - Standard labels for common sensitive entities (names, dates, IDs)
@@ -80,7 +80,7 @@ This configures the project for text-based de-identification, including:
 
 <br/>
 
-![Create De-ID Project](/assets/images/annotation_lab/6.7.0/1.png)
+![Create De-ID Project](/assets/images/annotation_lab/new_ui/de_identify/deid_project_template.png "lit_shadow")
 
 <br/>
 
@@ -88,7 +88,7 @@ This configures the project for text-based de-identification, including:
 
 ### 2. Choose Your De-Identification Strategy
 
-Each entity type can use a different transformation strategy.
+The strategy is selected in the **Label Customization** step of the project configuration, under **Masked Settings**: **Masked with entity labels**, **Masked with chars**, **Masked with fixed length chars**, **Obfuscation** or **Multi Mode**. With **Multi Mode**, each entity type can use a different transformation strategy, selected for each label in the **Entity Level** list.
 
 | Strategy | Description | Example |
 |---------|------------|---------|
@@ -97,11 +97,9 @@ Each entity type can use a different transformation strategy.
 | Fixed Length Mask | Replace with fixed-length mask | `**** **** is a **** y.o.` |
 | Obfuscation | Replace with realistic synthetic values | `Mark Doe is a 48 y.o.` |
 
-![Choose Strategy](/assets/images/annotation_lab/6.7.0/3.png)
+![Choose Strategy](/assets/images/annotation_lab/new_ui/de_identify/deid_masking_strategy.gif "lit_shadow")
 
-You can upload custom obfuscation rules in JSON format to reuse configurations across projects.
-
-![Upload Config](/assets/images/annotation_lab/6.7.0/4.gif)
+You can upload custom obfuscation rules in JSON format to reuse configurations across projects, using the **JSON** button on the **Entity Level** panel (available for the Obfuscation and Multi Mode strategies).
 
 ### 3. Review and Export Text Outputs
 

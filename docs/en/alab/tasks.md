@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Tasks
 permalink: /docs/en/alab/tasks
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -15,9 +15,11 @@ sidebar:
 
 <div class="h3-box" markdown="1">
 
-The **Tasks** screen displays a list of all documents imported into the current project. Each task includes metadata such as import time, importing user, and the annotators and reviewers assignedk.
+The **Tasks** screen displays a list of all documents imported into the current project. Each task card shows the task ID and title, any assigned tags, the number of assigned annotators and reviewers, the task status, the import date, the number of comments and the user who imported it.
 
-![Task Assignment](/assets/images/annotation_lab/4.2.0/tasks.png "lit_shadow")
+Use the **Manager**, **Reviewer** and **Annotator** switch in the top-right corner to see the task list as it appears for each of your roles in the project. The toolbar holds the search box (with **All** and **GT Completions** options), **Filters**, **Sort**, export and import shortcuts, **Select Tasks**, **Assign Tasks** and **Pre-Annotate**.
+
+![The Tasks page](/assets/images/annotation_lab/new_ui/tasks/tasks_list.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
 
@@ -27,17 +29,19 @@ Project Owners and Managers can assign tasks to annotators and reviewers to mana
 
 To assign a task:
 
-1. Navigate to the task page.
-2. Select one or more tasks.
-3. Use the Assign dropdown to choose the annotator(s).
+1. Navigate to the **Tasks** page and click **Select Tasks**.
+2. Select one or more tasks (or **Select All**).
+3. Click **Assign Users**, choose one or more annotators under **Assignee** and, optionally, a **Reviewer**, then click **Done**.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_assignment.gif "lit_shadow")
+The task card then shows how many annotators and reviewers are assigned (for example *2 Annotator & 1 Reviewer*). From the same selection toolbar you can also **Assign Tags** or **Delete Task(s)**. Click **Exit Selection Mode** when you are done.
+
+![Task Assignment](/assets/images/annotation_lab/new_ui/tasks/task_assignment.gif "lit_shadow")
 
 You can only assign a task to annotators that have already been added to the project team. For adding an annotator to the project team, select your project and navigate to the `Setup > Team` menu item. On the `Add Team Member` page, search for the user you want to add, select the role you want to assign to him/her and click on `Add To Team` button.
 
-Project Owners can also be explicitly assigned as annotators and/or reviewers for tasks. It is useful when working in a small team and when the Project Owners are also involved in the annotation process. A filter option `Only Assigned` checkbox is available on the labeling page that allows Project Owners to filter the tasks explicitly assigned to them when clicking the `Next` button.
+Project Owners can also be explicitly assigned as annotators and/or reviewers for tasks. It is useful when working in a small team and when the Project Owners are also involved in the annotation process. An **Only Assigned** checkbox is available at the bottom of the labeling page that allows Project Owners to filter the tasks explicitly assigned to them when clicking the `Next` button.
 
-![Task Assignment](https://user-images.githubusercontent.com/17021686/204805373-4e5a5a7b-a520-4e9f-ad08-452bec165ef8.gif "lit_shadow")
+
 
 > **NOTE:** When upgrading from an older version of the Generative AI Lab, the annotators will no longer have access to the tasks they worked on unless they are assigned to those explicitely by the admin user who created the project. Once they are assigned, they can resume work and no information is lost.
 
@@ -72,13 +76,13 @@ On the Analytics page and Tasks page, the Project Owner/Manager/Reviewer will se
 
 On the Annotator's Task page, the task status will be shown with regards to the context of the logged-in Annotator's work. As such, if the same task is assigned to two annotators then:
 
-- if annotator1 is still working and not submitted the task, then he/she will see task status as _In-progress_
+- if annotator1 is still working and has not submitted the task, the task shows as _In Progress_ in the **Manager** view, because not all assigned annotators have submitted;
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_in_progress.png "lit_shadow")
+![Task status in the Manager view](/assets/images/annotation_lab/new_ui/tasks/task_status_manager_view.png "lit_shadow")
 
-- if annotator2 submits the task from his/her side then he/she will see task status as _Submitted_
+- if annotator2 submits the task from his/her side, then he/she will see the task status as _Submitted_ in the **Annotator** view.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_submitted.png "lit_shadow")
+![Task status in the Annotator view](/assets/images/annotation_lab/new_ui/tasks/task_status_annotator_view.png "lit_shadow")
 
 The following statuses are available on the Annotator's view.
 
@@ -88,7 +92,9 @@ The following statuses are available on the Annotator's view.
 - **Reviewed** - Reviewer has approved the starred submitted completion for the task.
 - **To Correct** - Reviewer has rejected the submitted work. In this case, the star is removed from the reviewed completion. The annotator should start working on the task and resubmit.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_reject_completion.gif "lit_shadow")
+To review a submitted completion, the reviewer opens the task in the **Reviewer** view, selects the completion in the **Versions** tab and clicks **Add your review**. In the **Finish Your Review** panel, the reviewer chooses **Approve** or **Request Changes**, optionally writes **Feedback** for the annotator, and clicks **Submit Review**. Hover over or click the review icon next to the completion to see the review status and feedback.
+
+![Requesting changes on a submitted completion](/assets/images/annotation_lab/new_ui/tasks/review_request_changes.gif "lit_shadow")
 
 > **Note:** The status of a task is maintained/available only for the annotators assigned to the task.
 
@@ -105,12 +111,12 @@ Annotators can now view corrections and comments added by reviewers, enhancing t
 3.	**Annotator Reviews Feedback:** The annotator whose submission was reviewed can view the reviewer's cloned completion and see the comments and corrections made.
 4.	**Implement Changes:** The annotator can then make the required changes based on the detailed feedback provided by the reviewer.
    
-![GenaiImage](/assets/images/annotation_lab/6.4.0/7.gif)
+
 
 **To Enable**:
-- The project manager must enable the option **“Allow annotators to view completions from reviewers”** in the project settings.
+- The project manager must enable the option **Allow Annotators to view Completion from Reviewers** under **Configure Completions** in the **Advanced** step of the project configuration (**Setup > Configuration**).
 
-![GenaiImage](/assets/images/annotation_lab/6.4.0/6.png)>
+![Allow Annotators to view Completion from Reviewers option](/assets/images/annotation_lab/new_ui/tasks/advanced_options_reviewer_completions.png "lit_shadow")
 
 **Benefits**:
 - **Enhanced Feedback**: Reviewers can now make precise corrections and add detailed comments on individual labels, helping annotators understand exactly what changes are needed.
@@ -139,25 +145,19 @@ When a user selects a preferred number of visible tasks from the dropdown, that 
 ## Task Filters
 
 As normally annotation projects involve a large number of tasks, the Task page includes filtering and sorting options which will help users identify the tasks he/she needs.
-Tasks can be sorted by time of import ascending or descending.
+Click **Sort** to order tasks **By Date** (time of import) or **By Title**.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_sort.png "lit_shadow")
+![Task sort options](/assets/images/annotation_lab/new_ui/tasks/task_sort.png "lit_shadow")
 
-Tasks can be filtered by the assigned tags, by the user who imported the task and by the status.
+Click **Filters** to filter tasks by **Status** (All, Incomplete, In Progress, Submitted, Reviewed, To Correct; the number of tasks is shown for each status), **Author** (the user who imported the task), **Tags**, **Assignee** and **Reviewer**. Click **Show Results** to apply the filters, or **Reset** to clear them. Multiple tags can be selected to enhance filtering precision.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_tag.png "lit_shadow")
+![Filtering tasks by tag](/assets/images/annotation_lab/new_ui/tasks/task_filter_tags.gif "lit_shadow")
 
-There is also a search functionality which will identify the tasks having a given string on their name.
+There is also a search functionality which will identify the tasks having a given string in their name.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_search.png "lit_shadow")
+The number of tasks visible on the screen is customizable using the **Show** selector at the bottom of the page.
 
-The number of tasks visible on the screeen is customizable by selecting the predefined values from the Tasks per page drop-down.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_filters.gif "lit_shadow")
-
-Multiple tag filters can be selected to enhance filtering precision.
-
-![filter](/assets/images/annotation_lab/4.10.0/7.gif)
 
 </div><div class="h3-box" markdown="1">
 
@@ -195,13 +195,17 @@ Search-query "label:PERSON=Leonardo" will list as result Task 1.
 
 ![Task Assignment](/assets/images/annotation_lab/4.1.0/task_search_person_leonardo.png "lit_shadow")
 
+In the new interface, type the query in the task search box and press `Enter`. For example, the query `label:TEST=chest X-ray` returns the tasks where *chest X-ray* is labeled as TEST:
+
+![Searching tasks by label](/assets/images/annotation_lab/new_ui/tasks/task_search_label.gif "lit_shadow")
+
 </div><div class="h3-box" markdown="1">
 
 ## Comments
 
-Comments can be added to each task by any team member. This is done by clicking the `View comments` link present on the rightmost side of each Task in the Tasks List page. It is important to notice that these comments are visible to everyone who can view the particular task.
+Comments can be added to each task by any team member. Open the task and click the comments icon (speech bubble) in the labeling page toolbar, type the comment and click **Add**. Comments can be edited or deleted using the icons next to them. The number of comments is shown on each task card in the Tasks list. It is important to notice that these comments are visible to everyone who can view the particular task.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/task_comment.png "lit_shadow")
+![Task comments](/assets/images/annotation_lab/new_ui/tasks/task_comments.png "lit_shadow")
 
 ## Bulk Task Assignment
 Bulk assignment allows up to 200 unassigned tasks to be distributed at once.
@@ -213,18 +217,19 @@ Bulk assignment allows up to 200 unassigned tasks to be distributed at once.
 **User Benefit:** Accelerates task distribution, improving operational efficiency and annotation throughput. 
 
 **Bulk Assignment Process**
-- Click on the "Assign Task" button.
-- Select the annotators to whom you wish to assign tasks.
-- Specify the number of tasks to assign to each annotator.
-- Define any required criteria for task selection.
-- Click on "Assign" to complete the process.
+- Click the **Assign Tasks** button on the Tasks page.
+- Choose **Equal distribution** (distribute unassigned tasks as evenly as possible between the selected annotators) or **Manual task count** (enter how many tasks each annotator should receive).
+- Set the **Task Count** and the **Criteria** (for example **Random**) for selecting tasks.
+- Select the annotators under **Annotator Selection**; use **Add Annotator to Assign** for more annotators.
+- Optionally turn on **Enable common tasks for IAA** to assign the same subset of tasks to every selected annotator for inter-annotator agreement.
+- Click **Assign** to complete the process.
 
-![710image](/assets/images/annotation_lab/7.1.0/2.gif)
+![Bulk task assignment](/assets/images/annotation_lab/new_ui/tasks/bulk_task_assignment.gif "lit_shadow")
 
 **Notes**
 _- The maximum number of tasks that can be assigned at once is 200._
 _- If the total number of unassigned tasks is less than the selected task count, all unassigned tasks will be assigned to the first selected annotator._
 
-![710image](/assets/images/annotation_lab/7.1.0/3.gif)
+![Assign Tasks dialog](/assets/images/annotation_lab/new_ui/tasks/bulk_assign_tasks.png "lit_shadow")
 
 </div>

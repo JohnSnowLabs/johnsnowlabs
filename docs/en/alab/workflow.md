@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Workflows
 permalink: /docs/en/alab/workflow
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -24,8 +24,8 @@ The default workflow supported by the Generative AI Lab involves task assignment
 
 When more complex workflows need to be implemented, this is possible using the task tagging functionality provided by the Generative AI Lab. Tags can be used for splitting work across the team but also for differentiating between first-level annotators and second-level reviewers.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/tags.png "lit_shadow")
+![Tags on the Tasks page](/assets/images/annotation_lab/new_ui/tasks/tasks_list.png "lit_shadow")
 
-To add a tag, select a task and press _Tags > Add More_. Tasks can be filtered by tags, making it easier to identify, for example, which documents are completed and which ones need to be reviewed.
+To add a tag, click **Select Tasks** on the Tasks page, select one or more tasks and click **Assign Tags**. Choose existing tags from the list or click **Add New Tag**, then click **Done**. Tasks can be filtered by tags (**Filters > Tags**), making it easier to identify, for example, which documents are completed and which ones need to be reviewed.
 
-![Task Assignment](/assets/images/annotation_lab/4.1.0/tag_assign.png "lit_shadow")
+![Assigning tags to tasks](/assets/images/annotation_lab/new_ui/workflow/assign_tags.png "lit_shadow")
