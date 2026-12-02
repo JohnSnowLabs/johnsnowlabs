@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Manual Annotation
 permalink: /docs/en/alab/annotation
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -19,15 +19,16 @@ Generative AI Lab is optimized to keep human experts productive, minimizing manu
 
 Generative AI Lab supports keyboard shortcuts for all types of annotations. It enables having one hand on the keyboard, one hand on the mouse, and both eyes on the screen at all times. One-click completion and automatic switching to the next task keep experts in the loop.
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/annotation_main.png" style="width:100%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/labeling_page.png" style="width:100%;"/>
 
 ## Interface Overview
-- Top Panel: Displays all project-defined labels.
-- Center Panel: Shows the content of the current task.
-- Right Panel Widgets:
-  - Annotations
-  - Versions
-  - Progress
+- **Toolbar**: Search box, undo/redo, reset, labeling settings, full screen, task comments, tags, **Instructions** and **Relations & Connected Words**.
+- **Labels bar**: Displays all project-defined labels with their hotkeys.
+- **Center Panel**: Shows the content of the current task. The bottom bar lets you set the number of characters per page and holds the **Prev**, **Next**, **Save**/**Update** and **Submit** buttons, with their keyboard shortcuts.
+- **Right Panel**:
+  - The **Annotator**, **Reviewer** and **Manager** switch for users with more than one role in the project.
+  - **Annotations** tab: the annotated regions, grouped by label.
+  - **Versions** tab: completions and predictions of the task.
 
 </div><div class="h3-box" markdown="1">
 
@@ -39,15 +40,15 @@ A completion is a list of annotations manually defined by a user for a given tas
 
 A submitted completion is no longer editable, and the user cannot delete it. Creating a new copy of the submitted completion is the only option to edit it. An annotator can modify or delete their completions only if completions are not submitted yet.
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/completion_submit.png" style="width:100%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/save_submit_completion.gif" style="width:100%;"/>
 
-Dedicated action icons are available on the completions widgets to allow users to quickly run actions like delete, copy, set ground-truth.
+Completions are listed in the **Versions** tab, grouped by user. Dedicated action icons on each completion let users quickly set it as ground truth (star), clone it (copy) or delete it (only for completions that are not submitted). The **Completions** header also has buttons to create a new empty completion and to open the **Comparison View**.
 
-<img class="image image__shadow" src="https://user-images.githubusercontent.com/45035063/204707502-acaba8b8-43d0-4354-8c14-4f66132131ad.png" style="width:100%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/completion_actions.png" style="width:100%;"/>
 
-It is an important to ensure a complete audit trail of all user actions. Generative AI Lab tracks the history and details of any deleted completions. It means it is possible to see the name of the completion creator, date of creation, and deletion.
+It is important to ensure a complete audit trail of all user actions. Generative AI Lab tracks the history and details of any deleted completions: a deleted completion stays in the **Versions** tab with its ID struck through. Hover over it to see the name of the completion creator, the date of creation, and the date of deletion.
 
-<img class="image image__shadow image__align--center" src="/assets/images/annotation_lab/4.1.0/completion_history.png" style="width:40%;"/>
+<img class="image image__shadow image__align--center" src="/assets/images/annotation_lab/new_ui/annotation/completion_history.png" style="width:40%;"/>
 
 #### Reviewer Completions & Cloning
 Annotators can open completions submitted by a **Reviewer** and **clone** them as a starting point for further edits.  
@@ -82,17 +83,21 @@ Both **Accept Prediction** and **Add a new completion based on this prediction**
 ### Enable Bulk Hiding of Labels
 Users can hide multiple labels at once, significantly improving efficiency when working with large datasets.
 
-The eye icon on the Annotations widget, enables users to hide all labels within selected groups with a single click. To use this feature, users must switch from Region View to Labels View in the annotation widget.
+The eye icon next to each label group in the **Annotations** tab hides all annotations of that label with a single click; click it again to show them. To use this feature, switch the view selector at the top of the **Annotations** tab from **Regions** to **Labels**. The eye icon next to **Sort** hides or shows all annotations at once.
 
-![700image](/assets/images/annotation_lab/7.0.0/10.gif)
+![Hiding labels in bulk](/assets/images/annotation_lab/new_ui/annotation/bulk_hide_labels.gif)
 
 ### Annotations
 
-The Annotations widget has two sections.
+The **Annotations** tab lists the annotations of the selected completion. Use the selector at the top of the tab to switch between two views:
 
-<bl>Regions</bl> - Gives a list overview of all annotated chunks. When you click on any annotation, it gets automatically highlighted in the labeling editor. We can edit or remove annotations from here.
+<bl>Regions</bl> - Gives a list overview of all annotated chunks, with their label, text and confidence score. When you click on any annotation, it gets automatically highlighted in the labeling editor and expands to show its details (annotated text, meta, comment and **Add Relation**). We can hide, edit or remove annotations from here.
 
-<bl>Relations</bl> - Lists all the relations that have been created. When the user moves the mouse over any one relation, it is highlighted in the labeling editor.
+<bl>Labels</bl> - Groups the annotated chunks by label and shows the number of annotations for each label.
+
+Annotations can be sorted using the **Sort** menu, and the trash icon deletes all regions of the completion.
+
+<bl>Relations</bl> - Click **Relations & Connected Words** in the toolbar to list all the relations that have been created (click **Labels / Regions** to go back). When the user moves the mouse over any one relation, it is highlighted in the labeling editor.
 
 </div><div class="h3-box" markdown="1">
 
@@ -102,11 +107,11 @@ Annotator/Reviewer can see their overall work progress from within the labeling 
 
 <bl>For Annotator View:</bl>
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/progress_annotator.png" style="width:40%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/progress_annotator.png" style="width:40%;"/>
 
 <bl>For Reviewer View:</bl>
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/progress_reviewer.png" style="width:40%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/progress_reviewer.png" style="width:40%;"/>
 
 </div><div class="h3-box" markdown="1">
 
@@ -134,9 +139,9 @@ This feature enhances the accuracy and efficiency of the annotation process, ens
 
 ### Named Entity Recognition
 
-To extract information using NER labels, we first click on the label to select it or press the shortcut key assigned to it, and then, with the mouse, select the relevant part of the text. We can easily edit the incorrect labeling by clicking on the labeled text and then selecting the new label you want to assign to this text.
+To extract information using NER labels, we first click on the label in the labels bar to select it or press the shortcut key assigned to it, and then, with the mouse, select the relevant part of the text. The annotated chunk is highlighted in the label color and appears in the **Annotations** tab under its label. We can easily edit the incorrect labeling by clicking on the labeled text and then selecting the new label you want to assign to this text.
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/add_label.png" style="width:100%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/ner_annotation.gif" style="width:100%;"/>
 
 To delete the label from the text, we first click on the text on the labeling editor and then press backspace.
 
@@ -158,13 +163,13 @@ To add an assertion label to an extracted entity, select the assertion label and
 
 ### Relation Extraction
 
-Creating relations with the Generative AI Lab is very simple. First, click on any one labeled entity, then press the <es>r</es> key and click on the second labeled entity.
+Creating relations with the Generative AI Lab is very simple. First, click on any one labeled entity, then press the <es>r</es> key (or click **Add Relation** in the expanded region) and click on the second labeled entity. The relation is drawn as an arrow between the two entities.
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/4.2.0/rel_ann-min.gif" style="width:100%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/relation_annotation.gif" style="width:100%;"/>
 
-You can add a label to the relation, change its direction or delete it using the contextual menu displayed next to the relation arrow or from the relation box.
+Click **Relations & Connected Words** in the toolbar to see the list of relations. Each relation shows its source and target entities and its confidence score; use the arrow button to change the direction of the relation, the eye icon to hide it, or the trash icon to delete it.
 
-<img class="image image__shadow" src="/assets/images/annotation_lab/relations2.png" style="width:40%;"/>
+<img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/annotation/relations_panel.png" style="width:100%;"/>
 
 </div><div class="h3-box" markdown="1">
 
@@ -206,7 +211,7 @@ The annotation widget interface has been streamlined for Text and Visual NER pro
 - Default confidence scores display (1.00) with green highlighting.
 - Hover functionality on labeled text reveals text ID.
 
-![720image](/assets/images/annotation_lab/7.2.0/6.png)
+![Regions view of the Annotations tab](/assets/images/annotation_lab/new_ui/annotation/regions_view.png)
 
 ## Support for multi-page PDF documents
 

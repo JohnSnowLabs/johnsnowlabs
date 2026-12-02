@@ -19,7 +19,7 @@ Generative AI Lab offers tight integration with [NLP Models](https://nlp.johnsno
 
 NLP Models HUB page is accessible from the left navigation panel by users in the _Admins_ group.
 
-![Models hub](/assets/images/annotation_lab/4.1.0/models_hub.png)
+![Models hub](/assets/images/annotation_lab/new_ui/Resources Hub/Models_hub/Models_hub.png) 
 
 The Models Hub page lists all the pre-trained models and embeddings available from the NLP Models Hub that are compatible with the Lab’s current Spark NLP version.  
 Generative AI Lab automatically detects the active Spark NLP library version and filters available models to ensure compatibility.  
@@ -30,7 +30,7 @@ Generative AI Lab automatically detects the active Spark NLP library version and
 
 Search features are offered to help users identify the models they need based on their names. Additional information such as Library Edition, task for which the model was build as well as publication date are also available on the model tile.
 
-![Search](/assets/images/annotation_lab/4.1.0/search.png)
+![Search](/assets/images/annotation_lab/new_ui/Resources Hub/Models_hub/Search.png)
 
 Language of the model/embeddings is also available as well as a direct link to the model description page on the NLP Models Hub where you can get more details about the model and usage examples.
 
@@ -40,11 +40,11 @@ Language of the model/embeddings is also available as well as a direct link to t
 
 Users can use the Edition filter to search models specific to an edition. It includes all supported NLP editions: Healthcare, Opensource, Legal, Finance, and Visual. When selecting one option, e.g. "Legal", users will be presented with all available models for that specific domain. This will ease the exploration of available models, which can then easily be downloaded and used within Generative AI Lab projects.
 
-![Filter](/assets/images/annotation_lab/4.1.0/filter.png)
+![Filter](/assets/images/annotation_lab/new_ui/Resources Hub/Models_hub/Filter.png)
 
 To make searching models/embeddings more efficient, Generative AI Lab offers a Language filter. Users can select models/embeddings on the Models Hub page according to their language preference.
 
-![model language](/assets/images/annotation_lab/4.1.0/model_language.png)
+![model language](/assets/images/annotation_lab/new_ui/Resources Hub/Models_hub/model_language.png)
 
 </div><div class="h3-box" markdown="1">
 
@@ -56,7 +56,7 @@ One restriction on models download/upload is related to the available disk space
 
 Disk usage view, search, and filter features are available on the upper section of the Models Hub page.
 
-![Storage](/assets/images/annotation_lab/4.1.0/storage.png)
+![Storage](/assets/images/annotation_lab/new_ui/Resources Hub/Models_hub/storage.png)
 
 </div><div class="h3-box" markdown="1">
 
@@ -64,6 +64,6 @@ Disk usage view, search, and filter features are available on the upper section 
 
 For the licensed models, benchmarking information is available on the Models Hub page. To check this click on the icon on the lower right side of the model tile. The benchmarking information can be used to guide the selection of the model you include in your project configuration.
 
-![benchmarking](/assets/images/annotation_lab/4.1.0/benchmarking.png)
+![benchmarking](/assets/images/annotation_lab/new_ui/Resources Hub/Models_hub/benchmarking.png)
 
 </div>

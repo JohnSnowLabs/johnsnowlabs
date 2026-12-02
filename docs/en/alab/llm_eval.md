@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: LLM Evaluation & Comparison
 permalink: /docs/en/alab/llm_eval
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-12"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -50,12 +50,16 @@ Generative AI Lab integrates with multiple leading LLM providers:
 
 Custom LLM providers allow organizations to integrate private, self-hosted, or organization-specific LLM endpoints directly into evaluation and comparison workflows alongside supported providers.
 
-You can configure one or more providers globally from **System Settings → Integration**, where credentials for each service can be securely added.
+You can configure one or more providers globally from **Settings → System Settings → Integrations**, where credentials for each service can be securely added. The **Integrations With External Service Providers** list shows each provider and the projects that use it; click **+** in the **Projects Added** column to link projects, or **Add** to configure a new provider.
 All provider communication is routed through the Generative AI Lab integration layer, enabling centralized credential handling, request management, and standardized provider communication.  
 The procedure is consistent across providers: enter the required API keys or access tokens, validate, and save.  
 Once configured, these providers are available for selection when creating LLM Evaluation or LLM Comparison projects.
 
-![720image](/assets/images/annotation_lab/7.2.0/1.gif)
+![Integrations page](/assets/images/annotation_lab/new_ui/llm_eval/integrations_page.png "lit_shadow")
+
+In the **Add New Service Providers** dialog, select the **Service Provider**, enter the **Service Provider Name**, **Service Provider Endpoint**, **Model Name** and **Secret Key**, and optionally adjust the **Temperature**, token limits and rate limits. The **Popular Configurations** list on the right fills in common models. Click **VALIDATE** to check the connection and **INTEGRATE** to save the provider.
+
+![Add New Service Providers dialog](/assets/images/annotation_lab/new_ui/llm_eval/add_service_provider.png "lit_shadow")
 
 ### Creating an LLM Evaluation Project
 
@@ -107,7 +111,11 @@ To start working with prompts:
 3. Once the prompts are imported as tasks, click the **Generate Response** button to fetch LLM responses directly from the configured providers.
 Generated responses can originate from supported providers or organization-hosted Custom LLM integrations configured through the Integrations page.
 
-![720image](/assets/images/annotation_lab/7.2.0/3.gif)
+![Generate Response button on the Tasks page](/assets/images/annotation_lab/new_ui/llm_eval/generate_response_tasks.png "lit_shadow")
+
+Once responses are available, the labeling page shows the prompt at the top and the responses side by side, each with its own labels and rating questions:
+
+![Comparing LLM responses on the labeling page](/assets/images/annotation_lab/new_ui/llm_eval/llm_comparison_labeling.png "lit_shadow")
 
 After the responses are generated, users can begin evaluating them directly within the task interface.
 
@@ -158,13 +166,13 @@ When used in blind comparison projects, imported responses are anonymized during
 
 LLM Evaluation and Response Comparison projects include dedicated analytics dashboards for monitoring reviewer behavior, provider selection trends, evaluation labels, and quality scoring metrics.
 
-Available analytics sections include:
+The dashboard is available under **Analytics → LLM Response Comparison** in the project navigation and has three tabs:
 
 - LLM Choices
 - Label Insights
 - Quality Scores
 
-![LLM Response Comparison dashboard with LLM choice analytics](/assets/images/annotation_lab/8.1.0/llm_response.gif)
+![LLM Response Comparison dashboard](/assets/images/annotation_lab/new_ui/llm_eval/llm_response_analytics.gif "lit_shadow")
 
 These dashboards support:
 - Provider selection analysis

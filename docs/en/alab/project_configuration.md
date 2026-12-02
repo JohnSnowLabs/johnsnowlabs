@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Project Configuration
 permalink: /docs/en/alab/project_configuration
 key: docs-training
-modify_date: "2025-11-27"
+modify_date: "2026-11-11"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -17,9 +17,9 @@ sidebar:
 
 Generative AI Lab supports multiple predefined project configurations such as `Text Classification`, `Named Entity Recognition (NER)`, `Visual NER`, `LLM Evaluation`, and `HCC Coding`. Create a setup from scratch or customize a predefined one according to your needs.
 
-For customizing a predefined configuration, click on the corresponding link in the table above and then navigate to the Labeling configuration tab and manually edit or update it to contain the labels you want.
+The project configuration is defined in the **Configuration** wizard (**Setup > Configuration** in the project's left-side menu), which has five steps: **Content Type**, **Annotation Definition**, **Resource Re-Use**, **Label Customization** and **Advanced**. To customize a predefined configuration, pick a template in the **Content Type** step, then go to the **Label Customization** step and edit the labels to match your needs.
 
-After you finish editing the labels you want to define for your project click the “Save” button.
+After you finish editing the labels for your project, click **Save Config**.
 
 </div><div class="h3-box" markdown="1">
 
@@ -30,18 +30,19 @@ Generative AI Lab includes multiple predefined project configurations such as **
 
 **Content Type**
 
-The first step when creating a new project or customizing an existing one is to choose what content you need to annotate. The following content types are supported: `Video`, `Audio`, `HTML`, `Image`, `PDF`, and `Text`. For each content type, a list of available templates is shown. You can pick any one of those as a starting point in your project configuration.
+The first step when creating a new project or customizing an existing one is to choose what content you need to annotate. The following content types are supported: `Video`, `Audio`, `HTML`, `Image`, `PDF`, and `Text`. For each content type, the available templates are listed and grouped by task (for example *Classification*, *Named Entity Recognition*, *De-identification*, *LLM Evaluation & Comparison*, *Medical Coding*). Pick any one of those as a starting point for your project configuration. The **Preview Window** on the right shows the selected template applied to a sample task.
 
+> **NOTE:** Selecting a different template overwrites the current project configuration. A confirmation dialog is shown before the change is applied.
 
-![Generative AI Lab](/assets/images/annotation_lab/4.10.0/add_video_type.png "lit_shadow")
+![Content Type step of the project configuration](/assets/images/annotation_lab/new_ui/project_configuration/content_type.png "lit_shadow")
 
-For customizing a predefined configuration, choose a `Content Type` and then a template from the list. Then navigate to the `Customize Labels` tab and manually edit/update the configuration to contain the labels you need.
+To customize a predefined configuration, choose a **Content Type** and then a template from the list. Then go to the **Label Customization** step and edit the configuration so it contains the labels you need.
 
-Users can add custom labels and choices in the project configuration from the Visual tab for both text and Visual NER projects.
+In the **Visual** tab of the **Label Customization** step, click **Add Label** to add custom labels. In the **Add New Label(s)** dialog, enter one or more label names (separate multiple labels with commas), optionally tag the label as an assertion status, set a hotkey and a color, and add annotation guidelines for the label. The **Automation Settings** on the right let you link the label to a **Model**, **Prompt** or **Rule** for pre-annotation, or map it to a standard terminology. The new label is immediately shown in the **Preview Window**.
 
-![Generative AI Lab](https://user-images.githubusercontent.com/33893292/203908059-95b96598-ef34-4418-8b9a-48dd6b03b409.gif "lit_shadow")
+![Adding a custom label from the Visual tab](/assets/images/annotation_lab/new_ui/project_configuration/add_custom_label.gif "lit_shadow")
 
-After you finish editing the labels click the “Save” button.
+After you finish editing the labels, click **Save Config**. You are then asked whether to **Deploy & Save Config** (deploy the pre-annotation server with the models and rules in the configuration) or **Only Save Config**.
 
 > **Note:** Some resource combinations are not supported. For example, **Visual NER** projects do **not** support adding **Rules** or **External Classification Prompts**. The interface disables these options to prevent invalid configurations.
 
@@ -56,7 +57,9 @@ The **Generative AI Lab** offers support for two types of labels:
 - Simple labels for NER or assertion models;
 - Binary relations for relation extraction models.
 
-![Generative AI Lab](/assets/images/annotation_lab/4.2.0/NER_Template.png "lit_shadow")
+The configuration below, shown in the **Code** tab of the **Label Customization** step, defines four NER labels. Three of them are linked to the `ner_clinical` model used for pre-annotation:
+
+![NER project configuration in the Code tab](/assets/images/annotation_lab/new_ui/project_configuration/ner_config_code_view.png "lit_shadow")
 
 </div><div class="h3-box" markdown="1">
  
@@ -113,7 +116,7 @@ The Choices tag supports the following parameters/attributes:
 </View>
 ```
 
-![choices-example](https://user-images.githubusercontent.com/45035063/196096241-c155f4cb-df5c-4b1c-a19b-0a5e349a756e.gif)
+![Selecting a choice in the Text Classification template preview](/assets/images/annotation_lab/new_ui/project_configuration/classification_choices.gif "lit_shadow")
 
 When using the `perRegion` attribute, choices can be defined for each chunk annotation as shown below:
 
@@ -177,45 +180,45 @@ To see the structure of a project configuration XML file and the definitions of 
 
 **Add New Element**
 
-The menu user interface allows users to easily add new elements to their project configurations. Users can click on the plus icon ("+") within the Visual Menu Builder interface to add a new element. Once the element is added, users can further customize it by configuring additional parameters directly in the interface. This might include setting attributes, defining properties, or linking to other project components.
+The menu user interface allows users to easily add new elements to their project configurations. Hover over a container element and click the green plus icon ("+") to open the **Add Element** dialog. Select the element type in **Select Element to add** (for example `Header`, `Choices`, `Image`, `View`) and configure its parameters directly in the dialog, such as the text and size of a header, the name and choice type of a group of choices, or when a view is visible.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/6.gif)
+![Adding a new element with the Visual Menu Builder](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_add_element.gif "lit_shadow")
 
 **Edit an Element**
 
-Users can modify the properties and configurations of existing elements within the project. By clicking on the edit icon (a pencil icon), users can access the settings for an existing element. This opens an editable interface where users can adjust the element's parameters to suit the evolving needs of the project.
+Users can modify the properties and configurations of existing elements within the project. Hover over an element and click the edit icon (a pencil icon) to open its settings. For a label, the **Edit Label** dialog lets you change the label name, hotkey, color, annotation guidelines and automation settings.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/7.gif)
+![Editing a label with the Visual Menu Builder](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_edit_element.gif "lit_shadow")
 
 **Delete an Element**
 
 Users can remove unwanted elements from the project configuration. Users can click on the cross button ("x") associated with a specific element to remove it from the project. This feature helps in keeping the project configuration clean and relevant by allowing users to easily remove elements that are no longer needed.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/8.gif)
+![Deleting an element with the Visual Menu Builder](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_delete_element.gif "lit_shadow")
 
 **Drag and Move Element**
 
 The visual menu builder allows users to easily rearrange elements within the project configuration using a drag-and-drop interface. To move an element, users can click and hold on the "Handle" icon, which is represented by a set of six dots (three parallel dots in two vertical rows) next to the element. After clicking on the Handle, users can drag the element to the desired position within the project configuration. Release the mouse button to drop the element in its new location. This feature provides flexibility in organizing the project structure, allowing users to quickly and intuitively reorder elements.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/9.gif)
+![Moving an element with the Visual Menu Builder](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_move_element.gif "lit_shadow")
 
 **Show Element Boundaries**
 
-The **Show element Boundaries** button in the visual menu builder highlights the borders of each element within the project configuration, making it easier to visualize and distinguish the different components. By clicking on the "**Show element Boundaries**" button, users can toggle the visibility of the boundaries for all elements in the configuration. When enabled, a visible border will appear around each element, clearly outlining its scope and separation from other elements. This feature is particularly helpful when working with complex configurations where multiple elements are closely positioned. By showing the boundaries, users can easily identify and select the correct element they want to edit, move, or delete.
+The **Show element Boundaries** button in the visual menu builder highlights the borders of each element within the project configuration, making it easier to visualize and distinguish the different components. By clicking on the "**Show element Boundaries**" toggle, users can toggle the visibility of the boundaries for all elements in the configuration. When enabled, a visible border will appear around each element, clearly outlining its scope and separation from other elements. This feature is particularly helpful when working with complex configurations where multiple elements are closely positioned. By showing the boundaries, users can easily identify and select the correct element they want to edit, move, or delete.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/10.gif)
+![Show element Boundaries toggle](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_element_boundaries.gif "lit_shadow")
 
 **Show Parent Action Buttons on Hover**
 
 The **Show parent action buttons on hover** button in the Visual Menu Builder allows users to quickly access action buttons (such as edit, delete, or add) for parent elements by hovering over them. By hiding the action buttons until needed, it reduces visual clutter and allows users to concentrate on their current tasks. The ability to quickly access these buttons by hovering ensures that they remain easily accessible without overwhelming the interface.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/11.gif)
+![Show parent action buttons on hover toggle](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_parent_buttons_hover.gif "lit_shadow")
 
 **Fullscreen Mode**
 
-The "**Fullscreen**" button in the visual menu builder allows users to expand the workspace to occupy the entire screen, providing a larger and more focused view of the project configuration. Clicking on the "**Fullscreen**" button maximizes the Visual Menu Builder, hiding other UI elements so the entire screen is dedicated to the project configuration. To exit fullscreen mode, users can click the "**Fullscreen**" button again or use the Esc key to return to the normal view with all standard UI elements visible.
+The "**Fullscreen**" button (the icon to the right of the toggles) in the visual menu builder allows users to expand the workspace to occupy the entire screen, providing a larger and more focused view of the project configuration. Clicking on the "**Fullscreen**" button maximizes the Visual Menu Builder, hiding other UI elements so the entire screen is dedicated to the project configuration. To exit fullscreen mode, users can click the "**Fullscreen**" button again or use the Esc key to return to the normal view with all standard UI elements visible.
 
-![genAI650](/assets/images/annotation_lab/6.5.0/12.gif)
+![Fullscreen mode of the Visual Menu Builder](/assets/images/annotation_lab/new_ui/project_configuration/visual_builder_fullscreen.gif "lit_shadow")
 
 > The Visual Menu Builder automatically validates structure and prevents saving malformed configurations, ensuring projects remain compatible with supported annotation types and pre-annotation workflows.
 
