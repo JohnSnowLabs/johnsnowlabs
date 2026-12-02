@@ -3,7 +3,7 @@ layout: docs
 header: true
 seotitle: Generative AI Lab | John Snow Labs
 title: Generative AI Lab 8.4.0
-permalink: /docs/en/alab/annotation_labs_releases/release_notes_8_3_2
+permalink: /docs/en/alab/annotation_labs_releases/release_notes_8_4_0
 key: docs-licensed-release-notes
 modify_date: 2026-12-01
 show_nav: true
