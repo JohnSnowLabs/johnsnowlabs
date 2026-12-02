@@ -1,5 +1,0 @@
----
-BUNDLE_PATH: "vendor/bundle"
-BUNDLE_BUILD__WDM: "--with-cflags=-Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion"
-BUNDLE_BUILD__RACC: "--with-cflags=-Wno-incompatible-pointer-types"
-BUNDLE_BUILD__HTTP_PARSER__RB: "--with-cflags=-Wno-incompatible-pointer-types"
