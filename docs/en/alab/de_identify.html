@@ -690,7 +690,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <h3 id="create-a-text-de-identification-project">1. Create a Text De-Identification Project</h3>
 
-  <p>Create a new project and select the <strong>De-identification</strong> template under the <strong>TEXT</strong> tab.</p>
+  <p>Create a new project and, in the <strong>Content Type</strong> step of the project configuration, select the <strong>Text</strong> content type and the <strong>De-identification</strong> template.</p>
 
   <p>This configures the project for text-based de-identification, including:</p>
   <ul>
@@ -701,7 +701,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p><br /></p>
 
-  <p><img src="/assets/images/annotation_lab/6.7.0/1.png" alt="Create De-ID Project" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/de_identify/deid_project_template.png" alt="Create De-ID Project" title="lit_shadow" /></p>
 
   <p><br /></p>
 
@@ -711,7 +711,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <h3 id="choose-your-de-identification-strategy">2. Choose Your De-Identification Strategy</h3>
 
-  <p>Each entity type can use a different transformation strategy.</p>
+  <p>The strategy is selected in the <strong>Label Customization</strong> step of the project configuration, under <strong>Masked Settings</strong>: <strong>Masked with entity labels</strong>, <strong>Masked with chars</strong>, <strong>Masked with fixed length chars</strong>, <strong>Obfuscation</strong> or <strong>Multi Mode</strong>. With <strong>Multi Mode</strong>, each entity type can use a different transformation strategy, selected for each label in the <strong>Entity Level</strong> list.</p>
 
   <table>
     <thead>
@@ -745,11 +745,9 @@ function wrapWordInSpan(data, wordToWrap) {
     </tbody>
   </table>
 
-  <p><img src="/assets/images/annotation_lab/6.7.0/3.png" alt="Choose Strategy" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/de_identify/deid_masking_strategy.gif" alt="Choose Strategy" title="lit_shadow" /></p>
 
-  <p>You can upload custom obfuscation rules in JSON format to reuse configurations across projects.</p>
-
-  <p><img src="/assets/images/annotation_lab/6.7.0/4.gif" alt="Upload Config" /></p>
+  <p>You can upload custom obfuscation rules in JSON format to reuse configurations across projects, using the <strong>JSON</strong> button on the <strong>Entity Level</strong> panel (available for the Obfuscation and Multi Mode strategies).</p>
 
   <h3 id="review-and-export-text-outputs">3. Review and Export Text Outputs</h3>
 
@@ -884,7 +882,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
 </div>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

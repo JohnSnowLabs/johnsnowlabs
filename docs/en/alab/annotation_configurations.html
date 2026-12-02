@@ -677,6 +677,10 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>The labeling editor offers some configurable features. For example, you can modify the editor’s layout, show or hide predictions, annotations, or the confidence panel, show or hide various controls and information. It is also possible to keep a label selected after creating a region, display labels on bounding boxes, polygons and other regions while labeling, and show line numbers for text labeling.</p>
 
+  <p>To open the labeling editor settings, click the gear icon in the toolbar of the labeling page. The <strong>Settings</strong> dialog groups the options in the <strong>General</strong>, <strong>Visual NER</strong>, <strong>Hotkeys</strong>, <strong>Layout</strong> and <strong>Section Definition</strong> tabs. The options described below are in the <strong>General</strong> tab.</p>
+
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation_configurations/labeling_settings.png" alt="Labeling editor settings" title="lit_shadow" /></p>
+
 </div>
 <div class="h3-box">
 
@@ -691,9 +695,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>This option shows/hides the hotkey and tooltip on the taxonomy label and the control buttons. <em>Enable labeling hotkeys</em> must be enabled for this option to work.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/toggle_show_hotkey_tooltips.png" alt="Show hotkey tooltips" title="lit_shadow" /></p>
-
-  <p><img src="/assets/images/annotation_lab/4.1.0/show_hotkey_tooltips.png" alt="Show hotkey tooltips" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation/labeling_page.png" alt="Hotkeys shown on the labels and buttons" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -702,7 +704,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>When you enable this option, the labels assigned to each annotated region are displayed on the respective region.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/show_labels_inside_regions.png" alt="Show labels inside the regions" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation/regions_view.png" alt="Show labels inside the regions" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -711,13 +713,9 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>This option helps users quickly annotate sequences of the same label by keeping the label selected after the annotation of a region.</p>
 
-  <p>With the option unchecked:</p>
+  <p>With the option unchecked, the label is deselected after each annotation and must be selected again before annotating the next chunk. With the option checked, the label stays selected, so you can annotate several chunks in a row:</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/keep_label_selected_off-min.gif" alt="Keep label selected after creating a region" title="lit_shadow" /></p>
-
-  <p>With the option checked:</p>
-
-  <p><img src="/assets/images/annotation_lab/4.1.0/keep_label_selected_on-min.gif" alt="Keep label selected after creating a region" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation_configurations/keep_label_selected_on.gif" alt="Keep label selected after creating a region" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -735,7 +733,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>This option adds line numbers to the text content to annotate in the labeling editor.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/toggle_line_number.png" alt="Show line numbers for Text" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation/labeling_page.png" alt="Show line numbers for Text" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -893,9 +891,9 @@ function wrapWordInSpan(data, wordToWrap) {
   <p>Generative AI Lab provides an enhanced <strong>Comments</strong> feature on the labeling page, enabling users to add, update, and delete comments directly within annotation tasks.<br />
 This capability improves communication between team members, streamlines collaboration, and boosts overall annotation efficiency.</p>
 
-  <p>To use this feature, open the <strong>burger menu</strong> at the top-right corner of the labeling page and choose the <strong>Comments</strong> option from the dropdown to manage task-level discussions.</p>
+  <p>To use this feature, click the comments icon (speech bubble) in the toolbar of the labeling page. Type the comment and click <strong>Add</strong>; use the icons next to a comment to edit or delete it.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.10.0/2-min.gif" alt="Comments on the Labeling Page" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_comments.png" alt="Comments on the Labeling Page" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -905,10 +903,9 @@ This capability improves communication between team members, streamlines collabo
   <p>Generative AI Lab includes an enhanced <strong>Tags</strong> feature on the labeling page, allowing users to create, attach, and delete tags directly while annotating.<br />
 This feature improves organization and productivity by streamlining task management, making it easier to classify and monitor labeled data.</p>
 
-  <p>The tags option is available from the <strong>burger menu</strong> at the top-right corner of the labeling page.<br />
-From the dropdown, select <strong>Assign Tags</strong> to manage task tagging.</p>
+  <p>Click the tag icon in the toolbar of the labeling page to open the <strong>Assign Tags</strong> popover. Select one or more tags from the list (use the search box to find a tag, or <strong>Add New Tag</strong> to create one) and click <strong>Done</strong>. Click the <strong>×</strong> on a tag to remove it from the task.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.10.0/3-min.gif" alt="Tags from the Labeling Screen" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation_configurations/labeling_assign_tags.png" alt="Tags from the Labeling Screen" title="lit_shadow" /></p>
 
   <p>Once the users select the tag/tags, they will be displayed against the tasks on the tasks page.</p>
 
@@ -927,12 +924,12 @@ From the dropdown, select <strong>Assign Tags</strong> to manage task tagging.</
   <h2 id="switch-role">Switch Role</h2>
 
   <p>For users with multiple roles (<em>Annotator</em>, <em>Reviewer</em>, or <em>Manager</em>), the labeling page can display role-specific views to simplify the interface.<br />
-The <strong>Switch Role</strong> filter, located in the top-right corner of the labeling page, allows users to change their active role and instantly adjust the workspace accordingly.</p>
+The <strong>Annotator</strong> / <strong>Reviewer</strong> / <strong>Manager</strong> switch, located in the top-right corner of the labeling page, allows users to change their active role and instantly adjust the workspace accordingly.</p>
 
   <p>Selecting the <strong>Annotator</strong> option focuses the view on annotation tasks, while choosing <strong>Reviewer</strong> or <strong>Manager</strong> displays the appropriate tools and controls for those roles.<br />
 The selected view preference is automatically saved and persists across sessions.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/switch_role.png" alt="Switch Role" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/annotation/labeling_page.png" alt="Switch Role" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -985,7 +982,7 @@ Annotators and Reviewers can view the instructions but cannot modify or remove t
 
 </div>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

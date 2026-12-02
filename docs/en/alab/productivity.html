@@ -639,112 +639,84 @@ es {
 
 <h2 id="analytics-charts">Analytics Charts</h2>
 
-<p>By default, the Analytics page is disabled for every project because computing the analytical charts is a resource-intensive task and might temporarily influence the responsiveness of the application, especially when triggered in parallel with other training/preannotation jobs. However, users can file a request to enable the Analytics page which can be approved by any <a href="/docs/en/alab/user_management#user-groups">admin user</a>. The request is published on the <a href="/docs/en/alab/analytics_permission">Analytics Requests</a> page, visible to any <es>admin</es> user. Once the <es>admin</es> user approves the request, any team member can access the Analytics page.</p>
+<p>By default, the Analytics page is disabled for every project because computing the analytical charts is a resource-intensive task and might temporarily influence the responsiveness of the application, especially when triggered in parallel with other training/preannotation jobs. However, users can file a request to enable the Analytics page, which can be approved by any <a href="/docs/en/alab/user_management#user-groups">admin user</a>.</p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/enable_analytics.gif" style="width:100%;" /></p>
+<p>When the Analytics page of a project is opened for the first time, the message <strong>Analytics Dashboard Not Enabled for This Project</strong> is displayed. Click <strong>Send Request</strong> to ask an admin to enable it.</p>
 
-<p>A refresh button is present on the top-right corner of the Analytics page. The Analytics charts doesn’t automatically reflect the changes made by the annotators (like creating tasks, adding new completion, etc.). Updating the analytics to reflect the latest changes can be done using the refresh button.</p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_not_enabled.png" alt="Analytics dashboard not enabled" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/refresh.png" style="width:100%;" /></p>
+<p>The request is published in <strong>Settings &gt; Request Center</strong>, on the <strong>Analytics</strong> tab, visible to any <es>admin</es> user. Pending requests can be approved from the <strong>Pending</strong> tab; approved projects are listed on the <strong>Granted</strong> tab, where access can also be revoked. Once the <es>admin</es> user approves the request, any team member can access the Analytics page.</p>
+
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/request_center_analytics.png" alt="Request Center - Permission for Analytics" style="width:100%;" /></p>
+
+<p>The Analytics charts don’t automatically reflect the changes made by the annotators (like creating tasks, adding new completions, etc.). Use the refresh button in the top-right corner of the Analytics page to update the charts; a message is displayed while the charts are being refreshed.</p>
+
+<p>The Analytics section of a project has four pages, available in the left navigation under <strong>Analytics</strong>: <strong>Overview</strong>, <strong>Labels &amp; Data Quality</strong>, <strong>Team Productivity</strong> and <strong>Inter-Annotator Agreement</strong>. Most charts have a download button to export the data used for the chart.</p>
 
 <blockquote>
   <p><strong>Note:</strong> In evaluation projects with multiple rating questions, analytics aggregate results <strong>per question</strong> so teams can compare models or responses across individual criteria (e.g., accuracy, coherence, safety) without additional setup.</p>
 </blockquote>
 
-<h3 id="task-analytics">Task Analytics</h3>
+<h3 id="overview">Overview</h3>
 
-<p>To access Task Analytics, navigate on the first tab of the <es>Analytics</es> Dashboard, called <bl>Tasks</bl>. The following blog post explains how to <a href="https://www.johnsnowlabs.com/improving-annotation-quality-using-analytics-in-the-annotation-lab/">Improve Annotation Quality using Task Analytics in the Generative AI Lab</a>.</p>
+<p>The <strong>Overview</strong> page shows the key metrics of the project at the top: <strong>Total Tasks</strong> (and how many were added in the last 30 days), <strong>Completion Rate</strong>, <strong>Reviewed Rate</strong> and <strong>Total Completions</strong> (with the number of starred and draft completions; use the period selector to filter by time). Below the metrics, three tabs summarize the project. The following blog post explains how to <a href="https://www.johnsnowlabs.com/improving-annotation-quality-using-analytics-in-the-annotation-lab/">Improve Annotation Quality using Task Analytics in the Generative AI Lab</a>.</p>
 
-<p>Below are the charts included in the Tasks section.</p>
+<p><strong>Task Summary</strong> shows the <strong>Tasks By Status</strong> chart (distribution of tasks across statuses) and the <strong>Progress Summary</strong> chart (number of assigned tasks according to status, for each annotator).</p>
 
-<p><strong>Total number of task in the Project</strong></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_overview.png" alt="Analytics Overview - Task Summary" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_tasks.png" style="width:100%;" /></p>
+<p><strong>Productivity</strong> shows the <strong>Submitted Completions Over Time</strong> chart (timeline of task submissions by annotator) and the <strong>Average Task Length</strong> chart (average number of tokens across tasks by annotator).</p>
 
-<p><strong>Total number of task in a Project in last 30 days</strong></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_overview_productivity.png" alt="Analytics Overview - Productivity" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_tasks_last_30_days.png" style="width:100%;" /></p>
+<p><strong>Inter-Annotator Agreement</strong> shows a quick comparison between two annotators for the selected entity type (see <a href="#inter-annotator-agreement-iaa">Inter-Annotator Agreement</a> below).</p>
 
-<p><strong>Breakdown of task in the Project by Status</strong></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_overview_iaa.png" alt="Analytics Overview - Inter-Annotator Agreement" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/tasks_by_status.png" style="width:100%;" /></p>
+<h3 id="labels--data-quality">Labels &amp; Data Quality</h3>
 
-<p><strong>Breakdown of task by author</strong></p>
+<p>The <strong>Labels &amp; Data Quality</strong> page has two tabs. Use the <strong>Choose Entity Type</strong> selector to pick the type of annotations to analyze (for example NER).</p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/tasks_created_by.png" style="width:100%;" /></p>
+<p><strong>Label Frequency</strong> includes the following charts:</p>
+<ul>
+  <li><strong>Total Label Frequency Across Ground Truth Completions</strong>: total number of occurrences of each label.</li>
+  <li><strong>Average Label Frequency Per Completion</strong>: average number of occurrences of each label in a completion.</li>
+  <li><strong>Label Frequency Across Teams</strong>: total number of times a label was annotated by each team member.</li>
+</ul>
 
-<p><strong>Summary of task status for each annotator</strong></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_label_frequency.png" alt="Label Frequency charts" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/annotator_summary.png" style="width:100%;" /></p>
+<p><strong>Label Variability</strong> includes the following charts:</p>
+<ul>
+  <li><strong>Total Vs Distinct Values By Label Across Completions</strong>: total vs distinct count of the values annotated with each label.</li>
+  <li><strong>Average Number Of Tokens By Label</strong>.</li>
+  <li><strong>Numeric Values</strong>: number of label occurrences that include numeric values.</li>
+</ul>
 
-<p><strong>Total number of label occurrences across all completions</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_label_frequency_across_completions.png" style="width:100%;" /></p>
-
-<p><strong>Average number of label occurrences for each completion</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/average_label_frequency_per_completion.png" style="width:100%;" /></p>
-
-<p><strong>Total number of label occurrences across all completions for each annotator</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/label_frequency_by_annotator.png" style="width:100%;" /></p>
-
-<p><strong>Total vs distinct count of labels across all completions</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_vs_distinct_by_label_across_completions.png" style="width:100%;" /></p>
-
-<p><strong>Average number of tokens by label</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/average_number_of_tokens_by_label.png" style="width:100%;" /></p>
-
-<p><strong>Total number of label occurrences that include numeric values</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/numeric_values_across_labels.png" style="width:100%;" /></p>
-
-<p><br /></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_label_variability.png" alt="Label Variability charts" style="width:100%;" /></p>
 
 <h3 id="team-productivity">Team Productivity</h3>
 
-<p>To access Team Productivity charts, navigate on the second tab of the <es>Analytics</es> Dashboard, called <bl>Team Productivity</bl>. The following blog post explains how to <a href="https://www.johnsnowlabs.com/keep-track-of-your-team-productivity-in-the-annotation-lab/">Keep Track of Your Team Productivity in the Generative AI Lab</a>.</p>
+<p>The <strong>Team Productivity</strong> page has three tabs. The following blog post explains how to <a href="https://www.johnsnowlabs.com/keep-track-of-your-team-productivity-in-the-annotation-lab/">Keep Track of Your Team Productivity in the Generative AI Lab</a>.</p>
 
-<p>Below are the charts included in the Team Productivity section.</p>
+<p><strong>Completions</strong> includes the <strong>Total Vs Ground Truth Completions</strong> chart (total completions vs ground truth completions for each annotator), the <strong>Submitted Completions Over Time</strong> chart and the <strong>Completion Trend Over Time</strong> chart (total and new completions over time).</p>
 
-<p><strong>Total number of completions in the Project</strong></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_team_completions.png" alt="Team Productivity - Completions" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_completions.png" style="width:100%;" /></p>
+<p><strong>Review</strong> includes the <strong>Average Tokens For Submitted/Reviewed Tasks</strong>, <strong>Average Reviews Per Annotator</strong>, <strong>Submitted Vs. Reviewed Tasks Ratio</strong> and <strong>Total Tokens Across Submitted/Reviewed Tasks</strong> charts.</p>
 
-<p><strong>Total number of completions in the Project in the last 30 days</strong></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_team_review.png" alt="Team Productivity - Review" style="width:100%;" /></p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_completions_in_last_30_days.png" style="width:100%;" /></p>
+<p><strong>Time Metrics</strong> includes the <strong>Average Time Spent On A Task</strong>, <strong>Average Edit Time Spent On One Task</strong> and <strong>Average Number Of Edits Per Tasks</strong> charts. Use the <strong>Unit</strong> selector to change the time unit.</p>
 
-<p><strong>Total number of completions for each Annotator</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/total_number_of_completions_per_annotator.png" style="width:100%;" /></p>
-
-<p><strong>Total number of completions submitted over time for each Annotator</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/submitted_completions_over_time_per_annotator.png" style="width:100%;" /></p>
-
-<p><strong>Average time spent by the Annotator in each task</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/average_time_annotator_spent_on_one_task.png" style="width:100%;" /></p>
-
-<p><strong>Total number of completions submitted over time</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/submitted_completions_over_time.png" style="width:100%;" /></p>
-
-<p><br /></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_team_time.png" alt="Team Productivity - Time Metrics" style="width:100%;" /></p>
 
 <h3 id="inter-annotator-agreement-iaa">Inter-Annotator Agreement (IAA)</h3>
 
 <p>Inter-Annotator Agreement (IAA) charts allow teams to compare annotations produced by <es>Annotators</es>, <es>Reviewers</es>, or <es>Managers</es>.<br />
 IAA is available for <strong>NER projects — including those that use HTML content</strong> — so rich-text/HTML labeling workflows benefit from the same agreement metrics as plain-text projects.</p>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/iaa_analytics.gif" style="width:100%;" /></p>
-
-<p>Inter Annotator Agreement charts can be used by <es>Annotators</es>, <es>Reviewers</es>, and <es>Managers</es> for identifying contradictions or disagreements within the starred completions (Ground Truth). When multiple annotators work on same tasks, IAA charts are handy to measure how well the annotations created by different annotators align. IAA chart can also be used to identify outliers in the labeled data, or to compare manual annotations with model predictions.</p>
-
-<p>To access IAA charts, navigate on the third tab of the <es>Analytics</es> Dashboard of NER projects, called <bl>Inter-Annotator Agreement</bl>. Several charts should appear on the screen with a default selection of annotators to compare. The dropdown selections on top-left corner of each chart allow you to change annotators for comparison purposes. There is another dropdown to select the label type for filtering between NER labels and Assertion Status labels for projects containing both NER and Assertion Status entities. It is also possible to download the data generated for some chart in CSV format by clicking the download button just below the dropdown selectors.</p>
+<p>Inter Annotator Agreement charts can be used by <es>Annotators</es>, <es>Reviewers</es>, and <es>Managers</es> for identifying contradictions or disagreements within the starred completions (Ground Truth). When multiple annotators work on same tasks, IAA charts are handy to measure how well the annotations created by different annotators align. IAA charts can also be used to identify outliers in the labeled data or to compare manual annotations with model predictions.</p>
 
 <blockquote>
   <p><strong>Note:</strong> Only the <es>Submitted</es> and <es>starred (Ground Truth)</es> completions are used to render these charts.</p>
@@ -752,41 +724,30 @@ IAA is available for <strong>NER projects — including those that use HTML cont
 
 <p>The following blog post explains how your team can <a href="https://www.johnsnowlabs.com/reach-consensus-faster-by-using-iaa-charts-in-the-annotation-lab/">Reach Consensus Faster by Using IAA Charts in the Generative AI Lab</a>.</p>
 
-<p>Below are the charts included in the Inter-Annotator Agreement section.</p>
+<p>The <strong>Inter-Annotator Agreement</strong> page has two tabs.</p>
 
-<p><strong>High-level IAA between annotators on all common tasks</strong></p>
+<p><strong>IAA Overview</strong>: choose two annotators and an entity type to compare using the selectors at the top. The tab includes:</p>
+<ul>
+  <li><strong>Overall IAA Between Annotators On All Common Tasks</strong>: high-level agreement and disagreement percentages.</li>
+  <li><strong>Annotators Comparison (By Chunks)</strong>: agreement across label categories.</li>
+  <li><strong>IAA Between Annotators On All Common Tasks</strong>: detailed breakdown of agreement and disagreement instances (task ID, chunk, label assigned by each annotator, agreement and context).</li>
+  <li><strong>Prediction Vs Ground Truth</strong>: entity-level comparison between an annotator and the pre-annotation model.</li>
+</ul>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/high_level_iaa_between_annotators_on_all_common_tasks.png" style="width:100%;" /></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_iaa_overview.png" alt="IAA Overview" style="width:100%;" /></p>
 
-<p><strong>IAA between annotators for each label on all common tasks</strong></p>
+<p><strong>Chunk Level Analysis</strong> includes:</p>
+<ul>
+  <li><strong>All Chunks Extracted By</strong> an annotator: complete list of extracted chunks with their label and context.</li>
+  <li><strong>Chunks Extracted By</strong> an annotator: frequency of each chunk and label.</li>
+  <li><strong>Extracted Text Chunks Grouped By</strong> label: how many times each annotator annotated a chunk with the selected label.</li>
+</ul>
 
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/iaa_between_annotators_on_all_common_tasks.png" style="width:100%;" /></p>
-
-<p><strong>Comparison of annotations by annotator on each chunk</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/annotators_comparison_by_chunk.png" style="width:100%;" /></p>
-
-<p><strong>Comparison of annotations by model and annotator (Ground Truth) on each chunk</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/prediction_vs_groundtruth.png" style="width:100%;" /></p>
-
-<p><strong>All chunks annotated by an annotator</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/all_chunks_extracted_by_annotator.png" style="width:100%;" /></p>
-
-<p><strong>Frequency of labels on chunks annotated by an annotator</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/chunks_extracted_by_annotator.png" style="width:100%;" /></p>
-
-<p><strong>Frequency of a label on chunks annotated by each annotator</strong></p>
-
-<p><img class="image image__shadow" src="/assets/images/annotation_lab/4.1.0/analytics/chunks_extracted_by_label.png" style="width:100%;" /></p>
+<p><img class="image image__shadow" src="/assets/images/annotation_lab/new_ui/productivity/analytics_iaa_chunks.png" alt="Chunk Level Analysis" style="width:100%;" /></p>
 
 <h2 id="download-data-used-for-charts">Download data used for charts</h2>
 
-<p>CSV file for specific charts can be downloaded using the new download button which will call specific API endpoints: /api/projects/{project_name}/charts/{chart_type}/download_csv</p>
-
-<p><img src="https://user-images.githubusercontent.com/17021686/158564836-691a2b79-f3ca-4317-ad31-51cfbc9d71df.gif" alt="Screen Recording 2022-03-08 at 3 47 49 PM" /></p>
+<p>The data used for a chart can be downloaded as a CSV file using the download button in the top-right corner of the chart. The download calls the API endpoint <code class="language-plaintext highlighter-rouge">/api/projects/{project_name}/charts/{chart_type}/download_csv</code>.</p>
 
 <h2 id="annotation-instructions-for-labels">Annotation Instructions for Labels</h2>
 <p>Admin users can add annotation instructions to labels directly from the <code class="language-plaintext highlighter-rouge">Customize Labels</code> page during project setup.</p>
@@ -829,7 +790,7 @@ IAA is available for <strong>NER projects — including those that use HTML cont
 <p><img src="/assets/images/annotation_lab/6.7.0/16.gif" alt="670image" /></p>
 
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

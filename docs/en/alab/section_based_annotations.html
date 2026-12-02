@@ -682,7 +682,7 @@ With Section-Based Annotation, Generative AI Lab offers a more granular approach
 
 <h2 id="task-splitting">Task Splitting </h2>
 
-<p>The project definition wizard introduces the task-splitting feature as an independent step, following the content type definition. In this second step of the project definition, users can opt for annotating the entire task at hand by choosing the “Entire Document” option or annotating only the relevant sections by choosing the “Relevant Sections” option.
+<p>Task splitting is configured in the <strong>Annotation Definition</strong> step of the project configuration (<strong>Setup &gt; Configuration</strong>), right after the <strong>Content Type</strong> step. Users can opt for annotating the entire task by choosing the <strong>Entire Document</strong> card, or annotating only the relevant sections by choosing the <strong>Relevant Sections</strong> card. Selecting <strong>Relevant Sections</strong> displays the options to split the document (1), the table of section rules (2) and the names of additional sections (3).
 Three methods are available for splitting your tasks:</p>
 
 <p><strong>Split by Page:</strong>
@@ -694,7 +694,7 @@ Text tasks can be divided into paragraphs by using a dynamic regex such as “\n
 <p><strong>Split by Sentence:</strong>
 This selection enables users to partition text documents into individual sentences, using single or multiple delimiters. The full-stop sign ‘.’ is the default delimiter used to identify sentence boundaries. Since a sentence may end with various delimiters. users have the flexibility to include multiple delimiters for sentence segmentation.</p>
 
-<p><img src="/assets/images/annotation_lab/5.1.0/2.gif" alt="split-document-into-sections" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/section_based/relevant_sections_rules.gif" alt="Relevant Sections: splitting and section rules" title="lit_shadow" /></p>
 
 <p><strong>IMPORTANT REMARKS:</strong></p>
 <ul>
@@ -725,12 +725,10 @@ Four types of rules can be combined to identify relevant sections:</p>
 <h3 id="classifier-based-rules">Classifier-Based Rules:</h3>
 <p>Identification of relevant sections can also be done using pre-trained classifier models. Users can select one classifier from the available ones (downloaded or trained within Generative AI Lab) and pick the classes considered relevant for the current project. Those will be associated to a section name. Multiple relevant sections can be created with the same classifier. Please note that only one classifier can be used for section classification as part of one project. Saving this rule will deploy a classifier server, which can be viewed on the Cluster page. Licensed classifiers require a free valid license to run, and the deployment of a classifier is subject to the availability of server capacity.</p>
 
-<p><img src="/assets/images/annotation_lab/5.1.0/4.gif" alt="Screen Recording 2023-06-29 at 5 02 24 PM" /></p>
+<p>To add a rule, click <strong>ADD NEW RULE</strong>, enter the <strong>Section Name</strong>, pick the rule type in <strong>Section Rules</strong> (<strong>Section Index</strong>, <strong>Including Keywords</strong>, <strong>Including Regex</strong> or <strong>Classified by</strong>) and fill in <strong>Define Rules</strong>. Click <strong>Save Section</strong> to save the rules (see the animation above).</p>
 
 <h3 id="merge-consecutive-sections-for-simplified-workflows">Merge Consecutive Sections for Simplified Workflows:</h3>
 <p>Successive sections with the same name can be merged into one section. This feature is available by checking the corresponding option below the section definition widget. This simplifies the annotation process by grouping together neighboring sections with the same name for which the same taxonomy applies. </p>
-
-<p><img src="/assets/images/annotation_lab/5.1.0/5.gif" alt="merge-consecutive-sections" />)</p>
 
 <p><strong>IMPORTANT REMARKS:</strong></p>
 
@@ -741,13 +739,13 @@ Four types of rules can be combined to identify relevant sections:</p>
 <h2 id="section-specific-taxonomies">Section Specific Taxonomies</h2>
 <p>The section-based annotation options provide users with the flexibility to customize and configure the labels and choices that are displayed in specific sections. This setup can be conveniently accomplished via the project configuration page, which presents a visual mode for label customization.</p>
 
-<p><img src="/assets/images/annotation_lab/5.1.0/7.gif" alt="SectionBasedLabelOption" /></p>
+<p>In the <strong>Label Customization</strong> step, click <strong>Associate Sections</strong> to open the <strong>Section Association</strong> dialog. It shows a matrix with the labels (or choices, using the <strong>LABELS</strong> / <strong>CHOICES</strong> toggle) as rows and the sections as columns. Check the sections where each label or choice should be available and click <strong>Done</strong>, then <strong>Save Config</strong>. Labels that are not associated with any section are available in all sections.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/section_based/section_association.gif" alt="Associating labels with sections" title="lit_shadow" /></p>
 
 <p>In the case of Named Entity Recognition (NER) labels, users can simply click on individual labels and choose the specific sections where they want the label to be visible. By doing so, users have the ability to define the sections within the task where each NER label should appear, ensuring that the annotation is precise and applicable to the intended sections.</p>
 
 <p>Similarly, for choices, users can navigate to the three-dot menu, typically located next to each choice name. By selecting this menu, users can access the configuration settings to designate the relevant sections where the particular choice should be displayed. This feature allows users to tailor the choices available for annotation in specific sections, making the annotation process more precise and efficient.</p>
-
-<p><img src="/assets/images/annotation_lab/5.1.0/8.png" alt="ChoiceSecitonOption" /></p>
 
 <p>By providing the ability to configure labels and choices at the section level, users can ensure that their annotation efforts are focused on the most relevant parts of the text. This ensures that the annotation process is efficient, saving valuable time and resources. Ultimately, this level of customization empowers users to create high-quality annotations tailored to their specific tasks and objectives.</p>
 
@@ -773,9 +771,13 @@ Four types of rules can be combined to identify relevant sections:</p>
 <h3 id="start-from-the-default-relevant-sections">Start from the Default Relevant Sections</h3>
 <p>When importing a new task, the relevant sections are automatically created based on the rules defined on the section configuration page. This division allows the annotator to focus on annotating the relevant sections individually. By breaking down the task into manageable sections, the annotation process becomes more focused and efficient.</p>
 
-<p>When a task is opened in the annotation screen, a new completion is generated by default, based on the automatically detected sections. The first relevant section is active by default and shown as highlighted in the yellow background (see item 7 on the below image) on the UI. Additionally, the name of the active section is displayed in the top bar (5), providing clear context to the user.</p>
+<p>When a task is opened in the annotation screen, a new completion is generated by default, based on the automatically detected sections. The first relevant section is active by default and shown highlighted with a yellow background, while the text outside the relevant sections is greyed out. The name of the active section is displayed in the <strong>Section Controls</strong> bar above the labels (for example <em>Active: History</em>), next to the button for creating a section, the button for deleting the active section, and the arrows for navigating between sections. Only the labels associated with the active section are displayed.</p>
 
-<p><img src="/assets/images/annotation_lab/5.1.0/10.png" alt="section options" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/section_based/section_labeling_page.png" alt="Labeling page with relevant sections" title="lit_shadow" /></p>
+
+<p>Click a section in the text to make it active; the list of labels is updated to show the labels available for that section.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/section_based/section_switch_labels.gif" alt="Switching sections" title="lit_shadow" /></p>
 
 <h3 id="manual-creationremoval-of-relevant-section">Manual Creation/Removal of Relevant Section</h3>
 <p>There may be occasions when the predefined rules do not accurately capture the necessary relevant sections. For such scenarios, the user has the option to manually select the required text regions within the document and add a new section using the ‘Create’ button located at the top of the annotation area (see item 2 in the below image). A pop-up window allows users to choose the section to which the selected region belongs. (see item 3 in the image below). This ensures that no relevant information is overlooked or omitted during the annotation process. The custom-created sections are specific to the completions created by each user, and it can be possible that different users will submit starred completions with different relevant sections for the same task. This type of situation should be discussed in Inter Annotator Agreement meetings and consensus should be reached on what defines a relevant section. </p>
@@ -786,7 +788,7 @@ Four types of rules can be combined to identify relevant sections:</p>
 It is also possible to remove an existing section. For this, users can simply click on the delete button associated with that section (see item 4 on the above images).</p>
 
 <h3 id="navigating-between-relevant-sections">Navigating Between Relevant sections</h3>
-<p>Users can easily navigate to relevant sections using the ‘Previous’ and ‘Next’ buttons. Clicking these navigation buttons moves the user’s view to the appropriate area where the relevant section is located. If the relevant section is on the next page, the display will automatically transition to that page, ensuring seamless access to the desired section.</p>
+<p>Users can easily navigate to relevant sections using the arrow buttons in the <strong>Section Controls</strong> bar. Clicking these navigation buttons moves the user’s view to the appropriate area where the relevant section is located. If the relevant section is on the next page, the display will automatically transition to that page, ensuring seamless access to the desired section.</p>
 
 <h3 id="cloning-completions-with-custom-sections">Cloning Completions with Custom Sections</h3>
 <p>In section-based tasks, cloning a completion entails automatically duplicating the section as well as the associated annotations.</p>
@@ -836,7 +838,7 @@ When enabled, pre-annotation focuses only on the sections defined in the user’
 <p><img src="/assets/images/annotation_lab/5.2.2/5.gif" alt="union-section" /></p>
 
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

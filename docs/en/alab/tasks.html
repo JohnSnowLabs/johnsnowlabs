@@ -628,9 +628,11 @@ function wrapWordInSpan(data, wordToWrap) {
 
 <!-- end custom article top snippet --><div class="article__content" itemprop="articleBody"><div class="h3-box">
 
-  <p>The <strong>Tasks</strong> screen displays a list of all documents imported into the current project. Each task includes metadata such as import time, importing user, and the annotators and reviewers assignedk.</p>
+  <p>The <strong>Tasks</strong> screen displays a list of all documents imported into the current project. Each task card shows the task ID and title, any assigned tags, the number of assigned annotators and reviewers, the task status, the import date, the number of comments and the user who imported it.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.2.0/tasks.png" alt="Task Assignment" title="lit_shadow" /></p>
+  <p>Use the <strong>Manager</strong>, <strong>Reviewer</strong> and <strong>Annotator</strong> switch in the top-right corner to see the task list as it appears for each of your roles in the project. The toolbar holds the search box (with <strong>All</strong> and <strong>GT Completions</strong> options), <strong>Filters</strong>, <strong>Sort</strong>, export and import shortcuts, <strong>Select Tasks</strong>, <strong>Assign Tasks</strong> and <strong>Pre-Annotate</strong>.</p>
+
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/tasks_list.png" alt="The Tasks page" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -642,18 +644,18 @@ function wrapWordInSpan(data, wordToWrap) {
   <p>To assign a task:</p>
 
   <ol>
-    <li>Navigate to the task page.</li>
-    <li>Select one or more tasks.</li>
-    <li>Use the Assign dropdown to choose the annotator(s).</li>
+    <li>Navigate to the <strong>Tasks</strong> page and click <strong>Select Tasks</strong>.</li>
+    <li>Select one or more tasks (or <strong>Select All</strong>).</li>
+    <li>Click <strong>Assign Users</strong>, choose one or more annotators under <strong>Assignee</strong> and, optionally, a <strong>Reviewer</strong>, then click <strong>Done</strong>.</li>
   </ol>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_assignment.gif" alt="Task Assignment" title="lit_shadow" /></p>
+  <p>The task card then shows how many annotators and reviewers are assigned (for example <em>2 Annotator &amp; 1 Reviewer</em>). From the same selection toolbar you can also <strong>Assign Tags</strong> or <strong>Delete Task(s)</strong>. Click <strong>Exit Selection Mode</strong> when you are done.</p>
+
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_assignment.gif" alt="Task Assignment" title="lit_shadow" /></p>
 
   <p>You can only assign a task to annotators that have already been added to the project team. For adding an annotator to the project team, select your project and navigate to the <code class="language-plaintext highlighter-rouge">Setup &gt; Team</code> menu item. On the <code class="language-plaintext highlighter-rouge">Add Team Member</code> page, search for the user you want to add, select the role you want to assign to him/her and click on <code class="language-plaintext highlighter-rouge">Add To Team</code> button.</p>
 
-  <p>Project Owners can also be explicitly assigned as annotators and/or reviewers for tasks. It is useful when working in a small team and when the Project Owners are also involved in the annotation process. A filter option <code class="language-plaintext highlighter-rouge">Only Assigned</code> checkbox is available on the labeling page that allows Project Owners to filter the tasks explicitly assigned to them when clicking the <code class="language-plaintext highlighter-rouge">Next</code> button.</p>
-
-  <p><img src="https://user-images.githubusercontent.com/17021686/204805373-4e5a5a7b-a520-4e9f-ad08-452bec165ef8.gif" alt="Task Assignment" title="lit_shadow" /></p>
+  <p>Project Owners can also be explicitly assigned as annotators and/or reviewers for tasks. It is useful when working in a small team and when the Project Owners are also involved in the annotation process. An <strong>Only Assigned</strong> checkbox is available at the bottom of the labeling page that allows Project Owners to filter the tasks explicitly assigned to them when clicking the <code class="language-plaintext highlighter-rouge">Next</code> button.</p>
 
   <blockquote>
     <p><strong>NOTE:</strong> When upgrading from an older version of the Generative AI Lab, the annotators will no longer have access to the tasks they worked on unless they are assigned to those explicitely by the admin user who created the project. Once they are assigned, they can resume work and no information is lost.</p>
@@ -698,16 +700,16 @@ function wrapWordInSpan(data, wordToWrap) {
   <p>On the Annotator’s Task page, the task status will be shown with regards to the context of the logged-in Annotator’s work. As such, if the same task is assigned to two annotators then:</p>
 
   <ul>
-    <li>if annotator1 is still working and not submitted the task, then he/she will see task status as <em>In-progress</em></li>
+    <li>if annotator1 is still working and has not submitted the task, the task shows as <em>In Progress</em> in the <strong>Manager</strong> view, because not all assigned annotators have submitted;</li>
   </ul>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_in_progress.png" alt="Task Assignment" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_status_manager_view.png" alt="Task status in the Manager view" title="lit_shadow" /></p>
 
   <ul>
-    <li>if annotator2 submits the task from his/her side then he/she will see task status as <em>Submitted</em></li>
+    <li>if annotator2 submits the task from his/her side, then he/she will see the task status as <em>Submitted</em> in the <strong>Annotator</strong> view.</li>
   </ul>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_submitted.png" alt="Task Assignment" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_status_annotator_view.png" alt="Task status in the Annotator view" title="lit_shadow" /></p>
 
   <p>The following statuses are available on the Annotator’s view.</p>
 
@@ -719,7 +721,9 @@ function wrapWordInSpan(data, wordToWrap) {
     <li><strong>To Correct</strong> - Reviewer has rejected the submitted work. In this case, the star is removed from the reviewed completion. The annotator should start working on the task and resubmit.</li>
   </ul>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_reject_completion.gif" alt="Task Assignment" title="lit_shadow" /></p>
+  <p>To review a submitted completion, the reviewer opens the task in the <strong>Reviewer</strong> view, selects the completion in the <strong>Versions</strong> tab and clicks <strong>Add your review</strong>. In the <strong>Finish Your Review</strong> panel, the reviewer chooses <strong>Approve</strong> or <strong>Request Changes</strong>, optionally writes <strong>Feedback</strong> for the annotator, and clicks <strong>Submit Review</strong>. Hover over or click the review icon next to the completion to see the review status and feedback.</p>
+
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/review_request_changes.gif" alt="Requesting changes on a submitted completion" title="lit_shadow" /></p>
 
   <blockquote>
     <p><strong>Note:</strong> The status of a task is maintained/available only for the annotators assigned to the task.</p>
@@ -741,14 +745,12 @@ function wrapWordInSpan(data, wordToWrap) {
     <li><strong>Implement Changes:</strong> The annotator can then make the required changes based on the detailed feedback provided by the reviewer.</li>
   </ol>
 
-  <p><img src="/assets/images/annotation_lab/6.4.0/7.gif" alt="GenaiImage" /></p>
-
   <p><strong>To Enable</strong>:</p>
   <ul>
-    <li>The project manager must enable the option <strong>“Allow annotators to view completions from reviewers”</strong> in the project settings.</li>
+    <li>The project manager must enable the option <strong>Allow Annotators to view Completion from Reviewers</strong> under <strong>Configure Completions</strong> in the <strong>Advanced</strong> step of the project configuration (<strong>Setup &gt; Configuration</strong>).</li>
   </ul>
 
-  <p><img src="/assets/images/annotation_lab/6.4.0/6.png" alt="GenaiImage" />&gt;</p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/advanced_options_reviewer_completions.png" alt="Allow Annotators to view Completion from Reviewers option" title="lit_shadow" /></p>
 
   <p><strong>Benefits</strong>:</p>
   <ul>
@@ -780,25 +782,17 @@ When a user selects a preferred number of visible tasks from the dropdown, that 
   <h2 id="task-filters">Task Filters</h2>
 
   <p>As normally annotation projects involve a large number of tasks, the Task page includes filtering and sorting options which will help users identify the tasks he/she needs.
-Tasks can be sorted by time of import ascending or descending.</p>
+Click <strong>Sort</strong> to order tasks <strong>By Date</strong> (time of import) or <strong>By Title</strong>.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_sort.png" alt="Task Assignment" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_sort.png" alt="Task sort options" title="lit_shadow" /></p>
 
-  <p>Tasks can be filtered by the assigned tags, by the user who imported the task and by the status.</p>
+  <p>Click <strong>Filters</strong> to filter tasks by <strong>Status</strong> (All, Incomplete, In Progress, Submitted, Reviewed, To Correct; the number of tasks is shown for each status), <strong>Author</strong> (the user who imported the task), <strong>Tags</strong>, <strong>Assignee</strong> and <strong>Reviewer</strong>. Click <strong>Show Results</strong> to apply the filters, or <strong>Reset</strong> to clear them. Multiple tags can be selected to enhance filtering precision.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_tag.png" alt="Task Assignment" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_filter_tags.gif" alt="Filtering tasks by tag" title="lit_shadow" /></p>
 
-  <p>There is also a search functionality which will identify the tasks having a given string on their name.</p>
+  <p>There is also a search functionality which will identify the tasks having a given string in their name.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_search.png" alt="Task Assignment" title="lit_shadow" /></p>
-
-  <p>The number of tasks visible on the screeen is customizable by selecting the predefined values from the Tasks per page drop-down.</p>
-
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_filters.gif" alt="Task Assignment" title="lit_shadow" /></p>
-
-  <p>Multiple tag filters can be selected to enhance filtering precision.</p>
-
-  <p><img src="/assets/images/annotation_lab/4.10.0/7.gif" alt="filter" /></p>
+  <p>The number of tasks visible on the screen is customizable using the <strong>Show</strong> selector at the bottom of the page.</p>
 
 </div>
 <div class="h3-box">
@@ -839,14 +833,18 @@ Tasks can be sorted by time of import ascending or descending.</p>
 
   <p><img src="/assets/images/annotation_lab/4.1.0/task_search_person_leonardo.png" alt="Task Assignment" title="lit_shadow" /></p>
 
+  <p>In the new interface, type the query in the task search box and press <code class="language-plaintext highlighter-rouge">Enter</code>. For example, the query <code class="language-plaintext highlighter-rouge">label:TEST=chest X-ray</code> returns the tasks where <em>chest X-ray</em> is labeled as TEST:</p>
+
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_search_label.gif" alt="Searching tasks by label" title="lit_shadow" /></p>
+
 </div>
 <div class="h3-box">
 
   <h2 id="comments">Comments</h2>
 
-  <p>Comments can be added to each task by any team member. This is done by clicking the <code class="language-plaintext highlighter-rouge">View comments</code> link present on the rightmost side of each Task in the Tasks List page. It is important to notice that these comments are visible to everyone who can view the particular task.</p>
+  <p>Comments can be added to each task by any team member. Open the task and click the comments icon (speech bubble) in the labeling page toolbar, type the comment and click <strong>Add</strong>. Comments can be edited or deleted using the icons next to them. The number of comments is shown on each task card in the Tasks list. It is important to notice that these comments are visible to everyone who can view the particular task.</p>
 
-  <p><img src="/assets/images/annotation_lab/4.1.0/task_comment.png" alt="Task Assignment" title="lit_shadow" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/task_comments.png" alt="Task comments" title="lit_shadow" /></p>
 
   <h2 id="bulk-task-assignment">Bulk Task Assignment</h2>
   <p>Bulk assignment allows up to 200 unassigned tasks to be distributed at once.</p>
@@ -861,24 +859,25 @@ Tasks can be sorted by time of import ascending or descending.</p>
 
   <p><strong>Bulk Assignment Process</strong></p>
   <ul>
-    <li>Click on the “Assign Task” button.</li>
-    <li>Select the annotators to whom you wish to assign tasks.</li>
-    <li>Specify the number of tasks to assign to each annotator.</li>
-    <li>Define any required criteria for task selection.</li>
-    <li>Click on “Assign” to complete the process.</li>
+    <li>Click the <strong>Assign Tasks</strong> button on the Tasks page.</li>
+    <li>Choose <strong>Equal distribution</strong> (distribute unassigned tasks as evenly as possible between the selected annotators) or <strong>Manual task count</strong> (enter how many tasks each annotator should receive).</li>
+    <li>Set the <strong>Task Count</strong> and the <strong>Criteria</strong> (for example <strong>Random</strong>) for selecting tasks.</li>
+    <li>Select the annotators under <strong>Annotator Selection</strong>; use <strong>Add Annotator to Assign</strong> for more annotators.</li>
+    <li>Optionally turn on <strong>Enable common tasks for IAA</strong> to assign the same subset of tasks to every selected annotator for inter-annotator agreement.</li>
+    <li>Click <strong>Assign</strong> to complete the process.</li>
   </ul>
 
-  <p><img src="/assets/images/annotation_lab/7.1.0/2.gif" alt="710image" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/bulk_task_assignment.gif" alt="Bulk task assignment" title="lit_shadow" /></p>
 
   <p><strong>Notes</strong>
 <em>- The maximum number of tasks that can be assigned at once is 200.</em>
 <em>- If the total number of unassigned tasks is less than the selected task count, all unassigned tasks will be assigned to the first selected annotator.</em></p>
 
-  <p><img src="/assets/images/annotation_lab/7.1.0/3.gif" alt="710image" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/tasks/bulk_assign_tasks.png" alt="Assign Tasks dialog" title="lit_shadow" /></p>
 
 </div>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

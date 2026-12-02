@@ -644,14 +644,14 @@ Here’s a quick guide:</p>
     <p><strong>Setting up and Validating the Service Provider:</strong></p>
 
     <ol>
-      <li>From the <strong>Tasks</strong> page, click <strong>Import</strong> and navigate to the <strong>Generate Synthetic Task</strong> tab.</li>
-      <li>Provide an appropriate prompt in the <strong>Write Prompt</strong> field and click the settings icon on the right side of the page.</li>
-      <li>Enter the API endpoint URL and secret key, then click <strong>Validate</strong>.</li>
-      <li>After validation, set the desired <strong>Temperature</strong> and <strong>Number of Tasks to Generate</strong>.</li>
-      <li>Click <strong>Generate</strong> to create synthetic tasks.</li>
+      <li>Open the project’s <strong>Import</strong> page and select the <strong>Generate Synthetic Tasks</strong> tab.</li>
+      <li>Provide an appropriate prompt in the <strong>Write Prompt</strong> field and click the settings (gear) icon next to <strong>Generate Result</strong>.</li>
+      <li>In the <strong>Configure Parameters</strong> dialog, choose the <strong>Service Provider</strong>, then enter the <strong>Service Provider Endpoint</strong>, <strong>Model Name</strong> and <strong>Secret Key</strong> (and optionally a <strong>Description</strong> and extra <strong>Parameters</strong> as key–value pairs).</li>
+      <li>Set the desired <strong>Temperature</strong> and <strong>Number of text to generate</strong>, then click <strong>Validate</strong>.</li>
+      <li>Click <strong>Generate Result</strong> to create synthetic texts. The results are listed under <strong>Generated Tasks</strong>, where you can select them and click <strong>Import</strong> to add them as tasks, or <strong>Download</strong> them.</li>
     </ol>
 
-    <p><img src="/assets/images/annotation_lab/5.5.0/4.gif" alt="Synthetictaskgeneration" /></p>
+    <p><img src="/assets/images/annotation_lab/new_ui/synthetic/configure_llm_parameters.png" alt="Configure Parameters dialog for synthetic task generation" title="lit_shadow" /></p>
 
   </div>
 
@@ -660,10 +660,10 @@ The <strong>Temperature</strong> parameter controls the creativity or randomness
   <ul>
     <li>Higher values (e.g., 0.7) yield more diverse and creative outputs.</li>
     <li>Lower values (e.g., 0.2) produce more deterministic and focused outputs.<br />
-The <strong>Number of Texts to Generate</strong> field determines how many tasks will be created.</li>
+The <strong>Number of text to generate</strong> slider (1–50) determines how many texts are generated in one run. The number is also shown above the <strong>Generate Result</strong> button.</li>
   </ul>
 
-  <p><img src="/assets/images/annotation_lab/5.2.2/1.gif" alt="Synthetic text" /></p>
+  <p><img src="/assets/images/annotation_lab/new_ui/synthetic/generate_synthetic_tasks.png" alt="Generate Synthetic Tasks tab" title="lit_shadow" /></p>
 
 </div>
 
@@ -672,9 +672,9 @@ The <strong>Number of Texts to Generate</strong> field determines how many tasks
 <p>Proportional Augmentation enhances data quality by using testing and transformation techniques to generate new data based on an existing dataset.<br />
 It is especially effective for improving model performance by addressing weaknesses such as case sensitivity, typos, or formatting inconsistencies.<br />
 This approach is useful for <strong>bias and robustness testing</strong>, ensuring that your models produce reliable, high-quality results across diverse inputs.<br />
-After selecting test types and defining <code class="language-plaintext highlighter-rouge">max_proportion</code>, click <strong>Generate Results</strong> to create augmented tasks. The system will enhance existing tasks and generate new ones accordingly.</p>
+Open the <strong>Generate Augmented Data</strong> tab on the Import page and select <strong>Proportional Augmentation</strong>. Tests are grouped into <strong>Bias</strong> and <strong>Robustness</strong>; expand a group to see its tests, search for a test, and select the ones you need. Set the <strong>Max Proportion</strong> for each test, or choose a value for the whole group and click <strong>Apply to all</strong>. After selecting test types and defining <code class="language-plaintext highlighter-rouge">max_proportion</code>, click <strong>Generate Results</strong> to create augmented tasks. The system will enhance existing tasks and generate new ones accordingly.</p>
 
-<p><img src="/assets/images/annotation_lab/6.5.0/2.gif" alt="genAI650" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/synthetic/proportional_augmentation.png" alt="Proportional Augmentation settings" title="lit_shadow" /></p>
 
 <p>Another way to generate augmented tasks is through “<strong>Templatic augmentation</strong>”.</p>
 
@@ -684,7 +684,9 @@ After selecting test types and defining <code class="language-plaintext highligh
 <p><strong>A. Manually Add Templates</strong>
  Users can manually choose templates along with the available labels. They can choose how many results to generate for each template using a scroll bar, which can be set from 1 to 50.</p>
 
-<p><img src="/assets/images/annotation_lab/6.5.0/3.gif" alt="genAI650" /></p>
+<p>Select <strong>Templatic Augmentation</strong> in the <strong>Generate Augmented Data</strong> tab, choose <strong>Manually Add Templates</strong>, and click <strong>Add Template</strong>. Write the template using the project labels listed under <strong>Add Custom Templates</strong> in curly brackets (for example <code class="language-plaintext highlighter-rouge">{PROBLEM}</code>); only labels available in the project are accepted. Use the slider to select the number of results to generate for each template, then click <strong>Generate Results</strong>. Templates can also be generated with <strong>Generate Templates with OpenAI</strong>.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/synthetic/templatic_augmentation_add_template.gif" alt="Adding a template for Templatic Augmentation" title="lit_shadow" /></p>
 
 <p><strong>B. Import Templates from File</strong><br />
 You can also bulk import templates instead of adding them manually.<br />
@@ -692,7 +694,7 @@ Use the <strong>Import Templates</strong> option to upload a file (JSON or CSV) 
 This is ideal for teams who maintain large libraries of reusable templates or want to migrate existing augmentation setups from other projects.<br />
 Once uploaded, all templates in the file will appear in the list and can be edited or adjusted before generating synthetic tasks.</p>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-11T00:00:00+00:00">Nov 11, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

@@ -669,12 +669,16 @@ function wrapWordInSpan(data, wordToWrap) {
 
 <p>Custom LLM providers allow organizations to integrate private, self-hosted, or organization-specific LLM endpoints directly into evaluation and comparison workflows alongside supported providers.</p>
 
-<p>You can configure one or more providers globally from <strong>System Settings → Integration</strong>, where credentials for each service can be securely added.
+<p>You can configure one or more providers globally from <strong>Settings → System Settings → Integrations</strong>, where credentials for each service can be securely added. The <strong>Integrations With External Service Providers</strong> list shows each provider and the projects that use it; click <strong>+</strong> in the <strong>Projects Added</strong> column to link projects, or <strong>Add</strong> to configure a new provider.
 All provider communication is routed through the Generative AI Lab integration layer, enabling centralized credential handling, request management, and standardized provider communication.<br />
 The procedure is consistent across providers: enter the required API keys or access tokens, validate, and save.<br />
 Once configured, these providers are available for selection when creating LLM Evaluation or LLM Comparison projects.</p>
 
-<p><img src="/assets/images/annotation_lab/7.2.0/1.gif" alt="720image" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/llm_eval/integrations_page.png" alt="Integrations page" title="lit_shadow" /></p>
+
+<p>In the <strong>Add New Service Providers</strong> dialog, select the <strong>Service Provider</strong>, enter the <strong>Service Provider Name</strong>, <strong>Service Provider Endpoint</strong>, <strong>Model Name</strong> and <strong>Secret Key</strong>, and optionally adjust the <strong>Temperature</strong>, token limits and rate limits. The <strong>Popular Configurations</strong> list on the right fills in common models. Click <strong>VALIDATE</strong> to check the connection and <strong>INTEGRATE</strong> to save the provider.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/llm_eval/add_service_provider.png" alt="Add New Service Providers dialog" title="lit_shadow" /></p>
 
 <h3 id="creating-an-llm-evaluation-project">Creating an LLM Evaluation Project</h3>
 
@@ -733,7 +737,11 @@ Once configured, these providers are available for selection when creating LLM E
 Generated responses can originate from supported providers or organization-hosted Custom LLM integrations configured through the Integrations page.</li>
 </ol>
 
-<p><img src="/assets/images/annotation_lab/7.2.0/3.gif" alt="720image" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/llm_eval/generate_response_tasks.png" alt="Generate Response button on the Tasks page" title="lit_shadow" /></p>
+
+<p>Once responses are available, the labeling page shows the prompt at the top and the responses side by side, each with its own labels and rating questions:</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/llm_eval/llm_comparison_labeling.png" alt="Comparing LLM responses on the labeling page" title="lit_shadow" /></p>
 
 <p>After the responses are generated, users can begin evaluating them directly within the task interface.</p>
 
@@ -784,7 +792,7 @@ Generated responses can originate from supported providers or organization-hoste
 
 <p>LLM Evaluation and Response Comparison projects include dedicated analytics dashboards for monitoring reviewer behavior, provider selection trends, evaluation labels, and quality scoring metrics.</p>
 
-<p>Available analytics sections include:</p>
+<p>The dashboard is available under <strong>Analytics → LLM Response Comparison</strong> in the project navigation and has three tabs:</p>
 
 <ul>
   <li>LLM Choices</li>
@@ -792,7 +800,7 @@ Generated responses can originate from supported providers or organization-hoste
   <li>Quality Scores</li>
 </ul>
 
-<p><img src="/assets/images/annotation_lab/8.1.0/llm_response.gif" alt="LLM Response Comparison dashboard with LLM choice analytics" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/llm_eval/llm_response_analytics.gif" alt="LLM Response Comparison dashboard" title="lit_shadow" /></p>
 
 <p>These dashboards support:</p>
 <ul>
@@ -811,7 +819,7 @@ For more information about Analytics dashboards and evaluation metrics, see the 
 
 <p>These project types provide teams with a structured approach to assess and compare LLM outputs efficiently, whether for performance tuning, QA validation, or human-in-the-loop benchmarking.</p>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

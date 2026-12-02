@@ -639,15 +639,16 @@ This feature enhances annotation accuracy and context by linking labeled text to
 
   <h3 id="configuring-lookup">Configuring Lookup</h3>
 
-  <p>Configuring lookup datasets is straightforward through the <strong>Customize Labels</strong> page during project setup:</p>
+  <p>Coding options are configured per label in the <strong>Label Customization</strong> step of the project configuration. Hover over a label in the visual builder and click its edit icon to open the <strong>Edit Label</strong> dialog, then turn on <strong>Map to Standard Terminology</strong> under <strong>Automation Settings</strong>. Two options are available:</p>
 
-  <ol>
-    <li>Click the specific label you want to associate with a lookup dataset.</li>
-    <li>Select the desired lookup dataset from the dropdown list.</li>
-    <li>Proceed to the Task page to apply lookup information to labeled entities.</li>
-  </ol>
+  <ul>
+    <li><strong>Medical Terminology</strong> (<em>Recommended</em>): select a standard terminology (for example RxNorm, SNOMED or HCPCS) in <strong>Select Terminology</strong>. Medical terminologies support both automatic resolution during pre-annotation and manual code lookup during annotation.</li>
+    <li><strong>AI Medical Resolver</strong> (<em>Legacy</em>): select an <strong>AI Resolver Model</strong> (used for automatic coding during pre-annotation) and/or a <strong>Lookup Table</strong> (used for manual coding). AI resolvers do not support manual code lookup during annotation, and the AI Medical Resolver and manual lookup will be removed in a future release; migrating to Medical Terminology is recommended.</li>
+  </ul>
 
-  <p><img src="/assets/images/annotation_lab/5.9.0/1.gif" alt="LookUpConfiguration" /></p>
+  <p>Click <strong>Save Label</strong> and then <strong>Save Config</strong>. Proceed to the Task page to apply lookup information to labeled entities.</p>
+
+  <p><img src="/assets/images/annotation_lab/new_ui/resolvers/map_to_standard_terminology.gif" alt="Map to Standard Terminology" title="lit_shadow" /></p>
 
 </div>
 <div class="h3-box">
@@ -698,14 +699,11 @@ This feature enhances annotation accuracy and context by linking labeled text to
       <p>For any selected resolver to be used in the pre-annotation process it is required to incorporate the named entity recognition (NER) model as part of the configuration project during setup.</p>
     </li>
     <li>
-      <p>To seamlessly integrate the resolver with the NER models, navigate to the “Reuse Resources” page within the project configuration. Subsequently, proceed to the “Customize Labels” section. Here, individually select each label and designate the appropriate resolver from the drop-down menu of Entity Resolution Models.</p>
+      <p>To integrate the resolver with the NER models, add the NER model in the <strong>Resource Re-Use</strong> step of the project configuration. Then, in the <strong>Label Customization</strong> step, edit each label, turn on <strong>Map to Standard Terminology</strong> and select the resolver in the <strong>AI Medical Resolver</strong> tab (<strong>AI Resolver Model</strong>), as shown in <a href="#configuring-lookup">Configuring Lookup</a>.</p>
     </li>
-  </ul>
-
-  <p><img src="/assets/images/annotation_lab/5.9.0/7.gif" alt="Resolver_configuration" /></p>
-
-  <ul>
-    <li>The role of these resolvers is to transform pre-annotated labels into both code and descriptive representations. To access this functionality, ensure that the “Show Meta in Regions” option is enabled within the task settings.</li>
+    <li>
+      <p>The role of these resolvers is to transform pre-annotated labels into both code and descriptive representations. To access this functionality, ensure that the “Show Meta in Regions” option is enabled within the task settings.</p>
+    </li>
   </ul>
 
   <p><img src="/assets/images/annotation_lab/5.9.0/8.gif" alt="Resolution_prediction" /></p>
@@ -731,7 +729,7 @@ This feature enhances annotation accuracy and context by linking labeled text to
   <p><strong>How to Use:</strong></p>
   <ol>
     <li>Add a Rule or Prompt resource from the <strong>Reuse Resources</strong> page.</li>
-    <li>Edit the label in <strong>Customize Labels</strong> and assign an Entity Resolver model.</li>
+    <li>Edit the label in the <strong>Label Customization</strong> step and assign an Entity Resolver model (<strong>Map to Standard Terminology</strong> &gt; <strong>AI Medical Resolver</strong> &gt; <strong>AI Resolver Model</strong>).</li>
     <li>Import and pre-annotate tasks to automatically resolve entities to their canonical forms or codes.</li>
   </ol>
 
@@ -739,7 +737,7 @@ This feature enhances annotation accuracy and context by linking labeled text to
 
 </div>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

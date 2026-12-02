@@ -641,7 +641,7 @@ pre {
 }
 </style>
 
-<p>Annotations can be exported in various format for storage and later use. You can export the annotations applied to the tasks of any project by going to the <bl>Tasks</bl> page and clicking on the <code class="language-plaintext highlighter-rouge">Export</code> button on the top-right corner of this page. You will be navigated to the Export page and from there you can select the format and configure the export options to export the annotations to a file/s.</p>
+<p>Annotations can be exported in various format for storage and later use. You can export the annotations applied to the tasks of any project by going to the <bl>Tasks</bl> page and clicking on the export icon in the toolbar of this page. You will be navigated to the Export page and from there you can select the format and configure the export options to export the annotations to a file/s.</p>
 
 <h2 id="supported-formats-for-text-projects">Supported Formats for Text Projects</h2>
 
@@ -2606,7 +2606,7 @@ For Visual NER projects, the image documents annotated as part of each task are 
 
 <h2 id="export-options">Export Options</h2>
 
-<p><img src="/assets/images/annotation_lab/4.10.0/4.gif" alt="add-filter-for-export" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/export/export_page.png" alt="Export page" title="lit_shadow" /></p>
 
 <p><strong>Filter Exported Annotations by Task</strong></p>
 
@@ -2614,12 +2614,17 @@ For Visual NER projects, the image documents annotated as part of each task are 
 
 <p><strong>Select Annotations to Include In the Export</strong></p>
 
-<p>This filter can be used to select available labels, classes, assertion labels, or relations.
-<img src="/assets/images/annotation_lab/4.10.0/4.gif" alt="add-filter-for-export" /></p>
+<p>This filter can be used to select available labels, classes, assertion labels, or relations. It is displayed once a task type is selected in <strong>Filter Exported Annotations by Task</strong>.</p>
 
 <p><strong>Tags</strong></p>
 
 <p>Only allow export of tasks having the specified tags.</p>
+
+<p><strong>Filter by Annotators</strong></p>
+
+<p>Click the <strong>+</strong> button under <strong>Filter by Annotators</strong> to open the list of annotators of the project, with the number of completions of each one. Select the annotators whose completions should be exported and click <strong>Add</strong>.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/export/export_filter_annotators.png" alt="Filter by Annotators" title="lit_shadow" /></p>
 
 <p><strong>Only Ground Truth</strong></p>
 
@@ -2630,6 +2635,10 @@ For Visual NER projects, the image documents annotated as part of each task are 
 <p>You can choose whether to include tasks that have no completions in the export.<br />
 Enable <strong>Exclude tasks without Completions</strong> on the Export page to export only tasks that contain at least one completion (useful when you don’t want empty tasks in downstream workflows).<br />
 Leave it unchecked to include all tasks—completed and empty—such as when cloning or archiving full projects.</p>
+
+<p><strong>Exclude tasks without Predictions</strong></p>
+
+<p>Enable this option to export only the tasks that have at least one prediction.</p>
 
 <h2 id="integration-with-amazon-s3-and-azure-blob-for-tasks-and-projects-export">Integration with Amazon S3 and Azure Blob for Tasks and Projects Export</h2>
 
@@ -2645,7 +2654,9 @@ Alternatively, users can switch to the <strong>S3 Export</strong> tab to send pr
   <p><strong>Note:</strong> When running on an <strong>AWS EC2 instance</strong> with an attached <strong>IAM role</strong>, Generative AI Lab automatically uses that role’s permissions for S3 exports—no manual AWS keys are required.</p>
 </blockquote>
 
-<p><img src="/assets/images/annotation_lab/5.2.2/2.gif" alt="exports3" /></p>
+<p>Clicking <strong>EXPORT</strong> on the Export page opens the <strong>Export Task</strong> dialog with the <strong>Local Export</strong> and <strong>Cloud Export</strong> tabs. On the <strong>Cloud Export</strong> tab, choose <strong>AWS S3</strong> or <strong>Azure BLOB</strong> and fill in the connection details.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/export/export_cloud.gif" alt="Export Task dialog" title="lit_shadow" /></p>
 
 <h3 id="seamless-task-export-to-azure-blob-storage">Seamless Task Export to Azure Blob Storage:</h3>
 
@@ -2654,28 +2665,25 @@ Alternatively, users can switch to the <strong>S3 Export</strong> tab to send pr
 <ul>
   <li><strong>Access Export Page:</strong> Navigate to the “Export Tasks” page within the Generative AI Lab platform.</li>
   <li><strong>Specify the Tasks to Export:</strong> Use the filter on the page to select the tasks you want to export as well as the target format and click the Export button.</li>
-  <li><strong>Select Cloud Export Option:</strong> Navigate to the “Cloud Export” tab on the pop-up and select “Azure BLOB” from the available cloud storage options.</li>
-  <li><strong>Enter Azure Credentials:</strong> Provide the Azure connection details: Azure Container Name, Azure Account Name, and Azure Account Secret Key.</li>
+  <li><strong>Select Cloud Export Option:</strong> Navigate to the <strong>Cloud Export</strong> tab on the <strong>Export Task</strong> dialog and select <strong>Azure BLOB</strong>.</li>
+  <li><strong>Enter Azure Credentials:</strong> Provide the Azure connection details: <strong>Account Name</strong>, <strong>Account Key</strong> and <strong>Container Name</strong>.</li>
   <li><strong>Optionally Save Credentials:</strong> Save the credentials for future use to expedite subsequent exports to Azure Blob storage.</li>
   <li><strong>Initiate Export Process:</strong> Click the “Export” button to seamlessly transfer the selected project tasks into the specified Azure Blob container, ensuring effortless data backup and management.</li>
 </ul>
 
 <p>This integration with Azure Blob storage empowers Generative AI Lab users to manage tasks with unparalleled efficiency and flexibility. By leveraging the power of Azure, users can seamlessly import and export tasks, streamline data handling processes, and enhance their overall Generative AI Lab experience.</p>
 
-<p><img src="/assets/images/annotation_lab/5.8.0/11.gif" alt="1" /></p>
-
 <p><strong>Steps to export a project to S3:</strong></p>
 <ul>
-  <li>Navigate to “Projects”</li>
-  <li>Choose the desired project and Click “Export Project”</li>
-  <li>Select “Cloud Export”</li>
-  <li>Click “AWS S3”</li>
-  <li>Input S3 Access Key and S3 Secret Key</li>
-  <li>Specify the S3 path for export (e.g., s3://bucket/folder/)</li>
-  <li>Optionally, provide Session Token for MFA Account</li>
-  <li>You click on Save Credentils as well for the future use</li>
-  <li>Optionally, save credentials for future use</li>
-  <li>Click “EXPORT”</li>
+  <li>Navigate to <strong>Projects</strong></li>
+  <li>Open the menu (⋮) of the desired project card and click <strong>Export Project</strong></li>
+  <li>Select the <strong>Cloud Export</strong> tab</li>
+  <li>Select <strong>AWS S3</strong></li>
+  <li>Specify the <strong>S3 Path</strong> for export (e.g., s3://bucket/folder/)</li>
+  <li>Input the <strong>S3 Access Key</strong> and <strong>S3 Secret Key</strong></li>
+  <li>Optionally, provide a <strong>Session Token</strong> for MFA accounts</li>
+  <li>Optionally, check <strong>Save Credentials</strong> for future use</li>
+  <li>Click <strong>Export</strong></li>
 </ul>
 
 <blockquote>
@@ -2684,19 +2692,20 @@ When exporting projects to <strong>AWS S3</strong>, if Generative AI Lab is runn
 In this case, you do <strong>not</strong> need to manually enter or store AWS Access or Secret Keys—the system securely uses the IAM role permissions assigned to the instance to perform the export operation.</p>
 </blockquote>
 
-<p><img src="/assets/images/annotation_lab/5.9.0/17.gif" alt="s3_export" /></p>
+<p><img src="/assets/images/annotation_lab/new_ui/export/export_project_s3.png" alt="Export project to S3" title="lit_shadow" /></p>
 
 <p><strong>Steps to export a project to Azure Blob:</strong></p>
 <ul>
-  <li>Navigate to “Projects”</li>
-  <li>Select the project and Click “Export Project”</li>
-  <li>Choose “Cloud Export”</li>
-  <li>Select “Azure Blob”</li>
-  <li>Enter Account Name, Account Key, and Container Name</li>
-  <li>Optionally, save credentials for future use</li>
-  <li>Click “EXPORT”
-<img src="/assets/images/annotation_lab/5.9.0/18.gif" alt="azure_export" /></li>
+  <li>Navigate to <strong>Projects</strong></li>
+  <li>Open the menu (⋮) of the project card and click <strong>Export Project</strong></li>
+  <li>Select the <strong>Cloud Export</strong> tab</li>
+  <li>Select <strong>Azure BLOB</strong></li>
+  <li>Enter the <strong>Account Name</strong>, <strong>Account Key</strong> and <strong>Container Name</strong></li>
+  <li>Optionally, check <strong>Save Credentials</strong> for future use</li>
+  <li>Click <strong>Export</strong></li>
 </ul>
+
+<p><img src="/assets/images/annotation_lab/new_ui/export/export_project_azure.png" alt="Export project to Azure Blob" title="lit_shadow" /></p>
 
 <h2 id="improved-hipaa-compliance-with-restricted-local-exports">Improved HIPAA Compliance with Restricted Local Exports</h2>
 
@@ -2707,7 +2716,9 @@ When local export is disabled, users can no longer download projects or tasks to
 
 <p><strong>Disable Local Export:</strong></p>
 
-<p>System administrators can now manage export settings from the system settings page. By enabling the “Disable Local Export” option, the export to a local workstation for all projects is turned off.</p>
+<p>System administrators can manage export settings from <strong>Settings &gt; System Settings</strong>, on the <strong>General</strong> tab, under <strong>Manage Project &amp; Task Import/Export (Local)</strong> &gt; <strong>Export</strong>. By enabling the <strong>Disable Local Export</strong> option, the export to a local workstation for all projects is turned off.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/export/disable_local_export_setting.png" alt="Disable Local Export setting" title="lit_shadow" /></p>
 
 <p><strong>Selective Export Exceptions:</strong></p>
 
@@ -2721,7 +2732,7 @@ data that will be stored securely in the cloud.</p>
 <p><img src="/assets/images/annotation_lab/5.2.2/3.gif" alt="disableExport2" /></p>
 
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-12T00:00:00+00:00">Nov 12, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>

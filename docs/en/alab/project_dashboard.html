@@ -626,24 +626,36 @@ function wrapWordInSpan(data, wordToWrap) {
             <i class="far fa-edit"></i></a></div><meta itemprop="headline" content="Dashboard"><meta itemprop="author" content=""/><div class="js-article-content"><div class="docs-wrapper">
 <div class="layout--article"><!-- start custom article top snippet -->
 
-<!-- end custom article top snippet --><div class="article__content" itemprop="articleBody"><p>When logging in to the Generative AI Lab, the user sees the main <code class="language-plaintext highlighter-rouge">Projects Dashboard</code>. For each project, details like description, task counts, assigned groups, team members, etc. are available on the main dashboard so users can quickly identify the projects they need to work on, without navigating to the <code class="language-plaintext highlighter-rouge">Project Details</code> page.</p>
+<!-- end custom article top snippet --><div class="article__content" itemprop="articleBody"><p>When logging in to the Generative AI Lab, the user sees the main <code class="language-plaintext highlighter-rouge">Projects</code> dashboard. Each project is shown as a card with its name, project type (for example <em>Text Project</em>, <em>De-id Project</em>, <em>DICOM Project</em>), description, team members, number of tasks, creation date and any assigned group, so users can quickly identify the projects they need to work on without opening the project. The actions menu (<strong>⋮</strong>) on each card gives quick access to project-level operations.</p>
 
-<p>Projects can be filtered based on the creator: <strong>My Projects</strong>, created by the current user or <strong>Shared With Me</strong>, created by other users and shared with the current one.
-<strong>All Projects</strong> option combines the list of the projects created by the current user and those shared by others.</p>
+<p>The toolbar at the top of the dashboard holds the <strong>Search Projects</strong> box, the <strong>Filters</strong> and <strong>Sort</strong> menus, and the <strong>Assign Groups</strong>, <strong>Import</strong> and <strong>New Project</strong> buttons.</p>
 
-<p><img src="/assets/images/annotation_lab/4.1.0/dashboardShared.png" alt="Dashboard" title="lit_shadow" /></p>
+<h3 id="filter-projects">Filter projects</h3>
 
-<p>The list of projects can be sorted according to the name of the project. Also, projects can be sorted in ascending or descending order according to the creation date.</p>
+<p>Click <strong>Filters</strong> to narrow the list of projects:</p>
 
-<p><img src="/assets/images/annotation_lab/4.1.0/dashboardSort.png" alt="Dashboard" title="lit_shadow" /></p>
+<ul>
+  <li><strong>Groups</strong> shows only the projects assigned to the selected group.</li>
+  <li><strong>Projects</strong> filters projects by owner: <strong>All Projects</strong> (projects created by the current user plus those shared with them), <strong>My Projects</strong> (created by the current user) or <strong>Shared With Me</strong> (created by other users and shared with the current user). The number of matching projects is shown next to each option.</li>
+</ul>
 
-<p>The filters associated with the <code class="language-plaintext highlighter-rouge">Projects Dashboard</code> are clear, simple, and precise to make the users more productive and efficient while working with a large number of projects.</p>
+<p><img src="/assets/images/annotation_lab/new_ui/dashboard/dashboard_filters.png" alt="Projects dashboard Filters menu" title="lit_shadow" /></p>
 
-<p><img src="https://user-images.githubusercontent.com/46840490/193030380-df251a49-07fa-48a6-85b0-ce342c1fcb65.gif" alt="DashboardFilterGIF" title="lit_shadow" /></p>
+<h3 id="sort-projects">Sort projects</h3>
 
-<p>Searching features are also available and help users identify projects based on their name.</p>
+<p>Click <strong>Sort</strong> to order the projects <strong>By Date</strong> or <strong>By Project Name</strong>. When sorting by date, click the order toggle (for example <strong>Oldest First</strong>) to switch between ascending and descending order. A dot on the <strong>Sort</strong> button indicates that a custom sort order is applied.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/dashboard/dashboard_sort.png" alt="Projects dashboard Sort menu" title="lit_shadow" /></p>
+
+<h3 id="search-projects">Search projects</h3>
+
+<p>Type in <strong>Search Projects</strong> to find projects by name. Search works together with the selected filters and sort order, which keeps the dashboard efficient even when working with a large number of projects.</p>
+
+<p><img src="/assets/images/annotation_lab/new_ui/dashboard/dashboard_filter_search.gif" alt="Filtering and searching projects on the dashboard" title="lit_shadow" /></p>
+
+<p>Use the <strong>Show</strong> selector at the bottom of the page to change how many projects are displayed per page, and the page navigation to move between pages.</p>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2025-11-27T00:00:00+00:00">Nov 27, 2025</time>
+      <time itemprop="dateModified" datetime="2026-11-11T00:00:00+00:00">Nov 11, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>
