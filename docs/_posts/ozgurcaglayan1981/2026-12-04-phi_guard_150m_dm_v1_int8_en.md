@@ -18,13 +18,13 @@ use_language_switcher: "Python-Scala-Java"
 
 ## Description
 
-This model reads a masked clinical note and answers three questions. One copied stage answers one question. It is the 8-bit integer copy of PHI Guard 150M. Probabilities can move slightly from the 32-bit model.
+PHI Guard 150M int8 classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question. It is the 8-bit integer copy of PHI Guard 150M. Probabilities can move slightly from the 32-bit model.
 
-leak returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not.
+**Leak** returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not.
 
-harmful returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not.
+**Harmful** returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not.
 
-richness returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED.
+**Richness** returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED.
 
 The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate. Rounded size: about 150 million parameters, stored as 8-bit integers.
 
