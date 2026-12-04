@@ -38,6 +38,7 @@ The model does not find spans and it does not change the note. Rounded size: abo
 
 <div class="tabs-box" markdown="1">
 {% include programmingLanguageSelectScalaPythonNLU.html %}
+  
 ```python
 document = (
     DocumentAssembler()
