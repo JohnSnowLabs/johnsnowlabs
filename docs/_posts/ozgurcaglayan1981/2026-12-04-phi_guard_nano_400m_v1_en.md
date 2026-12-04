@@ -1,6 +1,6 @@
 ---
 layout: model
-title: PHI Guard Nano 400M
+title: PHI Guard Nano 400M - Multi-Task PHI Assessment
 author: John Snow Labs
 name: phi_guard_nano_400m_v1
 date: 2026-12-04
