@@ -44,6 +44,7 @@ The model does not find the spans and it does not mask the note. A NO_PHI_LEAK l
 
 <div class="tabs-box" markdown="1">
 {% include programmingLanguageSelectScalaPythonNLU.html %}
+  
 ```python
 document = (
     DocumentAssembler()
