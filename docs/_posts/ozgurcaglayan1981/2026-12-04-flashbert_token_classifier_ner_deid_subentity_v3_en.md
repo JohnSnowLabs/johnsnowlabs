@@ -41,6 +41,7 @@ Run it on the whole note. A sentence split makes each sentence a separate pass, 
 
 <div class="tabs-box" markdown="1">
 {% include programmingLanguageSelectScalaPythonNLU.html %}
+  
 ```python
 document = (
     DocumentAssembler()
