@@ -6,7 +6,7 @@ seotitle: Generative AI Lab | John Snow Labs
 title: Release Notes
 permalink: /docs/en/alab/release_notes
 key: docs-training
-modify_date: "2026-12-01"
+modify_date: "2026-12-08"
 use_language_switcher: "Python-Scala"
 show_nav: true
 sidebar:
@@ -521,6 +521,7 @@ The Horizontal Sticky label orientation option has been restored in the Label Cu
 </div>
 
 <ul class="pagination owl-carousel pagination_big">
+    <li><a href="annotation_labs_releases/release_notes_8_4_1">8.4.1</a></li>
     <li class="active"><a href="annotation_labs_releases/release_notes_8_4_0">8.4.0</a></li>
     <li><a href="annotation_labs_releases/release_notes_8_3_2">8.3.2</a></li>
     <li><a href="annotation_labs_releases/release_notes_8_3_0">8.3.0</a></li>
