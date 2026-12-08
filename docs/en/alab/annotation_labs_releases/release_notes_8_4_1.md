@@ -36,7 +36,7 @@ The updated assignment logic ensures that task counts are applied individually t
 - **Per-Annotator Task Count**: In Equal Distribution mode, the specified task count represents the number of tasks assigned to each selected annotator rather than the total number of tasks distributed across the team.
 - **Sequential Assignment Priority**: Tasks are assigned according to the annotator selection order. When insufficient unassigned tasks are available, the first selected annotator receives their requested allocation before assignment proceeds to the next annotator.
 - **Total Workload Tracking**: Project-level assignment totals account for both existing and additional task assignments for each selected annotator.
-- **Common Tasks for IAA**: Shared tasks for Inter-Annotator Agreement are selected from recently assigned tasks.
+- **Common Tasks for IAA**: Shared tasks for Inter-Annotator Agreement are selected from the tasks assigned in the current bulk assignment.
 - **Common Task Count Validation**: The number of common tasks for IAA must be lower than the total task count.
 - **Duplicate Annotator Prevention**: Previously selected annotators are excluded from subsequent annotator selection dropdowns.
 - **Required Annotator Selection**: A validation message is displayed when users attempt to assign tasks without selecting at least one annotator.
@@ -78,7 +78,7 @@ Security scanning and vulnerability remediation have been performed to address i
 
 - **Incorrect Interface Text and Page Descriptions**
 
-  Inconsistent wording, formatting, and page descriptions across the redesigned interface have been corrected, including the Add Prompt, Project Details, Training, Active Learning, Test Suite creation, and NER template selection pages.
+  Inconsistent wording, formatting, and page descriptions across the redesigned interface have been corrected, including the Add Prompt, Project Details, Training and Active Learning, Test Suite creation, and NER template selection pages.
 
 - **Incorrect Upload Action on the Online Models Page**
 
