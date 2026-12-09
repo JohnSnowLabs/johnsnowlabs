@@ -3,7 +3,7 @@ layout: docs
 header: true
 seotitle: Release Notes  | Terminology Server | John Snow Labs
 title: Terminology Server Release Notes
-permalink: /docs/en/terminology_server/release/release_note_v4.0.1
+permalink: /docs/en/terminology_server/release/release_note_v4_0_1
 key: docs-term-server
 modify_date: "2026-04-01"
 show_nav: true
