@@ -401,6 +401,7 @@ document.write(`
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../ner/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner</span></code></a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-14"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/iob_tagger/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.iob_tagger</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ner/medical_flash_bert_for_token_classifier/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_flash_bert_for_token_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/medical_ner/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_ner</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/medical_ner_dl_graph_checker/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_ner_dl_graph_checker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/ner_chunker/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.ner_chunker</span></code></a></li>
@@ -667,6 +668,11 @@ recursively to all descendant TEXT_NODEs.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.consistentObfuscation">
+<span class="sig-name descname"><span class="pre">consistentObfuscation</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.consistentObfuscation" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.countryObfuscation">
 <span class="sig-name descname"><span class="pre">countryObfuscation</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.countryObfuscation" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
@@ -847,6 +853,11 @@ recursively to all descendant TEXT_NODEs.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.obfuscationSalt">
+<span class="sig-name descname"><span class="pre">obfuscationSalt</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.obfuscationSalt" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.outputAnnotatorType">
 <span class="sig-name descname"><span class="pre">outputAnnotatorType</span></span><em class="property"><span class="w"> </span><span class="pre">=</span> <span class="pre">None</span></em><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.outputAnnotatorType" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
@@ -874,6 +885,11 @@ recursively to all descendant TEXT_NODEs.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.sameLengthFormattedEntities">
 <span class="sig-name descname"><span class="pre">sameLengthFormattedEntities</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.sameLengthFormattedEntities" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.secureFormattedObfuscation">
+<span class="sig-name descname"><span class="pre">secureFormattedObfuscation</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.secureFormattedObfuscation" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1083,6 +1099,12 @@ encryption is disabled.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getConsistentObfuscation">
+<span class="sig-name descname"><span class="pre">getConsistentObfuscation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getConsistentObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Returns whether the fakes are consistent, see <cite>setConsistentObfuscation</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getDefaultObfuscationEquivalents">
 <span class="sig-name descname"><span class="pre">getDefaultObfuscationEquivalents</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getDefaultObfuscationEquivalents" title="Permalink to this definition">#</a></dt>
 <dd><p>Returns the default obfuscation equivalents for common entities.</p>
@@ -1110,6 +1132,12 @@ encryption is disabled.</p>
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getMappingRules">
 <span class="sig-name descname"><span class="pre">getMappingRules</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getMappingRules" title="Permalink to this definition">#</a></dt>
 <dd><p>Gets FHIR field de-identification rules for primitive type obfuscation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getObfuscationSalt">
+<span class="sig-name descname"><span class="pre">getObfuscationSalt</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getObfuscationSalt" title="Permalink to this definition">#</a></dt>
+<dd><p>Returns the salt in its stored form, or an empty string when no salt is set.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1148,6 +1176,13 @@ default value. Raises an error if neither is set.</p>
 <dd class="field-odd"><p><strong>paramName</strong> (<em>str</em>) – Name of the parameter</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getSecureFormattedObfuscation">
+<span class="sig-name descname"><span class="pre">getSecureFormattedObfuscation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getSecureFormattedObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Returns whether the <cite>sameLengthFormattedEntities</cite> are obfuscated with the secure format preserving method
+when an <cite>obfuscationSalt</cite> is set.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1328,6 +1363,23 @@ ensuring consistency in name transformation.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>value</strong> (<em>bool</em>) – Whether to enforce consistent obfuscation across name parts.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setConsistentObfuscation">
+<span class="sig-name descname"><span class="pre">setConsistentObfuscation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setConsistentObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Sets whether the fakes are consistent.</p>
+<p>When True, the same value always gets the same fake for the same <cite>seed</cite> and <cite>obfuscationSalt</cite>, and
+DeIdentificationModel also replaces very similar entities of a document with the same fake.</p>
+<p>When False, the fakes are random: a value gets the same fake within a document, but other fakes in other
+documents and in every run, whatever the <cite>seed</cite> and <cite>obfuscationSalt</cite>. Dates are not affected. The outputs
+cannot be reproduced, so cache or save them when they are used more than once.</p>
+<p>Default: True</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s</strong> (<em>bool</em>) – Whether the fakes are consistent.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2018,6 +2070,23 @@ Both <cite>variant</cite> and <cite>entityType</cite> comparisons are case-insen
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setObfuscationSalt">
+<span class="sig-name descname"><span class="pre">setObfuscationSalt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setObfuscationSalt" title="Permalink to this definition">#</a></dt>
+<dd><p>Sets an optional secret that keys the obfuscation of every entity.</p>
+<p>Without a salt the fakes are the same as in earlier versions. With a salt, the fakes picked from the faker
+lists (names, locations, professions, …), the fake ages, the random date displacements and the formatted
+entities (see <cite>secureFormattedObfuscation</cite>) are derived from a key of the <cite>seed</cite> and the salt, so they cannot
+be recomputed or reversed with the seed alone. Set your own seed and salt, keep both confidential and use the
+same values across runs to keep the fakes consistent. The salt is not stored in clear text.</p>
+<p>Default: “”</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>str</em>) – The secret.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setOutputCol">
 <span class="sig-name descname"><span class="pre">setOutputCol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setOutputCol" title="Permalink to this definition">#</a></dt>
 <dd><p>Sets output column name.</p>
@@ -2099,6 +2168,21 @@ with its original and de-identified value. Without it, only the summary with the
 <li><p><strong>value</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – </p></li>
 <li><p><strong>are</strong> (<em>The supported and default formatted entities</em>) – </p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSecureFormattedObfuscation">
+<span class="sig-name descname"><span class="pre">setSecureFormattedObfuscation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSecureFormattedObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Sets whether to obfuscate the <cite>sameLengthFormattedEntities</cite> with the secure format preserving method when
+an <cite>obfuscationSalt</cite> is set.</p>
+<p>The fake keeps the length and format of the original, and the same value always gets the same fake for the
+same <cite>seed</cite> and <cite>obfuscationSalt</cite>. Without a salt, or when False, the method of earlier versions is used.</p>
+<p>Default: True</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>bool</em>) – Whether to obfuscate the formatted entities with the secure format preserving method. Default: True</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2323,6 +2407,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.auxEncryptionKey"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.auxEncryptionKey</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.blackListEntities"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.blackListEntities</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.consistentAcrossNameParts"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.consistentAcrossNameParts</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.consistentObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.consistentObfuscation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.countryObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.countryObfuscation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.dateEntities"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.dateEntities</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.dateFormats"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.dateFormats</span></code></a></li>
@@ -2359,12 +2444,14 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.obfuscateZipByHipaa"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.obfuscateZipByHipaa</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.obfuscateZipKeepDigits"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.obfuscateZipKeepDigits</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.obfuscateZipRestrictedPrefixes"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.obfuscateZipRestrictedPrefixes</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.obfuscationSalt"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.obfuscationSalt</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.outputAnnotatorType"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.outputAnnotatorType</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.outputCol"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.outputCol</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.outputLogsPath"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.outputLogsPath</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.region"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.region</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.returnEntityMappings"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.returnEntityMappings</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.sameLengthFormattedEntities"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.sameLengthFormattedEntities</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.secureFormattedObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.secureFormattedObfuscation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.seed"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.seed</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.tableHandling"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.tableHandling</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.uid"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.uid</span></code></a></li>
@@ -2381,16 +2468,19 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.extract_free_text"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.extract_free_text()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.extract_free_text_list"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.extract_free_text_list()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getAuxEncryptionKey"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getAuxEncryptionKey()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getConsistentObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getConsistentObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getDefaultObfuscationEquivalents"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getDefaultObfuscationEquivalents()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getDeidMarkers"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getDeidMarkers()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getEnableOutputLogs"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getEnableOutputLogs()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getInputCol"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getInputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getMappingRules"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getMappingRules()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getObfuscationSalt"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getObfuscationSalt()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getOrDefault"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getOrDefault()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getOutputCol"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getOutputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getOutputLogsPath"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getOutputLogsPath()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getParam"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getParam()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getParamValue"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getParamValue()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getSecureFormattedObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getSecureFormattedObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.getSelectiveObfuscateRefSource"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.getSelectiveObfuscateRefSource()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.hasDefault"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.hasDefault()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.hasParam"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.hasParam()</span></code></a></li>
@@ -2408,6 +2498,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setAuxEncryptionKey"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setAuxEncryptionKey()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setBlackListEntities"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setBlackListEntities()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setConsistentAcrossNameParts"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setConsistentAcrossNameParts()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setConsistentObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setConsistentObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setCountryObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setCountryObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setCustomFakers"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setCustomFakers()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setDateEntities"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setDateEntities()</span></code></a></li>
@@ -2445,6 +2536,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setObfuscateZipKeepDigits"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setObfuscateZipKeepDigits()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setObfuscateZipRestrictedPrefixes"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setObfuscateZipRestrictedPrefixes()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setObfuscationEquivalents"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setObfuscationEquivalents()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setObfuscationSalt"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setObfuscationSalt()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setOutputCol"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setOutputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setOutputLogsPath"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setOutputLogsPath()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setParamValue"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setParamValue()</span></code></a></li>
@@ -2453,6 +2545,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setRegion"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setRegion()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setReturnEntityMappings"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setReturnEntityMappings()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSameLengthFormattedEntities"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setSameLengthFormattedEntities()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSecureFormattedObfuscation"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setSecureFormattedObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSeed"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setSeed()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSelectiveObfuscateRefSource"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setSelectiveObfuscateRefSource()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.cda_deIdentification.CdaDeIdentification.setSelectiveObfuscationModes"><code class="docutils literal notranslate"><span class="pre">CdaDeIdentification.setSelectiveObfuscationModes()</span></code></a></li>

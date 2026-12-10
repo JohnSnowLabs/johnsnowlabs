@@ -3,9 +3,9 @@
         <head>
           <meta http-equiv="X-UA-Compatible" content="IE=edge" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-          <title>Spark NLP 7.0.1 ScalaDoc  - com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements</title>
-          <meta name="description" content="Spark NLP 7.0.1 ScalaDoc - com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements" />
-          <meta name="keywords" content="Spark NLP 7.0.1 ScalaDoc com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements" />
+          <title>Spark NLP 7.0.2 ScalaDoc  - com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements</title>
+          <meta name="description" content="Spark NLP 7.0.2 ScalaDoc - com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements" />
+          <meta name="keywords" content="Spark NLP 7.0.2 ScalaDoc com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements" />
           <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
           
       
@@ -28,7 +28,7 @@
         </head>
         <body>
       <div id="search">
-        <span id="doc-title">Spark NLP 7.0.1 ScalaDoc<span id="doc-version"></span></span>
+        <span id="doc-title">Spark NLP 7.0.2 ScalaDoc<span id="doc-version"></span></span>
         <span class="close-results"><span class="left">&lt;</span> Back</span>
         <div id="textfilter">
           <span class="input">
@@ -540,9 +540,9 @@
               
         </dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements#selectHash" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
-      <a id="selectHash(word:String,seed:Int):T"></a><a id="selectHash(String,Int):T"></a>
+      <a id="selectHash(word:String,seed:Int,salt:String):T"></a><a id="selectHash(String,Int,String):T"></a>
       <span class="permalink">
-      <a href="../../../../../../com/johnsnowlabs/nlp/annotators/deid/faker/SelectionUtil$$SeqImprovements.html#selectHash(word:String,seed:Int):T" title="Permalink">
+      <a href="../../../../../../com/johnsnowlabs/nlp/annotators/deid/faker/SelectionUtil$$SeqImprovements.html#selectHash(word:String,seed:Int,salt:String):T" title="Permalink">
         <i class="material-icons"></i>
       </a>
     </span>
@@ -551,14 +551,14 @@
         <span class="kind">def</span>
       </span>
       <span class="symbol">
-        <span class="name">selectHash</span><span class="params">(<span name="word">word: <span class="extype" name="scala.Predef.String">String</span></span>, <span name="seed">seed: <span class="extype" name="scala.Int">Int</span> = <span class="symbol">100</span></span>)</span><span class="result">: <span class="extype" name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements.T">T</span></span>
+        <span class="name">selectHash</span><span class="params">(<span name="word">word: <span class="extype" name="scala.Predef.String">String</span></span>, <span name="seed">seed: <span class="extype" name="scala.Int">Int</span> = <span class="symbol">100</span></span>, <span name="salt">salt: <span class="extype" name="scala.Predef.String">String</span> = <span class="symbol">&quot;&quot;</span></span>)</span><span class="result">: <span class="extype" name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements.T">T</span></span>
       </span>
       
-      
+      <p class="shortcomment cmt">Selects by the hash of <code>word</code>, keyed with <code>salt</code> when one is set (see <span class="extype" name="SaltedHash">SaltedHash</span>).</p>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements#selectHashByMultiToken" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
-      <a id="selectHashByMultiToken(words:Array[String],seed:Int):T"></a><a id="selectHashByMultiToken(Array[String],Int):T"></a>
+      <a id="selectHashByMultiToken(words:Array[String],seed:Int,salt:String):T"></a><a id="selectHashByMultiToken(Array[String],Int,String):T"></a>
       <span class="permalink">
-      <a href="../../../../../../com/johnsnowlabs/nlp/annotators/deid/faker/SelectionUtil$$SeqImprovements.html#selectHashByMultiToken(words:Array[String],seed:Int):T" title="Permalink">
+      <a href="../../../../../../com/johnsnowlabs/nlp/annotators/deid/faker/SelectionUtil$$SeqImprovements.html#selectHashByMultiToken(words:Array[String],seed:Int,salt:String):T" title="Permalink">
         <i class="material-icons"></i>
       </a>
     </span>
@@ -567,10 +567,10 @@
         <span class="kind">def</span>
       </span>
       <span class="symbol">
-        <span class="name">selectHashByMultiToken</span><span class="params">(<span name="words">words: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Predef.String">String</span>]</span>, <span name="seed">seed: <span class="extype" name="scala.Int">Int</span> = <span class="symbol">100</span></span>)</span><span class="result">: <span class="extype" name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements.T">T</span></span>
+        <span class="name">selectHashByMultiToken</span><span class="params">(<span name="words">words: <span class="extype" name="scala.Array">Array</span>[<span class="extype" name="scala.Predef.String">String</span>]</span>, <span name="seed">seed: <span class="extype" name="scala.Int">Int</span> = <span class="symbol">100</span></span>, <span name="salt">salt: <span class="extype" name="scala.Predef.String">String</span> = <span class="symbol">&quot;&quot;</span></span>)</span><span class="result">: <span class="extype" name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements.T">T</span></span>
       </span>
       
-      
+      <p class="shortcomment cmt">Selects by the hashes of <code>words</code>, whatever their order, keyed with <code>salt</code> when one is set.</p>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.faker.SelectionUtil.SeqImprovements#selectInside" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
       <a id="selectInside(selctor:Int):T"></a><a id="selectInside(Int):T"></a>
       <span class="permalink">
