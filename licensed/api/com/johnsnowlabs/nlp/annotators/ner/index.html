@@ -3,9 +3,9 @@
         <head>
           <meta http-equiv="X-UA-Compatible" content="IE=edge" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-          <title>Spark NLP 7.0.1 ScalaDoc  - com.johnsnowlabs.nlp.annotators.ner</title>
-          <meta name="description" content="Spark NLP 7.0.1 ScalaDoc - com.johnsnowlabs.nlp.annotators.ner" />
-          <meta name="keywords" content="Spark NLP 7.0.1 ScalaDoc com.johnsnowlabs.nlp.annotators.ner" />
+          <title>Spark NLP 7.0.2 ScalaDoc  - com.johnsnowlabs.nlp.annotators.ner</title>
+          <meta name="description" content="Spark NLP 7.0.2 ScalaDoc - com.johnsnowlabs.nlp.annotators.ner" />
+          <meta name="keywords" content="Spark NLP 7.0.2 ScalaDoc com.johnsnowlabs.nlp.annotators.ner" />
           <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
           
       
@@ -28,7 +28,7 @@
         </head>
         <body>
       <div id="search">
-        <span id="doc-title">Spark NLP 7.0.1 ScalaDoc<span id="doc-version"></span></span>
+        <span id="doc-title">Spark NLP 7.0.2 ScalaDoc<span id="doc-version"></span></span>
         <span class="close-results"><span class="left">&lt;</span> Back</span>
         <div id="textfilter">
           <span class="input">
@@ -406,6 +406,10 @@
                         <a class="class" href="LabelSpec.html" title="Specification for classification label from DSL string."></a>
                         <a href="LabelSpec.html" title="Specification for classification label from DSL string.">LabelSpec</a>
                       </li><li class="current-entities indented5">
+                        <a class="object" href="MedicalFlashBertForTokenClassifier$.html" title=""></a>
+                        <a class="class" href="MedicalFlashBertForTokenClassifier.html" title="Token classifier for protected health information (PHI) that reads DOCUMENT and directly outputs the entities as CHUNK, ready for annotators that take chunks, such as DeIdentification."></a>
+                        <a href="MedicalFlashBertForTokenClassifier.html" title="Token classifier for protected health information (PHI) that reads DOCUMENT and directly outputs the entities as CHUNK, ready for annotators that take chunks, such as DeIdentification.">MedicalFlashBertForTokenClassifier</a>
+                      </li><li class="current-entities indented5">
                         <a class="object" href="MedicalLLMEntityExtractor$.html" title="This is the companion object of MedicalLLMEntityExtractor."></a>
                         <a class="class" href="MedicalLLMEntityExtractor.html" title="End-to-end LLM-based entity extraction using MedicalLLM models with BNF grammars."></a>
                         <a href="MedicalLLMEntityExtractor.html" title="End-to-end LLM-based entity extraction using MedicalLLM models with BNF grammars.">MedicalLLMEntityExtractor</a>
@@ -467,6 +471,10 @@
                         <a href="PretrainedZeroShotNERChunker.html" title="A fine-tuned zero-shot named-entity recognition (NER) model.">PretrainedZeroShotNERChunker</a>
                       </li><li class="current-entities indented5">
                         <span class="separator"></span>
+                        <a class="trait" href="ReadMedicalFlashBertForTokenClassifier.html" title=""></a>
+                        <a href="ReadMedicalFlashBertForTokenClassifier.html" title="">ReadMedicalFlashBertForTokenClassifier</a>
+                      </li><li class="current-entities indented5">
+                        <span class="separator"></span>
                         <a class="trait" href="ReadMedicalLLMEntityExtractor.html" title=""></a>
                         <a href="ReadMedicalLLMEntityExtractor.html" title="">ReadMedicalLLMEntityExtractor</a>
                       </li><li class="current-entities indented5">
@@ -485,6 +493,10 @@
                         <span class="separator"></span>
                         <a class="trait" href="ReadZeroShotNerTensorflowModel.html" title=""></a>
                         <a href="ReadZeroShotNerTensorflowModel.html" title="">ReadZeroShotNerTensorflowModel</a>
+                      </li><li class="current-entities indented5">
+                        <span class="separator"></span>
+                        <a class="trait" href="ReadablePretrainedMedicalFlashBertForTokenClassifier.html" title=""></a>
+                        <a href="ReadablePretrainedMedicalFlashBertForTokenClassifier.html" title="">ReadablePretrainedMedicalFlashBertForTokenClassifier</a>
                       </li><li class="current-entities indented5">
                         <span class="separator"></span>
                         <a class="trait" href="ReadablePretrainedMedicalLLMEntityExtractor.html" title=""></a>
@@ -1128,6 +1140,71 @@ result.selectExpr(<span class="lit">"explode(ner_label) as a"</span>)
 </li></ul></div><dl class="paramcmts block"><dt class="param">name</dt><dd class="cmt"><p>
   Label name</p></dd><dt class="param">description</dt><dd class="cmt"><p>
   Optional description</p></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="MedicalFlashBertForTokenClassifierextendsAnnotatorModel[com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier]withParamsAndFeaturesWritablewithHasBatchedAnnotate[com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier]withInternalWriteOnnxModelwithHasEnginewithCheckLicense"></a><a id="MedicalFlashBertForTokenClassifier:MedicalFlashBertForTokenClassifier"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/ner/MedicalFlashBertForTokenClassifier.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">class</span>
+      </span>
+      <span class="symbol">
+        <a title="Token classifier for protected health information (PHI) that reads DOCUMENT and directly outputs the entities as CHUNK, ready for annotators that take chunks, such as DeIdentification." href="MedicalFlashBertForTokenClassifier.html"><span class="name">MedicalFlashBertForTokenClassifier</span></a><span class="result"> extends <span class="extype" name="com.johnsnowlabs.nlp.AnnotatorModel">AnnotatorModel</span>[<a href="MedicalFlashBertForTokenClassifier.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier">MedicalFlashBertForTokenClassifier</a>] with <span class="extype" name="com.johnsnowlabs.nlp.ParamsAndFeaturesWritable">ParamsAndFeaturesWritable</span> with <span class="extype" name="com.johnsnowlabs.nlp.HasBatchedAnnotate">HasBatchedAnnotate</span>[<a href="MedicalFlashBertForTokenClassifier.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier">MedicalFlashBertForTokenClassifier</a>] with <span class="extype" name="com.johnsnowlabs.ml.onnx.InternalWriteOnnxModel">InternalWriteOnnxModel</span> with <span class="extype" name="com.johnsnowlabs.nlp.HasEngine">HasEngine</span> with <span class="extype" name="com.johnsnowlabs.license.CheckLicense">CheckLicense</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Token classifier for protected health information (PHI) that reads DOCUMENT and directly
+outputs the entities as CHUNK, ready for annotators that take chunks, such as
+DeIdentification.</p><div class="fullcomment"><div class="comment cmt"><p>Token classifier for protected health information (PHI) that reads DOCUMENT and directly
+outputs the entities as CHUNK, ready for annotators that take chunks, such as
+DeIdentification. No tokenizer, embeddings or NER converter stage is needed before or after
+it.</p><p>The model is imported with <code>loadSavedModel</code> from a folder with <code>model.onnx</code>, <code>config.json</code> and
+<code>tokenizer.json</code>; the folder and the graph are checked before a stage is returned. The stage
+reproduces the model's reference script: it splits the text into words, encodes every word
+with the model's own tokenizer, runs windows of at most 512 sub-tokens, gives every word the
+tag of its first sub-token and merges the BIO tags into entities. <code>getClasses</code> lists the
+entity labels.</p><p>Every DOCUMENT annotation is tagged on its own, so no entity reaches across two of them. Each
+chunk has the position of the entity in the row's text, the entity text as result, and the
+metadata <code>entity</code> (label), <code>confidence</code> (mean probability of the entity's words), <code>sentence</code>,
+<code>chunk</code> (running index in the row) and <code>ner_source</code> (the output column). <code>sentence</code> is the
+<code>sentence</code> index of the DOCUMENT annotation the entity was found in, or the position of that
+annotation if it has none.</p><p>Feed this annotator the DOCUMENT column the next stage reads: DeIdentification assigns chunks
+to its sentences by that <code>sentence</code> index. On the whole document the model sees the context
+the reference script sees and gives the reference result. On sentences it sees one sentence at
+a time, so results can differ from the reference.</p><p>As for the other NER annotators of the library, the tagger and DeIdentification must read the
+same column: both the document column, or both the same sentence column. With this annotator
+on the whole document and DeIdentification on sentences, every chunk says sentence 0, so
+DeIdentification finds no chunk for the sentences after the first and leaves their text
+unmasked, without an error.</p><p><code>batchSize</code> sets how many rows are handed over at once and has no effect on the result: every
+window is run on its own, unpadded, as the reference script runs it.</p><p>With the GPU build the model runs on CUDA with ONNX Runtime's default settings, as the other
+ONNX annotators of the library do. These settings include TF32, which changes a few results
+against the CPU: on the 209 reference notes 17 of 189,029 word tags (7 notes, measured on an
+H100). Setting the environment variable <code>NVIDIA_TF32_OVERRIDE=0</code> for the Spark JVMs switches
+TF32 off; the reference notes then gave the CPU result at the same speed.</p><p>On CPU the session uses <code>spark.jsl.settings.onnx.intraOpNumThreads</code> threads (default 6), as
+the other ONNX annotators do. This Spark setting is the CPU speed knob: set it when the Spark
+session is created, before the annotator is loaded. A higher value helps only while the
+machine has free cores (measured with 16 partitions on a 224-core host: 3,800 words/s with 6
+threads, 5,100 with 16, 7,500 with 64; on 16 cores 16 threads were slower than 6).</p><h4>Example</h4><pre><span class="kw">val</span> documentAssembler = <span class="kw">new</span> DocumentAssembler().setInputCol(<span class="lit">"text"</span>).setOutputCol(<span class="lit">"document"</span>)
+
+<span class="kw">val</span> phiNer = MedicalFlashBertForTokenClassifier
+  .loadSavedModel(modelFolder, spark)
+  .setInputCols(<span class="lit">"document"</span>)
+  .setOutputCol(<span class="lit">"ner_chunk"</span>)
+
+<span class="kw">val</span> pipeline = <span class="kw">new</span> Pipeline().setStages(<span class="std">Array</span>(documentAssembler, phiNer))
+<span class="kw">val</span> result = pipeline.fit(data).transform(data)
+result.selectExpr(<span class="lit">"explode(ner_chunk) as c"</span>)
+  .selectExpr(<span class="lit">"c.begin"</span>, <span class="lit">"c.end"</span>, <span class="lit">"c.result"</span>, <span class="lit">"c.metadata.entity"</span>).show(<span class="kw">false</span>)
+
+  +-----+---+----------+-------+
+  |begin|end|result    |entity |
+  +-----+---+----------+-------+
+  |<span class="num">4</span>    |<span class="num">13</span> |Mary Jones|DOCTOR |
+  |<span class="num">19</span>   |<span class="num">28</span> |John Smith|PATIENT|
+  |<span class="num">33</span>   |<span class="num">42</span> |<span class="num">2093</span>-<span class="num">01</span>-<span class="num">13</span>|DATE   |
+  +-----+---+----------+-------+</pre></div></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.ner.MedicalLLMEntityExtractor" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
       <a id="MedicalLLMEntityExtractorextendsLLMEntityExtractorwithCheckLicense"></a><a id="MedicalLLMEntityExtractor:MedicalLLMEntityExtractor"></a>
       <span class="permalink">
@@ -1614,6 +1691,22 @@ results.selectExpr(<span class="lit">"explode(entity)"</span>).show(<span class=
 |{chunk, <span class="num">433</span>, <span class="num">454</span>, European Golden Shoes, {sentence -&gt; <span class="num">2</span>, entity -&gt; award, confidence -&gt; <span class="num">0.999326</span>, ner_source -&gt; ner_chunk}, []}                   |
 +--------------------------------------------------------------------------------------------------------------------------------------------------+</pre></div><dl class="attributes block"> <dt>See also</dt><dd><span class="cmt"><p>
   <a href="PretrainedZeroShotNER.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.PretrainedZeroShotNER">PretrainedZeroShotNER</a></p></span></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.ner.ReadMedicalFlashBertForTokenClassifier" visbl="pub" class="indented0 " data-isabs="true" fullComment="no" group="Ungrouped">
+      <a id="ReadMedicalFlashBertForTokenClassifierextendsInternalReadOnnxModel"></a><a id="ReadMedicalFlashBertForTokenClassifier:ReadMedicalFlashBertForTokenClassifier"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/ner/ReadMedicalFlashBertForTokenClassifier.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">trait</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="ReadMedicalFlashBertForTokenClassifier.html"><span class="name">ReadMedicalFlashBertForTokenClassifier</span></a><span class="result"> extends <span class="extype" name="com.johnsnowlabs.ml.onnx.InternalReadOnnxModel">InternalReadOnnxModel</span></span>
+      </span>
+      
+      
     </li><li name="com.johnsnowlabs.nlp.annotators.ner.ReadMedicalLLMEntityExtractor" visbl="pub" class="indented0 " data-isabs="true" fullComment="no" group="Ungrouped">
       <a id="ReadMedicalLLMEntityExtractorextendsCheckLicense"></a><a id="ReadMedicalLLMEntityExtractor:ReadMedicalLLMEntityExtractor"></a>
       <span class="permalink">
@@ -1691,6 +1784,22 @@ results.selectExpr(<span class="lit">"explode(entity)"</span>).show(<span class=
       </span>
       <span class="symbol">
         <a title="" href="ReadZeroShotNerTensorflowModel.html"><span class="name">ReadZeroShotNerTensorflowModel</span></a><span class="result"> extends <span class="extype" name="com.johnsnowlabs.ml.tensorflow.ReadTensorflowModel">ReadTensorflowModel</span> with <span class="extype" name="com.johnsnowlabs.ml.onnx.InternalReadOnnxModel">InternalReadOnnxModel</span> with <span class="extype" name="com.johnsnowlabs.ml.openvino.ReadOpenvinoModel">ReadOpenvinoModel</span></span>
+      </span>
+      
+      
+    </li><li name="com.johnsnowlabs.nlp.annotators.ner.ReadablePretrainedMedicalFlashBertForTokenClassifier" visbl="pub" class="indented0 " data-isabs="true" fullComment="no" group="Ungrouped">
+      <a id="ReadablePretrainedMedicalFlashBertForTokenClassifierextendsParamsAndFeaturesReadable[com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier]withHasPretrained[com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier]"></a><a id="ReadablePretrainedMedicalFlashBertForTokenClassifier:ReadablePretrainedMedicalFlashBertForTokenClassifier"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/ner/ReadablePretrainedMedicalFlashBertForTokenClassifier.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">trait</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="ReadablePretrainedMedicalFlashBertForTokenClassifier.html"><span class="name">ReadablePretrainedMedicalFlashBertForTokenClassifier</span></a><span class="result"> extends <span class="extype" name="com.johnsnowlabs.nlp.ParamsAndFeaturesReadable">ParamsAndFeaturesReadable</span>[<a href="MedicalFlashBertForTokenClassifier.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier">MedicalFlashBertForTokenClassifier</a>] with <span class="extype" name="com.johnsnowlabs.nlp.HasPretrained">HasPretrained</span>[<a href="MedicalFlashBertForTokenClassifier.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier">MedicalFlashBertForTokenClassifier</a>]</span>
       </span>
       
       
@@ -2467,6 +2576,22 @@ SparkNLP project.</p><p>Pretrained models can be loaded with <code>pretrained</c
       </span>
       <span class="symbol">
         <a title="" href="IOBTagger$.html"><span class="name">IOBTagger</span></a><span class="result"> extends <span class="extype" name="com.johnsnowlabs.nlp.ParamsAndFeaturesReadable">ParamsAndFeaturesReadable</span>[<a href="IOBTagger.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.IOBTagger">IOBTagger</a>] with <span class="extype" name="scala.Serializable">Serializable</span></span>
+      </span>
+      
+      
+    </li><li name="com.johnsnowlabs.nlp.annotators.ner.MedicalFlashBertForTokenClassifier" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+      <a id="MedicalFlashBertForTokenClassifier"></a><a id="MedicalFlashBertForTokenClassifier:MedicalFlashBertForTokenClassifier"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/ner/MedicalFlashBertForTokenClassifier$.html" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">object</span>
+      </span>
+      <span class="symbol">
+        <a title="" href="MedicalFlashBertForTokenClassifier$.html"><span class="name">MedicalFlashBertForTokenClassifier</span></a><span class="result"> extends <a href="ReadablePretrainedMedicalFlashBertForTokenClassifier.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.ReadablePretrainedMedicalFlashBertForTokenClassifier">ReadablePretrainedMedicalFlashBertForTokenClassifier</a> with <a href="ReadMedicalFlashBertForTokenClassifier.html" class="extype" name="com.johnsnowlabs.nlp.annotators.ner.ReadMedicalFlashBertForTokenClassifier">ReadMedicalFlashBertForTokenClassifier</a> with <span class="extype" name="scala.Serializable">Serializable</span></span>
       </span>
       
       

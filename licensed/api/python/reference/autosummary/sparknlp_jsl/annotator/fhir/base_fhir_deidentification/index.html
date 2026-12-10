@@ -401,6 +401,7 @@ document.write(`
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../ner/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner</span></code></a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-14"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/iob_tagger/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.iob_tagger</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ner/medical_flash_bert_for_token_classifier/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_flash_bert_for_token_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/medical_ner/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_ner</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/medical_ner_dl_graph_checker/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_ner_dl_graph_checker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/ner_chunker/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.ner_chunker</span></code></a></li>
@@ -596,6 +597,11 @@ document.write(`
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.consistentObfuscation">
+<span class="sig-name descname"><span class="pre">consistentObfuscation</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.consistentObfuscation" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.countryObfuscation">
 <span class="sig-name descname"><span class="pre">countryObfuscation</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.countryObfuscation" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
@@ -761,6 +767,11 @@ document.write(`
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.obfuscationSalt">
+<span class="sig-name descname"><span class="pre">obfuscationSalt</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.obfuscationSalt" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.outputAnnotatorType">
 <span class="sig-name descname"><span class="pre">outputAnnotatorType</span></span><em class="property"><span class="w"> </span><span class="pre">=</span> <span class="pre">None</span></em><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.outputAnnotatorType" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
@@ -788,6 +799,11 @@ document.write(`
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.sameLengthFormattedEntities">
 <span class="sig-name descname"><span class="pre">sameLengthFormattedEntities</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.sameLengthFormattedEntities" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.secureFormattedObfuscation">
+<span class="sig-name descname"><span class="pre">secureFormattedObfuscation</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.secureFormattedObfuscation" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -992,6 +1008,12 @@ encryption is disabled.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getConsistentObfuscation">
+<span class="sig-name descname"><span class="pre">getConsistentObfuscation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getConsistentObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Returns whether the fakes are consistent, see <cite>setConsistentObfuscation</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getDefaultObfuscationEquivalents">
 <span class="sig-name descname"><span class="pre">getDefaultObfuscationEquivalents</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getDefaultObfuscationEquivalents" title="Permalink to this definition">#</a></dt>
 <dd><p>Returns the default obfuscation equivalents for common entities.</p>
@@ -1019,6 +1041,12 @@ encryption is disabled.</p>
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getMappingRules">
 <span class="sig-name descname"><span class="pre">getMappingRules</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getMappingRules" title="Permalink to this definition">#</a></dt>
 <dd><p>Gets FHIR field de-identification rules for primitive type obfuscation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getObfuscationSalt">
+<span class="sig-name descname"><span class="pre">getObfuscationSalt</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getObfuscationSalt" title="Permalink to this definition">#</a></dt>
+<dd><p>Returns the salt in its stored form, or an empty string when no salt is set.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1057,6 +1085,13 @@ default value. Raises an error if neither is set.</p>
 <dd class="field-odd"><p><strong>paramName</strong> (<em>str</em>) – Name of the parameter</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getSecureFormattedObfuscation">
+<span class="sig-name descname"><span class="pre">getSecureFormattedObfuscation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getSecureFormattedObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Returns whether the <cite>sameLengthFormattedEntities</cite> are obfuscated with the secure format preserving method
+when an <cite>obfuscationSalt</cite> is set.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1216,6 +1251,23 @@ ensuring consistency in name transformation.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>value</strong> (<em>bool</em>) – Whether to enforce consistent obfuscation across name parts.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setConsistentObfuscation">
+<span class="sig-name descname"><span class="pre">setConsistentObfuscation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setConsistentObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Sets whether the fakes are consistent.</p>
+<p>When True, the same value always gets the same fake for the same <cite>seed</cite> and <cite>obfuscationSalt</cite>, and
+DeIdentificationModel also replaces very similar entities of a document with the same fake.</p>
+<p>When False, the fakes are random: a value gets the same fake within a document, but other fakes in other
+documents and in every run, whatever the <cite>seed</cite> and <cite>obfuscationSalt</cite>. Dates are not affected. The outputs
+cannot be reproduced, so cache or save them when they are used more than once.</p>
+<p>Default: True</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s</strong> (<em>bool</em>) – Whether the fakes are consistent.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1864,6 +1916,23 @@ Both <cite>variant</cite> and <cite>entityType</cite> comparisons are case-insen
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setObfuscationSalt">
+<span class="sig-name descname"><span class="pre">setObfuscationSalt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setObfuscationSalt" title="Permalink to this definition">#</a></dt>
+<dd><p>Sets an optional secret that keys the obfuscation of every entity.</p>
+<p>Without a salt the fakes are the same as in earlier versions. With a salt, the fakes picked from the faker
+lists (names, locations, professions, …), the fake ages, the random date displacements and the formatted
+entities (see <cite>secureFormattedObfuscation</cite>) are derived from a key of the <cite>seed</cite> and the salt, so they cannot
+be recomputed or reversed with the seed alone. Set your own seed and salt, keep both confidential and use the
+same values across runs to keep the fakes consistent. The salt is not stored in clear text.</p>
+<p>Default: “”</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>str</em>) – The secret.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setOutputCol">
 <span class="sig-name descname"><span class="pre">setOutputCol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setOutputCol" title="Permalink to this definition">#</a></dt>
 <dd><p>Sets output column name.</p>
@@ -1929,6 +1998,21 @@ with its original and de-identified value. Without it, only the summary with the
 <li><p><strong>value</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – </p></li>
 <li><p><strong>are</strong> (<em>The supported and default formatted entities</em>) – </p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSecureFormattedObfuscation">
+<span class="sig-name descname"><span class="pre">setSecureFormattedObfuscation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSecureFormattedObfuscation" title="Permalink to this definition">#</a></dt>
+<dd><p>Sets whether to obfuscate the <cite>sameLengthFormattedEntities</cite> with the secure format preserving method when
+an <cite>obfuscationSalt</cite> is set.</p>
+<p>The fake keeps the length and format of the original, and the same value always gets the same fake for the
+same <cite>seed</cite> and <cite>obfuscationSalt</cite>. Without a salt, or when False, the method of earlier versions is used.</p>
+<p>Default: True</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>bool</em>) – Whether to obfuscate the formatted entities with the secure format preserving method. Default: True</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2125,6 +2209,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.auxEncryptionKey"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.auxEncryptionKey</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.blackListEntities"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.blackListEntities</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.consistentAcrossNameParts"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.consistentAcrossNameParts</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.consistentObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.consistentObfuscation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.countryObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.countryObfuscation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.dateEntities"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.dateEntities</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.dateFormats"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.dateFormats</span></code></a></li>
@@ -2158,12 +2243,14 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.obfuscateZipByHipaa"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.obfuscateZipByHipaa</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.obfuscateZipKeepDigits"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.obfuscateZipKeepDigits</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.obfuscateZipRestrictedPrefixes"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.obfuscateZipRestrictedPrefixes</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.obfuscationSalt"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.obfuscationSalt</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.outputAnnotatorType"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.outputAnnotatorType</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.outputCol"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.outputCol</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.outputLogsPath"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.outputLogsPath</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.region"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.region</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.returnEntityMappings"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.returnEntityMappings</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.sameLengthFormattedEntities"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.sameLengthFormattedEntities</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.secureFormattedObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.secureFormattedObfuscation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.seed"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.seed</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.uid"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.uid</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.unnormalizedDateMode"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.unnormalizedDateMode</span></code></a></li>
@@ -2179,16 +2266,19 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.extract_free_text"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.extract_free_text()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.extract_free_text_list"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.extract_free_text_list()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getAuxEncryptionKey"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getAuxEncryptionKey()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getConsistentObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getConsistentObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getDefaultObfuscationEquivalents"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getDefaultObfuscationEquivalents()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getDeidMarkers"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getDeidMarkers()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getEnableOutputLogs"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getEnableOutputLogs()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getInputCol"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getInputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getMappingRules"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getMappingRules()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getObfuscationSalt"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getObfuscationSalt()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getOrDefault"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getOrDefault()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getOutputCol"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getOutputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getOutputLogsPath"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getOutputLogsPath()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getParam"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getParam()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getParamValue"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getParamValue()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getSecureFormattedObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getSecureFormattedObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.getSelectiveObfuscateRefSource"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.getSelectiveObfuscateRefSource()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.hasDefault"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.hasDefault()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.hasParam"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.hasParam()</span></code></a></li>
@@ -2205,6 +2295,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setAuxEncryptionKey"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setAuxEncryptionKey()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setBlackListEntities"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setBlackListEntities()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setConsistentAcrossNameParts"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setConsistentAcrossNameParts()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setConsistentObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setConsistentObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setCountryObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setCountryObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setCustomFakers"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setCustomFakers()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setDateEntities"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setDateEntities()</span></code></a></li>
@@ -2240,6 +2331,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setObfuscateZipKeepDigits"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setObfuscateZipKeepDigits()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setObfuscateZipRestrictedPrefixes"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setObfuscateZipRestrictedPrefixes()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setObfuscationEquivalents"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setObfuscationEquivalents()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setObfuscationSalt"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setObfuscationSalt()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setOutputCol"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setOutputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setOutputLogsPath"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setOutputLogsPath()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setParamValue"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setParamValue()</span></code></a></li>
@@ -2247,6 +2339,7 @@ Options: [mask, obfuscate, skip]. Default: obfuscate.</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setRegion"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setRegion()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setReturnEntityMappings"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setReturnEntityMappings()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSameLengthFormattedEntities"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setSameLengthFormattedEntities()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSecureFormattedObfuscation"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setSecureFormattedObfuscation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSeed"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setSeed()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSelectiveObfuscateRefSource"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setSelectiveObfuscateRefSource()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.fhir.base_fhir_deidentification.BaseFhirDeIdentification.setSelectiveObfuscationModes"><code class="docutils literal notranslate"><span class="pre">BaseFhirDeIdentification.setSelectiveObfuscationModes()</span></code></a></li>

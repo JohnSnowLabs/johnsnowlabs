@@ -3,9 +3,9 @@
         <head>
           <meta http-equiv="X-UA-Compatible" content="IE=edge" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-          <title>Spark NLP 7.0.1 ScalaDoc  - com.johnsnowlabs.nlp.annotators.deid.DeIdentification</title>
-          <meta name="description" content="Spark NLP 7.0.1 ScalaDoc - com.johnsnowlabs.nlp.annotators.deid.DeIdentification" />
-          <meta name="keywords" content="Spark NLP 7.0.1 ScalaDoc com.johnsnowlabs.nlp.annotators.deid.DeIdentification" />
+          <title>Spark NLP 7.0.2 ScalaDoc  - com.johnsnowlabs.nlp.annotators.deid.DeIdentification</title>
+          <meta name="description" content="Spark NLP 7.0.2 ScalaDoc - com.johnsnowlabs.nlp.annotators.deid.DeIdentification" />
+          <meta name="keywords" content="Spark NLP 7.0.2 ScalaDoc com.johnsnowlabs.nlp.annotators.deid.DeIdentification" />
           <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
           
       
@@ -28,7 +28,7 @@
         </head>
         <body>
       <div id="search">
-        <span id="doc-title">Spark NLP 7.0.1 ScalaDoc<span id="doc-version"></span></span>
+        <span id="doc-title">Spark NLP 7.0.2 ScalaDoc<span id="doc-version"></span></span>
         <span class="close-results"><span class="left">&lt;</span> Back</span>
         <div id="textfilter">
           <span class="input">
@@ -1036,7 +1036,7 @@ When set to <code>true</code>, the same transformation or obfuscation will be ap
 of the same name entity, even if those parts appear separately.</p><p>For example, if &quot;John Smith&quot; is obfuscated as &quot;Liam Brown&quot;, then:</p><ul><li>When the full name &quot;John Smith&quot; appears, it will be replaced with &quot;Liam Brown&quot;</li><li>When &quot;John&quot; or &quot;Smith&quot; appear individually, they will still be obfuscated as &quot;Liam&quot; and &quot;Brown&quot; respectively,
    ensuring consistency in name transformation.</li></ul><p>Default: true
 </p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
-    </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#consistentObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
       <a id="consistentObfuscation:org.apache.spark.ml.param.BooleanParam"></a><a id="consistentObfuscation:BooleanParam"></a>
       <span class="permalink">
       <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" title="Permalink">
@@ -1051,10 +1051,11 @@ of the same name entity, even if those parts appear separately.</p><p>For exampl
         <span class="name">consistentObfuscation</span><span class="result">: <span class="extype" name="org.apache.spark.ml.param.BooleanParam">BooleanParam</span></span>
       </span>
       
-      <p class="shortcomment cmt">Whether to replace very similar entities in a document with the same randomized term (default: true)
-The similarity is based on the Levenshtein Distance between the words.</p><div class="fullcomment"><div class="comment cmt"><p>Whether to replace very similar entities in a document with the same randomized term (default: true)
-The similarity is based on the Levenshtein Distance between the words.
-</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="DeIdentificationParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams">DeIdentificationParams</a></dd></dl></div>
+      <p class="shortcomment cmt">Whether the fakes are consistent.</p><div class="fullcomment"><div class="comment cmt"><p>Whether the fakes are consistent. Default: true</p><p>When <code>true</code>, the same value always gets the same fake for the same <a href="BaseDeidParams.html#seed:org.apache.spark.ml.param.IntParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#seed">seed</a> and <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a>, and
+DeIdentificationModel also replaces very similar entities of a document with the same fake.</p><p>When <code>false</code>, the fakes are random: a value gets the same fake within a document, but other fakes in other
+documents and in every run, whatever the <a href="BaseDeidParams.html#seed:org.apache.spark.ml.param.IntParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#seed">seed</a> and <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a>. Dates are not affected. The outputs
+cannot be reproduced, so cache or save them when they are used more than once.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.AnnotatorApproach#copy" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
       <a id="copy(extra:org.apache.spark.ml.param.ParamMap):org.apache.spark.ml.Estimator[M]"></a><a id="copy(ParamMap):Estimator[DeIdentificationModel]"></a>
       <span class="permalink">
@@ -1142,6 +1143,22 @@ Default: false
       <p class="shortcomment cmt">Format of dates to displace
 </p><div class="fullcomment"><div class="comment cmt"><p>Format of dates to displace
 </p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#dateObfuscationHash" visbl="prt" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="dateObfuscationHash(value:String,seed:Int):Long"></a><a id="dateObfuscationHash(String,Int):Long"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#dateObfuscationHash(value:String,seed:Int):Long" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">dateObfuscationHash</span><span class="params">(<span name="value">value: <span class="extype" name="scala.Predef.String">String</span></span>, <span name="seed">seed: <span class="extype" name="scala.Int">Int</span> = <span class="symbol"><span class="name"><a href="BaseDeidParams.html#getSeed():Int">getSeed()</a></span></span></span>)</span><span class="result">: <span class="extype" name="scala.Long">Long</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">The hash used to shift dates.</p><div class="fullcomment"><div class="comment cmt"><p>The hash used to shift dates. Like <a href="BaseDeidParams.html#obfuscationHash(value:String,seed:Int):Long" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationHash">obfuscationHash</a>, but never random: dates ignore <a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a>.</p></div><dl class="attributes block"> <dt>Attributes</dt><dd>protected </dd><dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#dateTag" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
       <a id="dateTag:org.apache.spark.ml.param.Param[String]"></a><a id="dateTag:Param[String]"></a>
       <span class="permalink">
@@ -1943,7 +1960,7 @@ obfuscation patterns.</p><p>default: false
       
       <p class="shortcomment cmt">Gets the value of <a href="BaseDeidParams.html#consistentAcrossNameParts:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentAcrossNameParts">consistentAcrossNameParts</a>.</p><div class="fullcomment"><div class="comment cmt"><p>Gets the value of <a href="BaseDeidParams.html#consistentAcrossNameParts:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentAcrossNameParts">consistentAcrossNameParts</a>.
 </p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
-    </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#getConsistentObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#getConsistentObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="getParam">
       <a id="getConsistentObfuscation:Boolean"></a>
       <span class="permalink">
       <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#getConsistentObfuscation:Boolean" title="Permalink">
@@ -1958,7 +1975,8 @@ obfuscation patterns.</p><p>default: false
         <span class="name">getConsistentObfuscation</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
       </span>
       
-      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="DeIdentificationParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams">DeIdentificationParams</a></dd></dl></div>
+      <p class="shortcomment cmt">Gets <a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a> param.</p><div class="fullcomment"><div class="comment cmt"><p>Gets <a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a> param.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#getCountryObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="getParam">
       <a id="getCountryObfuscation:Boolean"></a>
       <span class="permalink">
@@ -2720,6 +2738,23 @@ obfuscation patterns.</p><p>default: false
       </span>
       
       
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#getObfuscationSalt" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="getParam">
+      <a id="getObfuscationSalt:String"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#getObfuscationSalt:String" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getObfuscationSalt</span><span class="result">: <span class="extype" name="scala.Predef.String">String</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Gets <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a> in its stored form.</p><div class="fullcomment"><div class="comment cmt"><p>Gets <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a> in its stored form.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#getObfuscationStrategyOnException" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
       <a id="getObfuscationStrategyOnException:String"></a>
       <span class="permalink">
@@ -2900,6 +2935,23 @@ between <a href="BaseDeidParams.html#minRandomDisplacementDays:org.apache.spark.
       </span>
       
       <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#getSecureFormattedObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="getParam">
+      <a id="getSecureFormattedObfuscation:Boolean"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#getSecureFormattedObfuscation:Boolean" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">getSecureFormattedObfuscation</span><span class="result">: <span class="extype" name="scala.Boolean">Boolean</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Gets <a href="BaseDeidParams.html#secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#secureFormattedObfuscation">secureFormattedObfuscation</a> param.</p><div class="fullcomment"><div class="comment cmt"><p>Gets <a href="BaseDeidParams.html#secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#secureFormattedObfuscation">secureFormattedObfuscation</a> param.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#getSeed" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
       <a id="getSeed():Int"></a>
       <span class="permalink">
@@ -4155,6 +4207,46 @@ mapped to the same obfuscated value if they are linked to the same canonical for
 of semantically identical values. It also allows cross-variant normalization across
 different occurrences of sensitive data.
 </p></div></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationHash" visbl="prt" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="obfuscationHash(value:String,seed:Int):Long"></a><a id="obfuscationHash(String,Int):Long"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#obfuscationHash(value:String,seed:Int):Long" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">obfuscationHash</span><span class="params">(<span name="value">value: <span class="extype" name="scala.Predef.String">String</span></span>, <span name="seed">seed: <span class="extype" name="scala.Int">Int</span> = <span class="symbol"><span class="name"><a href="BaseDeidParams.html#getSeed():Int">getSeed()</a></span></span></span>)</span><span class="result">: <span class="extype" name="scala.Long">Long</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">The hash used to obfuscate <code>value</code>: <a href="../../../util/HashUtil$.html#hash(u:String,seed:Int):Long" class="extmbr" name="com.johnsnowlabs.util.HashUtil#hash">com.johnsnowlabs.util.HashUtil.hash</a> without an <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a>, as in
+earlier versions, and a keyed hash of the seed and the salt with one.</p><div class="fullcomment"><div class="comment cmt"><p>The hash used to obfuscate <code>value</code>: <a href="../../../util/HashUtil$.html#hash(u:String,seed:Int):Long" class="extmbr" name="com.johnsnowlabs.util.HashUtil#hash">com.johnsnowlabs.util.HashUtil.hash</a> without an <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a>, as in
+earlier versions, and a keyed hash of the seed and the salt with one.
+</p></div><dl class="attributes block"> <dt>Attributes</dt><dd>protected </dd><dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
+      <a id="obfuscationSalt:org.apache.spark.ml.param.Param[String]"></a><a id="obfuscationSalt:Param[String]"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">val</span>
+      </span>
+      <span class="symbol">
+        <span class="name">obfuscationSalt</span><span class="result">: <span class="extype" name="org.apache.spark.ml.param.Param">Param</span>[<span class="extype" name="scala.Predef.String">String</span>]</span>
+      </span>
+      
+      <p class="shortcomment cmt">An optional secret that keys the obfuscation of every entity.</p><div class="fullcomment"><div class="comment cmt"><p>An optional secret that keys the obfuscation of every entity. Default: &quot;&quot;</p><p>Without a salt the fakes are the same as in earlier versions. With a salt, the fakes picked from the faker lists
+(names, locations, professions, ...), the fake ages, the random date displacements and the formatted entities (see
+<a href="BaseDeidParams.html#secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#secureFormattedObfuscation">secureFormattedObfuscation</a>) are derived from a key of the <a href="BaseDeidParams.html#seed:org.apache.spark.ml.param.IntParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#seed">seed</a> and the salt, so they cannot be
+recomputed or reversed with the seed alone. Set your own seed and salt, keep both confidential and use the same
+values across runs to keep the fakes consistent. The salt is not stored in clear text.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#obfuscationStrategyOnException" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
       <a id="obfuscationStrategyOnException:org.apache.spark.ml.param.Param[String]"></a><a id="obfuscationStrategyOnException:Param[String]"></a>
       <span class="permalink">
@@ -4412,6 +4504,25 @@ second part is a day when obfuscating dates.</p><ul><li>The values are following
       </span>
       
       <p class="shortcomment cmt">The usable key, unwrapped from its stored form.</p><div class="fullcomment"><div class="comment cmt"><p>The usable key, unwrapped from its stored form. Empty when encryption is disabled.</p></div><dl class="attributes block"> <dt>Attributes</dt><dd>protected </dd><dt>Definition Classes</dt><dd><a href="AuxEncryptionParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.AuxEncryptionParams">AuxEncryptionParams</a></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#resolvedObfuscationSalt" visbl="prt" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="resolvedObfuscationSalt:String"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#resolvedObfuscationSalt:String" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">resolvedObfuscationSalt</span><span class="result">: <span class="extype" name="scala.Predef.String">String</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">The key of the fakes: the salt, empty when no salt is set, or the random key of the document when
+<a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a> is <code>false</code>.</p><div class="fullcomment"><div class="comment cmt"><p>The key of the fakes: the salt, empty when no salt is set, or the random key of the document when
+<a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a> is <code>false</code>.
+</p></div><dl class="attributes block"> <dt>Attributes</dt><dd>protected </dd><dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.MappingsColumnParams#returnEntityMappings" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
       <a id="returnEntityMappings:org.apache.spark.ml.param.BooleanParam"></a><a id="returnEntityMappings:BooleanParam"></a>
       <span class="permalink">
@@ -4444,8 +4555,9 @@ second part is a day when obfuscating dates.</p><ul><li>The values are following
         <span class="name">sameEntityThreshold</span><span class="result">: <span class="extype" name="org.apache.spark.ml.param.DoubleParam">DoubleParam</span></span>
       </span>
       
-      <p class="shortcomment cmt">Similarity threshold [0.0-1.0] to consider two appearances of an entity as <code>the same</code> (default: 0.9)
-For date entities this method doesn't apply.</p><div class="fullcomment"><div class="comment cmt"><p>Similarity threshold [0.0-1.0] to consider two appearances of an entity as <code>the same</code> (default: 0.9)
+      <p class="shortcomment cmt">Similarity threshold [0.0-1.0] to consider two appearances of an entity as <code>the same</code> (default: 0.9), when
+<a href="DeIdentificationParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#consistentObfuscation">consistentObfuscation</a> is <code>true</code>.</p><div class="fullcomment"><div class="comment cmt"><p>Similarity threshold [0.0-1.0] to consider two appearances of an entity as <code>the same</code> (default: 0.9), when
+<a href="DeIdentificationParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#consistentObfuscation">consistentObfuscation</a> is <code>true</code>. The similarity is based on the Levenshtein Distance between the words.
 For date entities this method doesn't apply.
 </p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="DeIdentificationParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams">DeIdentificationParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#sameLengthFormattedEntities" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
@@ -4494,6 +4606,26 @@ The supported and default formatted entities are:
     </span>)</span>
               
         </dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#secureFormattedObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
+      <a id="secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam"></a><a id="secureFormattedObfuscation:BooleanParam"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">val</span>
+      </span>
+      <span class="symbol">
+        <span class="name">secureFormattedObfuscation</span><span class="result">: <span class="extype" name="org.apache.spark.ml.param.BooleanParam">BooleanParam</span></span>
+      </span>
+      
+      <p class="shortcomment cmt">Whether to obfuscate the <a href="BaseDeidParams.html#sameLengthFormattedEntities:org.apache.spark.ml.param.StringArrayParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#sameLengthFormattedEntities">sameLengthFormattedEntities</a> (IDs, phone numbers, ZIP codes, ...) with the secure
+format preserving method when an <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a> is set.</p><div class="fullcomment"><div class="comment cmt"><p>Whether to obfuscate the <a href="BaseDeidParams.html#sameLengthFormattedEntities:org.apache.spark.ml.param.StringArrayParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#sameLengthFormattedEntities">sameLengthFormattedEntities</a> (IDs, phone numbers, ZIP codes, ...) with the secure
+format preserving method when an <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a> is set. Default: true</p><p>The fake keeps the length and format of the original, and the same value always gets the same fake for the same
+<a href="BaseDeidParams.html#seed:org.apache.spark.ml.param.IntParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#seed">seed</a> and <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a>. Without a salt, or when this is <code>false</code>, the method of earlier versions is used.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#seed" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="param">
       <a id="seed:org.apache.spark.ml.param.IntParam"></a><a id="seed:IntParam"></a>
       <span class="permalink">
@@ -4916,10 +5048,10 @@ If the value is true, it uses the default regex file regardless of the value of 
       
       <p class="shortcomment cmt">Sets the value of <a href="BaseDeidParams.html#consistentAcrossNameParts:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentAcrossNameParts">consistentAcrossNameParts</a>.</p><div class="fullcomment"><div class="comment cmt"><p>Sets the value of <a href="BaseDeidParams.html#consistentAcrossNameParts:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentAcrossNameParts">consistentAcrossNameParts</a>.
 </p></div><dl class="paramcmts block"><dt class="param">value</dt><dd class="cmt"><p>Boolean flag to enforce consistency across name parts</p></dd><dt>returns</dt><dd class="cmt"><p>this instance</p></dd></dl><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
-    </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#setConsistentObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
-      <a id="setConsistentObfuscation(s:Boolean):DeIdentificationParams.this.type"></a><a id="setConsistentObfuscation(Boolean):DeIdentification.this.type"></a>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#setConsistentObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
+      <a id="setConsistentObfuscation(s:Boolean):BaseDeidParams.this.type"></a><a id="setConsistentObfuscation(Boolean):DeIdentification.this.type"></a>
       <span class="permalink">
-      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#setConsistentObfuscation(s:Boolean):DeIdentificationParams.this.type" title="Permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#setConsistentObfuscation(s:Boolean):BaseDeidParams.this.type" title="Permalink">
         <i class="material-icons"></i>
       </a>
     </span>
@@ -4931,10 +5063,8 @@ If the value is true, it uses the default regex file regardless of the value of 
         <span class="name">setConsistentObfuscation</span><span class="params">(<span name="s">s: <span class="extype" name="scala.Boolean">Boolean</span></span>)</span><span class="result">: <a href="" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentification">DeIdentification</a>.this.type</span>
       </span>
       
-      <p class="shortcomment cmt">Whether to replace very similar entities in a document with the same randomized term (default: true)
-The similarity is based on the Levenshtein Distance between the words.</p><div class="fullcomment"><div class="comment cmt"><p>Whether to replace very similar entities in a document with the same randomized term (default: true)
-The similarity is based on the Levenshtein Distance between the words.
-</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="DeIdentificationParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams">DeIdentificationParams</a></dd></dl></div>
+      <p class="shortcomment cmt">Sets <a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a> param.</p><div class="fullcomment"><div class="comment cmt"><p>Sets <a href="BaseDeidParams.html#consistentObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#consistentObfuscation">consistentObfuscation</a> param. Default: true
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#setCountryObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
       <a id="setCountryObfuscation(value:Boolean):BaseDeidParams.this.type"></a><a id="setCountryObfuscation(Boolean):DeIdentification.this.type"></a>
       <span class="permalink">
@@ -5909,6 +6039,23 @@ The delimiter for the columns can be specified in the options.</p></div><dl clas
 The resource should contain three columns: variant, entityType, and canonical.
 The delimiter for the columns can be specified in the options.
 </p></div></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#setObfuscationSalt" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
+      <a id="setObfuscationSalt(value:String):BaseDeidParams.this.type"></a><a id="setObfuscationSalt(String):DeIdentification.this.type"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#setObfuscationSalt(value:String):BaseDeidParams.this.type" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setObfuscationSalt</span><span class="params">(<span name="value">value: <span class="extype" name="scala.Predef.String">String</span></span>)</span><span class="result">: <a href="" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentification">DeIdentification</a>.this.type</span>
+      </span>
+      
+      <p class="shortcomment cmt">Sets <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a> param.</p><div class="fullcomment"><div class="comment cmt"><p>Sets <a href="BaseDeidParams.html#obfuscationSalt:org.apache.spark.ml.param.Param[String]" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#obfuscationSalt">obfuscationSalt</a> param. The value is not stored in clear text. Default: &quot;&quot;
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.DeIdentificationParams#setObfuscationStrategyOnException" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
       <a id="setObfuscationStrategyOnException(value:String):DeIdentificationParams.this.type"></a><a id="setObfuscationStrategyOnException(String):DeIdentification.this.type"></a>
       <span class="permalink">
@@ -6144,6 +6291,23 @@ For date entities this method doesn't apply.
       <p class="shortcomment cmt">List of formatted entities to generate the same length outputs as original ones during obfuscation.</p><div class="fullcomment"><div class="comment cmt"><p>List of formatted entities to generate the same length outputs as original ones during obfuscation.
 The supported and default formatted entities are:
 PHONE, FAX, CONTACT, ID, IDNUM, BIOID, MEDICALRECORD, ZIP, VIN, SSN, DLN, LICENSE, PLATE, IRS, CFN, ACCOUNT.
+</p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
+    </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#setSecureFormattedObfuscation" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
+      <a id="setSecureFormattedObfuscation(value:Boolean):BaseDeidParams.this.type"></a><a id="setSecureFormattedObfuscation(Boolean):DeIdentification.this.type"></a>
+      <span class="permalink">
+      <a href="../../../../../com/johnsnowlabs/nlp/annotators/deid/DeIdentification.html#setSecureFormattedObfuscation(value:Boolean):BaseDeidParams.this.type" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">setSecureFormattedObfuscation</span><span class="params">(<span name="value">value: <span class="extype" name="scala.Boolean">Boolean</span></span>)</span><span class="result">: <a href="" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.DeIdentification">DeIdentification</a>.this.type</span>
+      </span>
+      
+      <p class="shortcomment cmt">Sets <a href="BaseDeidParams.html#secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#secureFormattedObfuscation">secureFormattedObfuscation</a> param.</p><div class="fullcomment"><div class="comment cmt"><p>Sets <a href="BaseDeidParams.html#secureFormattedObfuscation:org.apache.spark.ml.param.BooleanParam" class="extmbr" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#secureFormattedObfuscation">secureFormattedObfuscation</a> param. Default: true
 </p></div><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="BaseDeidParams.html" class="extype" name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams">BaseDeidParams</a></dd></dl></div>
     </li><li name="com.johnsnowlabs.nlp.annotators.deid.BaseDeidParams#setSeed" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="setParam">
       <a id="setSeed(s:Int):BaseDeidParams.this.type"></a><a id="setSeed(Int):DeIdentification.this.type"></a>
