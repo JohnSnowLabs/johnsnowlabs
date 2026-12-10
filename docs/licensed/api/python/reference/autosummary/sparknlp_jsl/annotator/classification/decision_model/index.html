@@ -401,6 +401,7 @@ document.write(`
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../ner/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner</span></code></a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-14"><i class="fa-solid fa-chevron-down"></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/iob_tagger/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.iob_tagger</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../ner/medical_flash_bert_for_token_classifier/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_flash_bert_for_token_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/medical_ner/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_ner</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/medical_ner_dl_graph_checker/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.medical_ner_dl_graph_checker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ner/ner_chunker/index.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sparknlp_jsl.annotator.ner.ner_chunker</span></code></a></li>
@@ -559,8 +560,17 @@ document.write(`
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DecisionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">classname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'com.johnsnowlabs.nlp.annotators.classification.DecisionModel'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">java_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel" title="Permalink to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">sparknlp_jsl.common.AnnotatorModelInternal</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">sparknlp_jsl.common.HasBatchedAnnotate</span></code></p>
 <p>One validated decision-model family per stage, taking DOCUMENT to CATEGORY.</p>
-<p>The current supported family is phi-guard. Its v6 bundles fix one task; v7
-bundles require setMode(‘leak’|’harmful’|’richness’|’raw’) before scoring.
+<p>Supported families are phi-guard, phi-guard-dm, dynamic-dm, glide-phi and glide-med.
+phi-guard v6 bundles fix one task; v7 bundles require
+setMode(‘leak’|’harmful’|’richness’|’raw’) before scoring.
+phi-guard-dm bundles require setMode(‘leak’|’harmful’|’richness’).
+glide-phi bundles use the same modes with separately validated questions and calibration.
+dynamic-dm and experimental glide-med stages use setKind(‘noul’|’choice’|’score’),
+setQuestion(text), and ordered setOptions(list), optional for noul (defaults to
+[‘No’, ‘Yes’]). Each stage asks the same question of every DOCUMENT annotation
+independently. CATEGORY.result is the selected description and answer_index is in
+CATEGORY.metadata. dynamic-dm adds calibrated prob_0…prob_n; glide-med adds raw
+logit_0…logit_n, NOT calibrated probabilities.
 modelType is bound to the imported artifact, not a runtime backend switch.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.batchSize">
@@ -608,6 +618,11 @@ modelType is bound to the imported artifact, not a runtime backend switch.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.options" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.outputAnnotatorType">
 <span class="sig-name descname"><span class="pre">outputAnnotatorType</span></span><em class="property"><span class="w"> </span><span class="pre">=</span> <span class="pre">'category'</span></em><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.outputAnnotatorType" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
@@ -615,6 +630,11 @@ modelType is bound to the imported artifact, not a runtime backend switch.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.outputCol">
 <span class="sig-name descname"><span class="pre">outputCol</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.outputCol" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.question">
+<span class="sig-name descname"><span class="pre">question</span></span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.question" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -716,6 +736,11 @@ user-supplied values &lt; extra.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getKind">
+<span class="sig-name descname"><span class="pre">getKind</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getKind" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getLazyAnnotator">
 <span class="sig-name descname"><span class="pre">getLazyAnnotator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getLazyAnnotator" title="Permalink to this definition">#</a></dt>
 <dd><p>Gets whether Annotator should be evaluated lazily in a
@@ -730,6 +755,11 @@ RecursivePipeline.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getModelType">
 <span class="sig-name descname"><span class="pre">getModelType</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getModelType" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getOptions">
+<span class="sig-name descname"><span class="pre">getOptions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getOptions" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -763,6 +793,11 @@ default value. Raises an error if neither is set.</p>
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getQuestion">
+<span class="sig-name descname"><span class="pre">getQuestion</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getQuestion" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.hasDefault">
@@ -803,8 +838,11 @@ a default value.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.loadSavedModel">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">loadSavedModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spark_session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'phi-guard'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.loadSavedModel" title="Permalink to this definition">#</a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">loadSavedModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spark_session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'phi-guard'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onnx_graph</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.loadSavedModel" title="Permalink to this definition">#</a></dt>
 <dd><p>Import a verified source bundle; use load() for a saved Spark ML stage.</p>
+<p>onnx_graph picks a phi-guard-dm graph: ‘onnx_v2/model_fp32.onnx’ (default) or
+‘onnx/model_int8.onnx’. dynamic-dm, glide-phi and glide-med point it to the exported
+full-head ONNX graph (default: decision_model.onnx in the bundle).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -859,6 +897,12 @@ a default value.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setKind">
+<span class="sig-name descname"><span class="pre">setKind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setKind" title="Permalink to this definition">#</a></dt>
+<dd><p>Select <cite>noul</cite>, <cite>choice</cite> or <cite>score</cite> for a dynamic-dm or glide-med artifact; validation occurs on the JVM.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setLazyAnnotator">
 <span class="sig-name descname"><span class="pre">setLazyAnnotator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setLazyAnnotator" title="Permalink to this definition">#</a></dt>
 <dd><p>Sets whether Annotator should be evaluated lazily in a
@@ -879,6 +923,11 @@ RecursivePipeline</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setModelType">
 <span class="sig-name descname"><span class="pre">setModelType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setModelType" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setOptions">
+<span class="sig-name descname"><span class="pre">setOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setOptions" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -906,6 +955,11 @@ RecursivePipeline</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setParams">
 <span class="sig-name descname"><span class="pre">setParams</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setParams" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setQuestion">
+<span class="sig-name descname"><span class="pre">setQuestion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setQuestion" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -981,8 +1035,10 @@ RecursivePipeline</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.modelType"><code class="docutils literal notranslate"><span class="pre">DecisionModel.modelType</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.name"><code class="docutils literal notranslate"><span class="pre">DecisionModel.name</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.optionalInputAnnotatorTypes"><code class="docutils literal notranslate"><span class="pre">DecisionModel.optionalInputAnnotatorTypes</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.options"><code class="docutils literal notranslate"><span class="pre">DecisionModel.options</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.outputAnnotatorType"><code class="docutils literal notranslate"><span class="pre">DecisionModel.outputAnnotatorType</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.outputCol"><code class="docutils literal notranslate"><span class="pre">DecisionModel.outputCol</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.question"><code class="docutils literal notranslate"><span class="pre">DecisionModel.question</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.skipLPInputColsValidation"><code class="docutils literal notranslate"><span class="pre">DecisionModel.skipLPInputColsValidation</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.uid"><code class="docutils literal notranslate"><span class="pre">DecisionModel.uid</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.clear"><code class="docutils literal notranslate"><span class="pre">DecisionModel.clear()</span></code></a></li>
@@ -993,13 +1049,16 @@ RecursivePipeline</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getBatchSize"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getBatchSize()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getClasses"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getClasses()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getInputCols"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getInputCols()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getKind"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getKind()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getLazyAnnotator"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getLazyAnnotator()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getMode"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getMode()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getModelType"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getModelType()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getOptions"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getOptions()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getOrDefault"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getOrDefault()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getOutputCol"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getOutputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getParam"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getParam()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getParamValue"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getParamValue()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.getQuestion"><code class="docutils literal notranslate"><span class="pre">DecisionModel.getQuestion()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.hasDefault"><code class="docutils literal notranslate"><span class="pre">DecisionModel.hasDefault()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.hasParam"><code class="docutils literal notranslate"><span class="pre">DecisionModel.hasParam()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.inputColsValidation"><code class="docutils literal notranslate"><span class="pre">DecisionModel.inputColsValidation()</span></code></a></li>
@@ -1014,12 +1073,15 @@ RecursivePipeline</p>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setBatchSize"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setBatchSize()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setForceInputTypeValidation"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setForceInputTypeValidation()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setInputCols"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setInputCols()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setKind"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setKind()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setLazyAnnotator"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setLazyAnnotator()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setMode"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setMode()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setModelType"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setModelType()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setOptions"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setOptions()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setOutputCol"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setOutputCol()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setParamValue"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setParamValue()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setParams"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setParams()</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.setQuestion"><code class="docutils literal notranslate"><span class="pre">DecisionModel.setQuestion()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.transform"><code class="docutils literal notranslate"><span class="pre">DecisionModel.transform()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.annotator.classification.decision_model.DecisionModel.write"><code class="docutils literal notranslate"><span class="pre">DecisionModel.write()</span></code></a></li>
 </ul>

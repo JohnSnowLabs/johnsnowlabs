@@ -361,13 +361,17 @@ document.write(`
 </table>
 <dl class="py class">
 <dt class="sig sig-object py" id="sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">TextToDocumentsColumns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spark</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.html#pyspark.sql.SparkSession" title="(in PySpark vmaster)"><span class="pre">pyspark.sql.SparkSession</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns" title="Permalink to this definition">#</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">TextToDocumentsColumns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spark</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.html#pyspark.sql.SparkSession" title="(in PySpark vmaster)"><span class="pre">pyspark.sql.SparkSession</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata_col</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns" title="Permalink to this definition">#</a></dt>
 <dd><p>Converts a DataFrame with columns of string texts into a DataFrame with columns of Document annotations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>spark</strong> (<em>SparkSession</em>) – The current SparkSession.</p></li>
 <li><p><strong>columns</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – The name of the column to convert.</p></li>
+<li><p><strong>suffix</strong> (<em>str</em>) – The suffix added to the name of every output column. Empty (default): the output columns
+replace the input columns.</p></li>
+<li><p><strong>metadata_col</strong> (<em>str</em>) – An optional map column whose entries are added to the metadata of every document.
+Empty (default): no extra metadata.</p></li>
 </ul>
 </dd>
 </dl>
@@ -379,6 +383,11 @@ document.write(`
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.instance">
 <span class="sig-name descname"><span class="pre">instance</span></span><a class="headerlink" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.instance" title="Permalink to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.metadata_col">
+<span class="sig-name descname"><span class="pre">metadata_col</span></span><em class="property"><span class="w"> </span><span class="pre">=</span> <span class="pre">''</span></em><a class="headerlink" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.metadata_col" title="Permalink to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -441,6 +450,7 @@ into a DataFrame with columns of Document annotations having id in the metadata.
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.columns"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns.columns</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.instance"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns.instance</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.metadata_col"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns.metadata_col</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.spark"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns.spark</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.suffix"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns.suffix</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#sparknlp_jsl.text_to_documents_columns.TextToDocumentsColumns.toDocumentsColumns"><code class="docutils literal notranslate"><span class="pre">TextToDocumentsColumns.toDocumentsColumns()</span></code></a></li>
