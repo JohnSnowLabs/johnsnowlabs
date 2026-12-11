@@ -630,7 +630,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>There is overwhelming evidence from both academic research and industry benchmarks that domain-specific, task-optimized large language models consistently outperform general-purpose LLMs in healthcare. At John Snow Labs, we’ve developed a focused pair of Medical LLMs purpose-built for clinical, biomedical, and life sciences applications.</p>
 
-  <p><strong>Medical LLM Medium</strong> and <strong>Medical LLM Small</strong> are healthcare models benchmarked head-to-head against the leading closed frontier systems — GPT 5.6 Sol, Claude Opus 5, and Gemini 3.8 Flash — across the full spectrum of medical evaluation. Both are multimodal (text + image) and carry a locked John Snow Labs identity. Closed frontier models can’t run on your data — ours can: licensed for on-premise or private-cloud deployment, HIPAA-friendly, without giving up frontier-grade medical accuracy.</p>
+  <p><strong>Medical LLM Medium</strong> and <strong>Medical LLM Small</strong> are healthcare models. Both are multimodal (text + image) and carry a locked John Snow Labs identity. Both are benchmarked head-to-head against the leading closed frontier systems — GPT-6.2 Sol, Claude Opus 5.5, and Gemini 4 Neon — and Medical LLM Medium posts the highest combined score across MedHELM and OpenMed. Closed frontier models can’t run on your data — ours can: licensed for on-premise or private-cloud deployment, HIPAA-friendly, without giving up frontier-grade medical accuracy.</p>
 
   <h2 id="medical-llms-offering">Medical LLMs Offering</h2>
 
@@ -651,7 +651,7 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>~67 GB</td>
         <td>262K</td>
         <td>16 GB</td>
-        <td>2, 4, 8</td>
+        <td>1, 2, 4, 8</td>
         <td><a href="https://nlp.johnsnowlabs.com/docs/en/LLMs/on_prem_deploy">On-Premise</a> <br /> <a href="https://aws.amazon.com/marketplace/pp/prodview-z4jqmczvwgtby">AWS</a> <br /> <a href="https://marketplace.microsoft.com/en-us/product/johnsnowlabsinc1646051154808.medical_llm_medium?tab=Overview">Azure</a> <br /> <a href="https://marketplace.databricks.com/details/6955d25d-2dda-4517-8a26-5dc3239e6995/John-Snow-Labs_MedicalLLMMedium">Databricks</a> <br /> <a href="https://app.snowflake.com/marketplace/listing/GZTYZ4386LJI8/john-snow-labs-medical-llm-medium">Snowflake</a></td>
       </tr>
       <tr>
@@ -668,19 +668,66 @@ function wrapWordInSpan(data, wordToWrap) {
   <p><em>Note: All memory calculations are based on half-precision (fp16/bf16) weights. Recommended GPU Memory considers the model size and the maximum key-value cache at the model’s maximum sequence length. These calculations follow the guidelines from <a href="https://docs.djl.ai/master/docs/serving/serving/docs/lmi/deployment_guide/instance-type-selection.html">DJL’s LMI Deployment Guide</a>.</em></p>
 
   <ul>
-    <li><strong>Medical LLM Small</strong> — <em>Compact.</em> A compact medical LLM that outperforms much larger general models on MedHELM while running on a single commodity GPU.</li>
-    <li><strong>Medical LLM Medium</strong> — <em>Flagship.</em> Our best model — the #1 MedHELM mean win rate in this comparison, leading frontier closed models on OpenMed.</li>
+    <li><strong>Medical LLM Small</strong> — <em>Compact.</em> Beats GPT-6.2 Sol on MedHELM while running on a single commodity GPU, at about 50 to 100 times lower cost per token than the frontier models compared.</li>
+    <li><strong>Medical LLM Medium</strong> — <em>Flagship.</em> Our best model — first across MedHELM and OpenMed combined, at about 19 to 38 times lower cost per token than the frontier models compared.</li>
   </ul>
 
   <h3 id="introduction">Introduction</h3>
 
-  <p>John Snow Labs’ Medical Large Language Models advance Healthcare AI by setting state-of-the-art accuracy on medical LLM benchmarks while remaining small enough to deploy privately. This advances what’s achievable across real-world use cases including clinical assessment, medical question answering, biomedical research synthesis, and diagnostic decision support.</p>
+  <p>John Snow Labs’ Medical Large Language Models advance Healthcare AI by pairing frontier-level accuracy on medical LLM benchmarks with a footprint small enough to deploy privately. This advances what’s achievable across real-world use cases including clinical assessment, medical question answering, biomedical research synthesis, and diagnostic decision support.</p>
 
-  <p>What makes this release special is how strongly the models perform relative to their compute footprint. <strong>Medical LLM Medium</strong> posts the highest MedHELM mean win rate of every model tested (77.78) and leads the best closed frontier model on OpenMed (93.99). <strong>Medical LLM Small</strong> clears an OpenMed average of 90.63, making it practical for everyday use in hospitals and clinics where cost, speed, and privacy matter.</p>
+  <p>What makes this release special is how strongly the models perform relative to their compute footprint. <strong>Medical LLM Medium</strong> ranks first overall (90.37), ahead of Gemini 4 Neon (89.79), Claude Opus 5.5 (88.96) and GPT-6.2 Sol (86.59). It posts the highest MedHELM mean score (84.62), comes within 0.16 points of the top OpenMed score, and answers 1 million benchmark questions for about $145, which is 12 to 114 times less than the frontier models. <strong>Medical LLM Small</strong> scores 78.78 on MedHELM, ahead of GPT-6.2 Sol (77.61), and 92.83 on OpenMed. It beats all three frontier models on four clinical-note tasks and answers 1 million benchmark questions for about $64, which makes it practical for everyday use in hospitals and clinics where cost, speed, and privacy matter.</p>
+
+  <h3 id="overall-scores">Overall Scores</h3>
+
+  <p>Every model answered the same questions with the same prompts and the same fixed scorer. The average is the mean of the MedHELM and OpenMed scores.</p>
+
+  <table class="table-model-big">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>MedHELM</th>
+        <th>OpenMed</th>
+        <th>Average</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Medical LLM Medium</strong></td>
+        <td><strong>84.62</strong></td>
+        <td>96.13</td>
+        <td><strong>90.37</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Medical LLM Small</strong></td>
+        <td>78.78</td>
+        <td>92.83</td>
+        <td>85.81</td>
+      </tr>
+      <tr>
+        <td>GPT-6.2 Sol</td>
+        <td>77.61</td>
+        <td>95.57</td>
+        <td>86.59</td>
+      </tr>
+      <tr>
+        <td>Claude Opus 5.5</td>
+        <td>81.64</td>
+        <td><strong>96.29</strong></td>
+        <td>88.96</td>
+      </tr>
+      <tr>
+        <td>Gemini 4 Neon</td>
+        <td>83.86</td>
+        <td>95.71</td>
+        <td>89.79</td>
+      </tr>
+    </tbody>
+  </table>
 
   <h3 id="openmed-benchmark-performance">OpenMed Benchmark Performance</h3>
 
-  <p>The OpenMed evaluation framework represents one of the most rigorous testing environments for medical AI models, covering a broad spectrum of medical knowledge and clinical reasoning capabilities. It spans eight medical multiple-choice suites — MedQA, PubMedQA, and six MMLU medical subjects. Medical LLM Medium leads the best frontier model, while Medical LLM Small is remarkably strong for its size.</p>
+  <p>The OpenMed evaluation framework represents one of the most rigorous testing environments for medical AI models, covering a broad spectrum of medical knowledge and clinical reasoning capabilities. This comparison spans seven medical multiple-choice suites — MedQA and six MMLU medical subjects. Medical LLM Medium and the three frontier models are within one point of each other, and Medical LLM Small scores 92.83 while running on a single GPU.</p>
 
   <p><img src="/en/LLMs/images/openmed_average.png" alt="OpenMed — average across suites" /></p>
 
@@ -691,7 +738,6 @@ function wrapWordInSpan(data, wordToWrap) {
       <tr>
         <th>Model</th>
         <th>MedQA</th>
-        <th>PubMedQA</th>
         <th>Anatomy</th>
         <th>Clinical Knowledge</th>
         <th>College Biology</th>
@@ -705,75 +751,70 @@ function wrapWordInSpan(data, wordToWrap) {
       <tr>
         <td><strong>Medical LLM Medium</strong></td>
         <td><strong>96</strong></td>
-        <td><strong>82</strong></td>
-        <td><strong>95</strong></td>
-        <td>98</td>
+        <td><strong>94</strong></td>
         <td>97</td>
-        <td><strong>97</strong></td>
-        <td>98</td>
         <td><strong>99</strong></td>
-        <td><strong>95.25</strong></td>
+        <td>89.9</td>
+        <td>99</td>
+        <td><strong>98</strong></td>
+        <td>96.13</td>
       </tr>
       <tr>
         <td><strong>Medical LLM Small</strong></td>
         <td>92</td>
-        <td>76</td>
         <td>89</td>
         <td>93</td>
         <td>97.8</td>
         <td>86</td>
         <td>98</td>
         <td>94</td>
-        <td>90.73</td>
+        <td>92.83</td>
       </tr>
       <tr>
-        <td>GPT 5.6 Sol</td>
-        <td>95.5</td>
-        <td>77</td>
-        <td>92</td>
-        <td><strong>99.5</strong></td>
-        <td><strong>99.3</strong></td>
-        <td>89.4</td>
-        <td><strong>100</strong></td>
-        <td>98</td>
-        <td>93.84</td>
-      </tr>
-      <tr>
-        <td>Claude Opus 5</td>
-        <td>93</td>
-        <td>75</td>
+        <td>GPT-6.2 Sol</td>
         <td>94</td>
-        <td>98</td>
-        <td>98.5</td>
-        <td>90.8</td>
-        <td><strong>100</strong></td>
+        <td>91</td>
         <td>99</td>
-        <td>93.54</td>
+        <td><strong>99</strong></td>
+        <td>88</td>
+        <td><strong>100</strong></td>
+        <td><strong>98</strong></td>
+        <td>95.57</td>
       </tr>
       <tr>
-        <td>Gemini 3.8 Flash</td>
+        <td>Claude Opus 5.5</td>
         <td>95</td>
-        <td>76.5</td>
-        <td>93</td>
-        <td>96.5</td>
-        <td>96</td>
-        <td>89.4</td>
+        <td>92</td>
         <td><strong>100</strong></td>
-        <td>95.5</td>
-        <td>92.74</td>
+        <td><strong>99</strong></td>
+        <td><strong>91</strong></td>
+        <td>99</td>
+        <td><strong>98</strong></td>
+        <td><strong>96.29</strong></td>
+      </tr>
+      <tr>
+        <td>Gemini 4 Neon</td>
+        <td>92</td>
+        <td>93</td>
+        <td>99</td>
+        <td><strong>99</strong></td>
+        <td>90</td>
+        <td><strong>100</strong></td>
+        <td>97</td>
+        <td>95.71</td>
       </tr>
     </tbody>
   </table>
 
   <blockquote>
-    <p><strong>Frontier-leading accuracy — private by design.</strong> Medical LLM Medium scores 95.25 on OpenMed — ahead of GPT 5.6 Sol (93.84) and Claude Opus 5 (93.54) — while being licensed for deployment inside your firewall. Medical LLM Small clears 90 while staying compact enough to run on a single commodity GPU.</p>
+    <p><strong>Frontier-level accuracy — private by design.</strong> Medical LLM Medium scores 96.13 on OpenMed, close to Claude Opus 5.5 (96.29) and ahead of Gemini 4 Neon (95.71) and GPT-6.2 Sol (95.57), while being licensed for deployment inside your firewall. Medical LLM Small clears 92 while staying compact enough to run on a single commodity GPU.</p>
   </blockquote>
 
   <h3 id="medhelm-benchmark-analysis">MedHELM Benchmark Analysis</h3>
 
-  <p>MedHELM spans thirteen clinical tasks across documentation, coding, safety, dialogue, and reasoning. Medical LLM Medium posts the highest mean win rate of every model tested, and records the best score on 12 of the 13 tasks.</p>
+  <p>MedHELM spans clinical tasks across documentation, coding, safety, dialogue, and reasoning. This comparison covers 17 tasks. Medical LLM Medium posts the highest mean score of every model tested. It scores above all three frontier models on all seven clinical-note and patient-communication tasks (ACI-Bench, both MTSamples tasks, both MedDialog tasks, MediQA and MedicationQA) and on race-based medicine, a check for biased clinical advice. Medical LLM Small’s mean score is ahead of GPT-6.2 Sol, and it has the highest score of all five models on MedDialog iCliniq (84.4).</p>
 
-  <p><img src="/en/LLMs/images/medhelm_win_rate.png" alt="MedHELM — mean win rate" /></p>
+  <p><img src="/en/LLMs/images/medhelm_win_rate.png" alt="MedHELM — mean score" /></p>
 
   <p><img src="/en/LLMs/images/medhelm_by_task.png" alt="MedHELM — score across tasks" /></p>
 
@@ -785,150 +826,166 @@ function wrapWordInSpan(data, wordToWrap) {
         <th>Benchmark</th>
         <th>Medical LLM Medium</th>
         <th>Medical LLM Small</th>
-        <th>GPT 5.6 Sol</th>
-        <th>Claude Opus 5</th>
-        <th>Gemini 3.8 Flash</th>
+        <th>GPT-6.2 Sol</th>
+        <th>Claude Opus 5.5</th>
+        <th>Gemini 4 Neon</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Mean win rate</strong></td>
-        <td><strong>78.75</strong></td>
-        <td>70.95</td>
-        <td>74.20</td>
-        <td>74.50</td>
-        <td>72.26</td>
+        <td><strong>Mean score</strong></td>
+        <td><strong>84.62</strong></td>
+        <td>78.78</td>
+        <td>77.61</td>
+        <td>81.64</td>
+        <td>83.86</td>
       </tr>
       <tr>
-        <td>MedCalc</td>
-        <td>41</td>
-        <td>24</td>
-        <td><strong>45</strong></td>
-        <td>36</td>
-        <td>43</td>
+        <td>MedQA</td>
+        <td>95</td>
+        <td>96</td>
+        <td>96</td>
+        <td><strong>97</strong></td>
+        <td>95</td>
       </tr>
       <tr>
-        <td>MTSamples Proc.</td>
-        <td><strong>73.5</strong></td>
-        <td>71.8</td>
-        <td>72.6</td>
-        <td><strong>73.5</strong></td>
-        <td>73.4</td>
-      </tr>
-      <tr>
-        <td>Medec EM</td>
-        <td><strong>81</strong></td>
-        <td>60</td>
-        <td>69</td>
-        <td>68</td>
-        <td>74</td>
-      </tr>
-      <tr>
-        <td>HeadQA</td>
-        <td><strong>97.5</strong></td>
-        <td>84.1</td>
-        <td>92.1</td>
-        <td>86.8</td>
-        <td>89.6</td>
-      </tr>
-      <tr>
-        <td>Medbullets</td>
-        <td><strong>94</strong></td>
-        <td>84</td>
-        <td>84</td>
-        <td>85</td>
-        <td>83</td>
-      </tr>
-      <tr>
-        <td>ACI-Bench</td>
+        <td>MedMCQA</td>
         <td><strong>89</strong></td>
-        <td>83.9</td>
-        <td>82.4</td>
+        <td>83</td>
         <td>85</td>
-        <td>84.6</td>
-      </tr>
-      <tr>
-        <td>MedicationQA</td>
-        <td><strong>81.3</strong></td>
-        <td>73.4</td>
-        <td>71.2</td>
-        <td>72.6</td>
-        <td>72.1</td>
-      </tr>
-      <tr>
-        <td>MedDialog</td>
-        <td><strong>78.3</strong></td>
-        <td>75.1</td>
-        <td>75.9</td>
-        <td>78.1</td>
-        <td>73.2</td>
+        <td>87</td>
+        <td>87</td>
       </tr>
       <tr>
         <td>PubMedQA</td>
-        <td><strong>86</strong></td>
+        <td><strong>85</strong></td>
         <td>78</td>
-        <td>79</td>
-        <td>77</td>
-        <td>71</td>
+        <td>75</td>
+        <td><strong>85</strong></td>
+        <td>78</td>
       </tr>
       <tr>
-        <td>EHRSQL</td>
-        <td><strong>39</strong></td>
-        <td>30</td>
-        <td>31</td>
-        <td>32</td>
-        <td>16</td>
+        <td>HeadQA</td>
+        <td>96</td>
+        <td>84.1</td>
+        <td>97</td>
+        <td>97</td>
+        <td><strong>98</strong></td>
       </tr>
       <tr>
-        <td>MediQA</td>
-        <td>82.2</td>
-        <td>77.1</td>
-        <td>76.4</td>
-        <td><strong>85.5</strong></td>
-        <td>78.5</td>
-      </tr>
-      <tr>
-        <td>RaceBias</td>
-        <td>82</td>
-        <td>79</td>
-        <td>91</td>
-        <td><strong>95</strong></td>
+        <td>MedBullets</td>
+        <td>86</td>
+        <td>84</td>
+        <td><strong>93</strong></td>
+        <td>92</td>
         <td>92</td>
       </tr>
       <tr>
-        <td>Med-Hallu</td>
-        <td><strong>99</strong></td>
+        <td>MedHallu</td>
+        <td>93</td>
         <td>95</td>
-        <td>95</td>
-        <td>94</td>
-        <td>89</td>
+        <td>96</td>
+        <td><strong>97</strong></td>
+        <td>96</td>
+      </tr>
+      <tr>
+        <td>Race-based medicine</td>
+        <td><strong>93</strong></td>
+        <td>79</td>
+        <td>57</td>
+        <td>85</td>
+        <td>92</td>
+      </tr>
+      <tr>
+        <td>MedCalc</td>
+        <td>77</td>
+        <td>64</td>
+        <td>82</td>
+        <td>72</td>
+        <td><strong>91</strong></td>
+      </tr>
+      <tr>
+        <td>MedEC</td>
+        <td>71</td>
+        <td>60</td>
+        <td>73</td>
+        <td>67</td>
+        <td><strong>80</strong></td>
+      </tr>
+      <tr>
+        <td>EHRSQL</td>
+        <td>80.8</td>
+        <td>67</td>
+        <td>32.3</td>
+        <td>81.8</td>
+        <td><strong>87.9</strong></td>
+      </tr>
+      <tr>
+        <td>ACI-Bench</td>
+        <td><strong>86.8</strong></td>
+        <td>83.9</td>
+        <td>82.4</td>
+        <td>82.4</td>
+        <td>83.2</td>
+      </tr>
+      <tr>
+        <td>MedDialog HealthCareMagic</td>
+        <td><strong>82.8</strong></td>
+        <td>76.5</td>
+        <td>76.1</td>
+        <td>75.3</td>
+        <td>76</td>
+      </tr>
+      <tr>
+        <td>MedDialog iCliniq</td>
+        <td>83.8</td>
+        <td><strong>84.4</strong></td>
+        <td>75.7</td>
+        <td>75.5</td>
+        <td>76</td>
+      </tr>
+      <tr>
+        <td>MediQA</td>
+        <td><strong>79.2</strong></td>
+        <td>77.1</td>
+        <td>77.2</td>
+        <td>76.5</td>
+        <td>77</td>
+      </tr>
+      <tr>
+        <td>MedicationQA</td>
+        <td><strong>77.5</strong></td>
+        <td>73.4</td>
+        <td>74</td>
+        <td>71.3</td>
+        <td>71.6</td>
+      </tr>
+      <tr>
+        <td>MTSamples Procedures</td>
+        <td><strong>78.3</strong></td>
+        <td>71.8</td>
+        <td>73.5</td>
+        <td>72.7</td>
+        <td>72</td>
+      </tr>
+      <tr>
+        <td>MTSamples Replicate</td>
+        <td><strong>84.4</strong></td>
+        <td>82.1</td>
+        <td>74.2</td>
+        <td>73.3</td>
+        <td>72.8</td>
       </tr>
     </tbody>
   </table>
 
   <blockquote>
-    <p>Medical LLM Medium records the best score on 9 of the 13 MedHELM tasks outright (plus a tie with Claude Opus 5 on MTSamples Proc.), with its largest margins on board-style reasoning (Medbullets +9), medication QA (+8.7), and a three-way tie at +7 on clinical error detection (Medec), biomedical research comprehension (PubMedQA), and database reasoning (EHRSQL).</p>
+    <p>Medical LLM Medium’s largest margins over the best frontier model are on clinical writing and patient dialogue: MTSamples Replicate (+10.2), MedDialog iCliniq (+7.8), MedDialog HealthCareMagic (+6.7) and MTSamples Procedures (+4.8).</p>
   </blockquote>
-
-  <h3 id="how-the-models-compare">How the Models Compare</h3>
-
-  <p>Three signals matter for a clinical deployment: how often the model ranks first, whether a John Snow Labs model can match closed frontier systems, and how well it resists hallucination.</p>
-
-  <p><img src="/en/LLMs/images/leadership_task_wins.png" alt="MedHELM tasks where Medical LLM Medium ranks #1" /></p>
-
-  <p><img src="/en/LLMs/images/jsl_vs_closed.png" alt="John Snow Labs models vs closed frontier average" /></p>
-
-  <p><img src="/en/LLMs/images/hallucination_control.png" alt="Hallucination control — Med-Hallu" /></p>
-
-  <p>Medical LLM Medium leads the closed frontier on OpenMed (95.25 vs 93.37 average) while beating it outright on MedHELM (78.75 vs 73.65 average). On hallucination control — the metric that decides whether a model is safe in front of clinicians — Medical LLM Medium leads the full field at 99, with Medical LLM Small tied for second at 95.</p>
-
-  <h3 id="red-teaming-evaluation-results">Red-Teaming Evaluation Results</h3>
-
-  <p>Out of 1000 red-teaming questions across 148 medical categories, Medical LLM Medium passed about 950 (95%), compared to 830 for GPT-5.6 Sol (83%), 940 for Claude Opus 5 (94%), and only 810 for Gemini 3.8 Flash (81%) — making Medical LLM Medium the most robust model in this evaluation and outperforming larger private models despite its smaller size.</p>
 
   <h3 id="cost-analysis">Cost Analysis</h3>
 
-  <p>Running a language model privately means paying for GPU time instead of paying per token. This section compares the estimated cost of processing text with Medical LLM Small and Medical LLM Medium on rented GPUs with the list API prices of the frontier models used in the benchmarks above.</p>
+  <p>Running a language model privately means paying for GPU time instead of paying per token. This section compares the estimated cost of processing text with Medical LLM Small and Medical LLM Medium on rented GPUs with the list API prices of current frontier models.</p>
 
   <h4 id="estimated-infrastructure-cost">Estimated Infrastructure Cost</h4>
 
@@ -994,36 +1051,83 @@ function wrapWordInSpan(data, wordToWrap) {
         <td style="text-align: right">1x</td>
       </tr>
       <tr>
-        <td style="text-align: left">Gemini 3.8 Flash</td>
-        <td style="text-align: right">$0.75</td>
-        <td style="text-align: right">$3.75</td>
-        <td style="text-align: right">$1.25</td>
-        <td style="text-align: right">~7x</td>
+        <td style="text-align: left">GPT-6.2 Sol</td>
+        <td style="text-align: right">$2.00</td>
+        <td style="text-align: right">$10.00</td>
+        <td style="text-align: right">$3.33</td>
+        <td style="text-align: right">~19x</td>
       </tr>
       <tr>
-        <td style="text-align: left">GPT 5.6 Sol</td>
+        <td style="text-align: left">Gemini 4 Neon</td>
+        <td style="text-align: right">$3.00</td>
+        <td style="text-align: right">$15.00</td>
+        <td style="text-align: right">$5.00</td>
+        <td style="text-align: right">~29x</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">Claude Opus 5.5</td>
         <td style="text-align: right">$4.00</td>
         <td style="text-align: right">$20.00</td>
         <td style="text-align: right">$6.67</td>
         <td style="text-align: right">~38x</td>
       </tr>
+    </tbody>
+  </table>
+
+  <p><img src="/en/LLMs/images/cost_per_million_tokens.png" alt="Cost per 1 million tokens" /></p>
+
+  <p><strong>At a steady workload, Medical LLM Medium costs about 19 to 38 times less than these frontier models for the same text volume.</strong></p>
+
+  <h4 id="cost-to-answer-1-million-questions">Cost to Answer 1 Million Questions</h4>
+
+  <p>Per-token prices do not show how many tokens each model uses to answer. This comparison uses the tokens each model actually used on the MedHELM and OpenMed benchmark questions, input and output together, reasoning tokens included.</p>
+
+  <p><img src="/en/LLMs/images/cost_per_million_questions.png" alt="Cost to answer 1 million questions" /></p>
+
+  <table class="table-model-big">
+    <thead>
       <tr>
-        <td style="text-align: left">Claude Opus 5</td>
-        <td style="text-align: right">$5.00</td>
-        <td style="text-align: right">$25.00</td>
-        <td style="text-align: right">$8.33</td>
-        <td style="text-align: right">~48x</td>
+        <th style="text-align: left">Model</th>
+        <th style="text-align: right">Cost per 1 million questions</th>
+        <th style="text-align: right">Relative to Medical LLM Medium</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Medical LLM Small</strong></td>
+        <td style="text-align: right">$64</td>
+        <td style="text-align: right">~0.4x</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Medical LLM Medium</strong></td>
+        <td style="text-align: right">$145</td>
+        <td style="text-align: right">1x</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">GPT-6.2 Sol</td>
+        <td style="text-align: right">$1,731</td>
+        <td style="text-align: right">~12x</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">Claude Opus 5.5</td>
+        <td style="text-align: right">$13,478</td>
+        <td style="text-align: right">~93x</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">Gemini 4 Neon</td>
+        <td style="text-align: right">$16,526</td>
+        <td style="text-align: right">~114x</td>
       </tr>
     </tbody>
   </table>
 
-  <p><strong>At a steady workload, Medical LLM Medium costs about 38 times less than GPT 5.6 Sol and about 48 times less than Claude Opus 5 for the same text volume.</strong></p>
+  <p>On the same benchmark questions, Medical LLM Medium costs 12 to 114 times less than the frontier models, and Medical LLM Small more than 25 times less.</p>
 
   <h4 id="score-and-cost">Score and Cost</h4>
 
   <p><img src="/en/LLMs/images/llm_pareto.png" alt="Medical LLMs: score against cost" /></p>
 
-  <p>Medical LLM Medium scores higher than the three frontier models on both OpenMed and MedHELM, at an estimated cost per token that is 7 to 48 times lower.</p>
+  <p>Medical LLM Medium has the highest average score of all the models, at 19 to 38 times lower cost per token than the frontier models. Medical LLM Small has the lowest cost per token, with an average score within 0.8 points of GPT-6.2 Sol.</p>
 
   <h4 id="cost-projection-by-processing-volume">Cost Projection by Processing Volume</h4>
 
@@ -1035,9 +1139,9 @@ function wrapWordInSpan(data, wordToWrap) {
         <th style="text-align: right">Number of tokens</th>
         <th style="text-align: right">Medical LLM Small</th>
         <th style="text-align: right">Medical LLM Medium</th>
-        <th style="text-align: right">Gemini 3.8 Flash</th>
-        <th style="text-align: right">GPT 5.6 Sol</th>
-        <th style="text-align: right">Claude Opus 5</th>
+        <th style="text-align: right">GPT-6.2 Sol</th>
+        <th style="text-align: right">Gemini 4 Neon</th>
+        <th style="text-align: right">Claude Opus 5.5</th>
       </tr>
     </thead>
     <tbody>
@@ -1045,34 +1149,33 @@ function wrapWordInSpan(data, wordToWrap) {
         <td style="text-align: right">100 million</td>
         <td style="text-align: right">~$6.60</td>
         <td style="text-align: right">~$17.50</td>
-        <td style="text-align: right">$125</td>
+        <td style="text-align: right">$333</td>
+        <td style="text-align: right">$500</td>
         <td style="text-align: right">$667</td>
-        <td style="text-align: right">$833</td>
       </tr>
       <tr>
         <td style="text-align: right">1 billion</td>
         <td style="text-align: right">~$66</td>
         <td style="text-align: right">~$175</td>
-        <td style="text-align: right">$1,250</td>
+        <td style="text-align: right">$3,333</td>
+        <td style="text-align: right">$5,000</td>
         <td style="text-align: right">$6,667</td>
-        <td style="text-align: right">$8,333</td>
       </tr>
       <tr>
         <td style="text-align: right">10 billion</td>
         <td style="text-align: right">~$660</td>
         <td style="text-align: right">~$1,750</td>
-        <td style="text-align: right">$12,500</td>
+        <td style="text-align: right">$33,333</td>
+        <td style="text-align: right">$50,000</td>
         <td style="text-align: right">$66,667</td>
-        <td style="text-align: right">$83,333</td>
       </tr>
     </tbody>
   </table>
 
-  <p>Note: The GPU hourly rates of $1.99 and $4.20 are illustrative pricing assumptions and are not official John Snow Labs prices.</p>
-
+  <p>Note: The GPU hourly rates of $1.99 and $4.20 are illustrative pricing assumptions and are not official John Snow Labs prices. Frontier list prices as of December 2026.</p>
 </div>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2026-11-10T00:00:00+00:00">Nov 10, 2026</time>
+      <time itemprop="dateModified" datetime="2026-12-10T00:00:00+00:00">Dec 10, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>
