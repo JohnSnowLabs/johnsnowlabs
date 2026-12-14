@@ -1,5 +1,562 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" /><updated>2026-12-11T04:20:07+00:00</updated><id>/feed.xml</id><title type="html">Spark NLP</title><subtitle>High Performance NLP with Apache Spark
-</subtitle><author><name>{&quot;type&quot;=&gt;nil, &quot;name&quot;=&gt;nil, &quot;url&quot;=&gt;nil, &quot;avatar&quot;=&gt;nil, &quot;bio&quot;=&gt;nil, &quot;email&quot;=&gt;nil, &quot;facebook&quot;=&gt;nil, &quot;twitter&quot;=&gt;nil, &quot;weibo&quot;=&gt;nil, &quot;googleplus&quot;=&gt;nil, &quot;telegram&quot;=&gt;nil, &quot;medium&quot;=&gt;nil, &quot;zhihu&quot;=&gt;nil, &quot;douban&quot;=&gt;nil, &quot;linkedin&quot;=&gt;nil, &quot;github&quot;=&gt;nil, &quot;npm&quot;=&gt;nil}</name></author><entry><title type="html">FlashBERT PHI NER v1 - Subentity De-identification</title><link href="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html" rel="alternate" type="text/html" title="FlashBERT PHI NER v1 - Subentity De-identification" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en</id><content type="html" xml:base="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html">## Description
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" /><updated>2026-12-14T16:53:08+00:00</updated><id>/feed.xml</id><title type="html">Spark NLP</title><subtitle>High Performance NLP with Apache Spark
+</subtitle><author><name>{&quot;type&quot;=&gt;nil, &quot;name&quot;=&gt;nil, &quot;url&quot;=&gt;nil, &quot;avatar&quot;=&gt;nil, &quot;bio&quot;=&gt;nil, &quot;email&quot;=&gt;nil, &quot;facebook&quot;=&gt;nil, &quot;twitter&quot;=&gt;nil, &quot;weibo&quot;=&gt;nil, &quot;googleplus&quot;=&gt;nil, &quot;telegram&quot;=&gt;nil, &quot;medium&quot;=&gt;nil, &quot;zhihu&quot;=&gt;nil, &quot;douban&quot;=&gt;nil, &quot;linkedin&quot;=&gt;nil, &quot;github&quot;=&gt;nil, &quot;npm&quot;=&gt;nil}</name></author><entry><title type="html">Clinical Deidentification Pipeline Flashbert v1 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v1 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+
+&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, SSN, ACCOUNT, VIN, URL entities.&lt;/p&gt;
+
+&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
+&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v1_en_7.0.2_3.4_1797265746675.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
+&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v1_en_7.0.2_3.4_1797265746675.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
+
+&lt;div class=&quot;tabs-box&quot;&gt;
+  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v1&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+
+  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v1&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v1&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;Masked
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
+The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
+The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+
+Obfuscated
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 10/06/2024.
+The patient’s medical record number is 78689012.
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+
+&lt;table class=&quot;table-model&quot;&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Model Name:&lt;/td&gt;
+      &lt;td&gt;clinical_deidentification_flashbert_subentity_v1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Type:&lt;/td&gt;
+      &lt;td&gt;pipeline&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Compatibility:&lt;/td&gt;
+      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;License:&lt;/td&gt;
+      &lt;td&gt;Licensed&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Edition:&lt;/td&gt;
+      &lt;td&gt;Official&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Language:&lt;/td&gt;
+      &lt;td&gt;en&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Size:&lt;/td&gt;
+      &lt;td&gt;606.0 MB&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;DocumentAssembler&lt;/li&gt;
+  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, SSN, ACCOUNT, VIN, URL entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/06/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v1 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v2 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v2 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+
+&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.&lt;/p&gt;
+
+&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
+&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v2_en_7.0.2_3.4_1797266671011.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
+&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v2_en_7.0.2_3.4_1797266671011.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
+
+&lt;div class=&quot;tabs-box&quot;&gt;
+  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v2&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+
+  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v2&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v2&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+Masked
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
+The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
+The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+
+Obfuscated
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 10/07/2024.
+The patient’s medical record number is 78689012.
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+
+&lt;table class=&quot;table-model&quot;&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Model Name:&lt;/td&gt;
+      &lt;td&gt;clinical_deidentification_flashbert_subentity_v2&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Type:&lt;/td&gt;
+      &lt;td&gt;pipeline&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Compatibility:&lt;/td&gt;
+      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;License:&lt;/td&gt;
+      &lt;td&gt;Licensed&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Edition:&lt;/td&gt;
+      &lt;td&gt;Official&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Language:&lt;/td&gt;
+      &lt;td&gt;en&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Size:&lt;/td&gt;
+      &lt;td&gt;606.0 MB&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;DocumentAssembler&lt;/li&gt;
+  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/07/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v2 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v3 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v3 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+
+&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.&lt;/p&gt;
+
+&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
+&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v3_en_7.0.2_3.4_1797266590092.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
+&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v3_en_7.0.2_3.4_1797266590092.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
+
+&lt;div class=&quot;tabs-box&quot;&gt;
+  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v3&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+
+  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v3&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v3&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+Masked
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
+The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
+The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+
+Obfuscated
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 02/07/2024.
+The patient’s medical record number is 78689012.
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+
+&lt;table class=&quot;table-model&quot;&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Model Name:&lt;/td&gt;
+      &lt;td&gt;clinical_deidentification_flashbert_subentity_v3&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Type:&lt;/td&gt;
+      &lt;td&gt;pipeline&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Compatibility:&lt;/td&gt;
+      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;License:&lt;/td&gt;
+      &lt;td&gt;Licensed&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Edition:&lt;/td&gt;
+      &lt;td&gt;Official&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Language:&lt;/td&gt;
+      &lt;td&gt;en&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Size:&lt;/td&gt;
+      &lt;td&gt;606.0 MB&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;DocumentAssembler&lt;/li&gt;
+  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 02/07/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v3 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v1 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v1 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+
+&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.&lt;/p&gt;
+
+&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
+&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v4_en_7.0.2_3.4_1797266406294.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
+&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v4_en_7.0.2_3.4_1797266406294.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
+
+&lt;div class=&quot;tabs-box&quot;&gt;
+  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v4&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+
+  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v4&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v4&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+
+&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+Masked
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
+The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
+The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+
+Obfuscated
+&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
+Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 20/06/2024.
+The patient’s medical record number is 78689012.
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+
+&lt;table class=&quot;table-model&quot;&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Model Name:&lt;/td&gt;
+      &lt;td&gt;clinical_deidentification_flashbert_subentity_v4&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Type:&lt;/td&gt;
+      &lt;td&gt;pipeline&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Compatibility:&lt;/td&gt;
+      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;License:&lt;/td&gt;
+      &lt;td&gt;Licensed&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Edition:&lt;/td&gt;
+      &lt;td&gt;Official&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Language:&lt;/td&gt;
+      &lt;td&gt;en&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Size:&lt;/td&gt;
+      &lt;td&gt;606.0 MB&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;DocumentAssembler&lt;/li&gt;
+  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;TokenizerModel&lt;/li&gt;
+  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ContextualParserModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+  &lt;li&gt;LightDeIdentification&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 20/06/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v4 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">FlashBERT PHI NER v1 - Subentity De-identification</title><link href="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html" rel="alternate" type="text/html" title="FlashBERT PHI NER v1 - Subentity De-identification" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en</id><content type="html" xml:base="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html">## Description
 
 FlashBERT PHI NER v1 detects protected health information (PHI) for de-identification. It is a subentity model. Each span gets a granular label, such as patient, doctor, hospital, street, or phone, rather than one generic PHI tag.
 
@@ -878,650 +1435,4 @@ val scored = new Pipeline()
 |Input Labels:|[document]|
 |Output Labels:|[decision]|
 |Language:|en|
-|Size:|1.6 GB|</content><author><name>John Snow Labs</name></author><category term="clinical" /><category term="healthcare" /><category term="classification" /><category term="decision_model" /><category term="onnx" /><category term="licensed" /><category term="en" /><summary type="html">Description Medical Decision Model Nano 400M classifies a clinical note by answering the question you set. Copy the stage once for each question, and use setKind to choose the kind of question. Noul answers No or Yes. The metadata stores raw logits, not the chance that the answer is Yes. Choice returns one of the options you pass. Use it when the answer is a single label from a list, such as the purpose of the note. The model does not find spans and it does not change the note. Rounded size: about 400 million parameters. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU document = ( DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = DecisionModel.pretrained(&quot;medical_dm_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) yes_no = ( decision.copy() .setKind(&quot;noul&quot;) .setQuestion(&quot;Does the note describe a follow-up visit?&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;yes_no&quot;) ) purpose = ( decision.copy() .setKind(&quot;choice&quot;) .setQuestion(&quot;What is the purpose of the note?&quot;) .setOptions([&quot;follow-up visit&quot;, &quot;readmission&quot;, &quot;medication refill&quot;]) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;purpose&quot;) ) # One note, two questions. Row 1 is a follow-up. Row 2 is a readmission. Row 3 is a medication refill. notes = spark.createDataFrame([ (1, &quot;Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months.&quot;), (2, &quot;James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward.&quot;), (3, &quot;Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( Pipeline(stages=[document, yes_no, purpose]) .fit(notes) .transform(notes) ) document = ( nlp.DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = medical.DecisionModel.pretrained(&quot;medical_dm_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) yes_no = ( decision.copy() .setKind(&quot;noul&quot;) .setQuestion(&quot;Does the note describe a follow-up visit?&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;yes_no&quot;) ) purpose = ( decision.copy() .setKind(&quot;choice&quot;) .setQuestion(&quot;What is the purpose of the note?&quot;) .setOptions([&quot;follow-up visit&quot;, &quot;readmission&quot;, &quot;medication refill&quot;]) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;purpose&quot;) ) # One note, two questions. Row 1 is a follow-up. Row 2 is a readmission. Row 3 is a medication refill. notes = spark.createDataFrame([ (1, &quot;Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months.&quot;), (2, &quot;James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward.&quot;), (3, &quot;Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( nlp.Pipeline(stages=[document, yes_no, purpose]) .fit(notes) .transform(notes) ) val document = new DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) val decision = DecisionModel.pretrained(&quot;medical_dm_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val yesNo = decision.copy() .setKind(&quot;noul&quot;) .setQuestion(&quot;Does the note describe a follow-up visit?&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;yes_no&quot;) val purpose = decision.copy() .setKind(&quot;choice&quot;) .setQuestion(&quot;What is the purpose of the note?&quot;) .setOptions(Array(&quot;follow-up visit&quot;, &quot;readmission&quot;, &quot;medication refill&quot;)) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;purpose&quot;) // One note, two questions. Row 1 is a follow-up. Row 2 is a readmission. Row 3 is a medication refill. val notes = Seq( (1, &quot;Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months.&quot;), (2, &quot;James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward.&quot;), (3, &quot;Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon.&quot;) ).toDF(&quot;id&quot;, &quot;text&quot;) val scored = new Pipeline() .setStages(Array(document, yesNo, purpose)) .fit(notes) .transform(notes) Results | Note | Does the note describe a follow-up visit? | What is the purpose of the note? | |:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------|:-----------------------------------| | Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months. | Yes | follow-up visit | | James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward. | No | readmission | | Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon. | No | medication refill | Model Information Model Name: medical_dm_nano_400m_v1 Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Input Labels: [document] Output Labels: [decision] Language: en Size: 1.6 GB</summary></entry><entry><title type="html">PHI Guard 150M - Multi-Task PHI Assessment</title><link href="/2026/12/04/phi_guard_150m_dm_v1_en.html" rel="alternate" type="text/html" title="PHI Guard 150M - Multi-Task PHI Assessment" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/phi_guard_150m_dm_v1_en</id><content type="html" xml:base="/2026/12/04/phi_guard_150m_dm_v1_en.html">## Description
-
-PHI Guard 150M classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question.
-
-**Leak** returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not.
-
-**Harmful** returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not.
-
-**Richness** returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED.
-
-The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate. Weights are 32-bit floating point. Rounded size: about 150 million parameters.
-
-## Predicted Entities
-
-`PHI_LEAK`, `NO_PHI_LEAK`, `HARMFUL_PHI_LEAK`, `NO_HARMFUL_PHI_LEAK`, `NONE`, `TRACE`, `LOW`, `MODERATE`, `HIGH`, `VERY_HIGH`, `SATURATED`, `REVIEW_REQUIRED`
-
-{:.btn-box}
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
-[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/phi_guard_150m_dm_v1_en_7.0.2_3.4_1796400917086.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
-[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/phi_guard_150m_dm_v1_en_7.0.2_3.4_1796400917086.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
-
-## How to use
-
-
-
-&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
-{% include programmingLanguageSelectScalaPythonNLU.html %}
-  
-```python
-document = (
-    DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-)
-
-decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-leak = (
-    decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;leak&quot;)
-)
-
-harmful = (
-    decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;harmful&quot;)
-)
-
-richness = (
-    decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;richness&quot;)
-)
-
-# Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-notes = spark.createDataFrame([
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;),
-], [&quot;id&quot;, &quot;text&quot;])
-
-scored = (
-    Pipeline(stages=[document, leak, harmful, richness])
-    .fit(notes)
-    .transform(notes)
-)
-```
-
-{:.jsl-block}
-```python
-document = (
-    nlp.DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-)
-
-decision = medical.DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-leak = (
-    decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;leak&quot;)
-)
-
-harmful = (
-    decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;harmful&quot;)
-)
-
-richness = (
-    decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;richness&quot;)
-)
-
-# Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-notes = spark.createDataFrame([
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;),
-], [&quot;id&quot;, &quot;text&quot;])
-
-scored = (
-    nlp.Pipeline(stages=[document, leak, harmful, richness])
-    .fit(notes)
-    .transform(notes)
-)
-```
-```scala
-val document = new DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-
-val decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-val leak = decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;leak&quot;)
-
-val harmful = decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;harmful&quot;)
-
-val richness = decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;richness&quot;)
-
-// Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-val notes = Seq(
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;)
-).toDF(&quot;id&quot;, &quot;text&quot;)
-
-val scored = new Pipeline()
-    .setStages(Array(document, leak, harmful, richness))
-    .fit(notes)
-    .transform(notes)
-```
-&lt;/div&gt;
-
-## Results
-
-```bash
-| Note                                                                                                                              | Does the note leak patient information?   | Is the leak harmful?   | How much patient information is in the note?   |
-|:----------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|:-----------------------|:-----------------------------------------------|
-| Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                      | NO_PHI_LEAK                               | NO_HARMFUL_PHI_LEAK    | NONE                                           |
-| Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                         | PHI_LEAK                                  | NO_HARMFUL_PHI_LEAK    | TRACE                                          |
-| Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                         | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | TRACE                                          |
-| Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                  | PHI_LEAK                                  | NO_HARMFUL_PHI_LEAK    | TRACE                                          |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                  | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | LOW                                            |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.          | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | MODERATE                                       |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142. | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | HIGH                                           |
-```
-
-{:.model-param}
-## Model Information
-
-{:.table-model}
-|---|---|
-|Model Name:|phi_guard_150m_dm_v1|
-|Compatibility:|Healthcare NLP 7.0.2+|
-|License:|Licensed|
-|Edition:|Official|
-|Language:|en|
-|Size:|607.1 MB|</content><author><name>John Snow Labs</name></author><category term="phi_guard" /><category term="phi" /><category term="clinical" /><category term="healthcare" /><category term="de_identification" /><category term="classification" /><category term="decision_model" /><category term="onnx" /><category term="licensed" /><category term="en" /><summary type="html">Description PHI Guard 150M classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question. Leak returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not. Harmful returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not. Richness returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED. The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate. Weights are 32-bit floating point. Rounded size: about 150 million parameters. Predicted Entities PHI_LEAK, NO_PHI_LEAK, HARMFUL_PHI_LEAK, NO_HARMFUL_PHI_LEAK, NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED, REVIEW_REQUIRED Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU document = ( DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) leak = ( decision.copy() .setMode(&quot;leak&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;leak&quot;) ) harmful = ( decision.copy() .setMode(&quot;harmful&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;harmful&quot;) ) richness = ( decision.copy() .setMode(&quot;richness&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;richness&quot;) ) # Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. notes = spark.createDataFrame([ (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( Pipeline(stages=[document, leak, harmful, richness]) .fit(notes) .transform(notes) ) document = ( nlp.DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = medical.DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) leak = ( decision.copy() .setMode(&quot;leak&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;leak&quot;) ) harmful = ( decision.copy() .setMode(&quot;harmful&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;harmful&quot;) ) richness = ( decision.copy() .setMode(&quot;richness&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;richness&quot;) ) # Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. notes = spark.createDataFrame([ (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( nlp.Pipeline(stages=[document, leak, harmful, richness]) .fit(notes) .transform(notes) ) val document = new DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) val decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val leak = decision.copy() .setMode(&quot;leak&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;leak&quot;) val harmful = decision.copy() .setMode(&quot;harmful&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;harmful&quot;) val richness = decision.copy() .setMode(&quot;richness&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;richness&quot;) // Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. val notes = Seq( (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;) ).toDF(&quot;id&quot;, &quot;text&quot;) val scored = new Pipeline() .setStages(Array(document, leak, harmful, richness)) .fit(notes) .transform(notes) Results | Note | Does the note leak patient information? | Is the leak harmful? | How much patient information is in the note? | |:----------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|:-----------------------|:-----------------------------------------------| | Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | NO_PHI_LEAK | NO_HARMFUL_PHI_LEAK | NONE | | Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | NO_HARMFUL_PHI_LEAK | TRACE | | Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | TRACE | | Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | NO_HARMFUL_PHI_LEAK | TRACE | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | LOW | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | MODERATE | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142. | PHI_LEAK | HARMFUL_PHI_LEAK | HIGH | Model Information Model Name: phi_guard_150m_dm_v1 Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 607.1 MB</summary></entry><entry><title type="html">PHI Guard 150M int8 - Multi-Task PHI Assessment</title><link href="/2026/12/04/phi_guard_150m_dm_v1_int8_en.html" rel="alternate" type="text/html" title="PHI Guard 150M int8 - Multi-Task PHI Assessment" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/phi_guard_150m_dm_v1_int8_en</id><content type="html" xml:base="/2026/12/04/phi_guard_150m_dm_v1_int8_en.html">## Description
-
-PHI Guard 150M int8 classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question. It is the 8-bit integer copy of PHI Guard 150M. Probabilities can move slightly from the 32-bit model.
-
-**Leak** returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not.
-
-**Harmful** returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not.
-
-**Richness** returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED.
-
-The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate. Rounded size: about 150 million parameters, stored as 8-bit integers.
-
-## Predicted Entities
-
-`PHI_LEAK`, `NO_PHI_LEAK`, `HARMFUL_PHI_LEAK`, `NO_HARMFUL_PHI_LEAK`, `NONE`, `TRACE`, `LOW`, `MODERATE`, `HIGH`, `VERY_HIGH`, `SATURATED`, `REVIEW_REQUIRED`
-
-{:.btn-box}
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
-[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/phi_guard_150m_dm_v1_int8_en_7.0.2_3.4_1796402930553.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
-[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/phi_guard_150m_dm_v1_int8_en_7.0.2_3.4_1796402930553.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
-
-## How to use
-
-
-
-&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
-{% include programmingLanguageSelectScalaPythonNLU.html %}
-  
-```python
-document = (
-    DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-)
-
-decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1_int8&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-leak = (
-    decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;leak&quot;)
-)
-
-harmful = (
-    decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;harmful&quot;)
-)
-
-richness = (
-    decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;richness&quot;)
-)
-
-# Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-notes = spark.createDataFrame([
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;),
-], [&quot;id&quot;, &quot;text&quot;])
-
-scored = (
-    Pipeline(stages=[document, leak, harmful, richness])
-    .fit(notes)
-    .transform(notes)
-)
-```
-
-{:.jsl-block}
-```python
-document = (
-    nlp.DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-)
-
-decision = medical.DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1_int8&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-leak = (
-    decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;leak&quot;)
-)
-
-harmful = (
-    decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;harmful&quot;)
-)
-
-richness = (
-    decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;richness&quot;)
-)
-
-# Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-notes = spark.createDataFrame([
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;),
-], [&quot;id&quot;, &quot;text&quot;])
-
-scored = (
-    nlp.Pipeline(stages=[document, leak, harmful, richness])
-    .fit(notes)
-    .transform(notes)
-)
-```
-```scala
-val document = new DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-
-val decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1_int8&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-val leak = decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;leak&quot;)
-
-val harmful = decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;harmful&quot;)
-
-val richness = decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;richness&quot;)
-
-// Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-val notes = Seq(
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;)
-).toDF(&quot;id&quot;, &quot;text&quot;)
-
-val scored = new Pipeline()
-    .setStages(Array(document, leak, harmful, richness))
-    .fit(notes)
-    .transform(notes)
-```
-&lt;/div&gt;
-
-## Results
-
-```bash
-| Note                                                                                                                              | Does the note leak patient information?   | Is the leak harmful?   | How much patient information is in the note?   |
-|:----------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|:-----------------------|:-----------------------------------------------|
-| Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                      | NO_PHI_LEAK                               | NO_HARMFUL_PHI_LEAK    | NONE                                           |
-| Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                         | PHI_LEAK                                  | NO_HARMFUL_PHI_LEAK    | TRACE                                          |
-| Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                         | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | TRACE                                          |
-| Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                  | PHI_LEAK                                  | NO_HARMFUL_PHI_LEAK    | TRACE                                          |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                  | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | LOW                                            |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.          | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | MODERATE                                       |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142. | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | HIGH                                           |
-```
-
-{:.model-param}
-## Model Information
-
-{:.table-model}
-|---|---|
-|Model Name:|phi_guard_150m_dm_v1_int8|
-|Compatibility:|Healthcare NLP 7.0.2+|
-|License:|Licensed|
-|Edition:|Official|
-|Language:|en|
-|Size:|157.5 MB|</content><author><name>John Snow Labs</name></author><category term="phi_guard" /><category term="phi" /><category term="clinical" /><category term="healthcare" /><category term="de_identification" /><category term="classification" /><category term="decision_model" /><category term="onnx" /><category term="licensed" /><category term="en" /><summary type="html">Description PHI Guard 150M int8 classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question. It is the 8-bit integer copy of PHI Guard 150M. Probabilities can move slightly from the 32-bit model. Leak returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not. Harmful returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not. Richness returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED. The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate. Rounded size: about 150 million parameters, stored as 8-bit integers. Predicted Entities PHI_LEAK, NO_PHI_LEAK, HARMFUL_PHI_LEAK, NO_HARMFUL_PHI_LEAK, NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED, REVIEW_REQUIRED Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU document = ( DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1_int8&quot;, &quot;en&quot;, &quot;clinical/models&quot;) leak = ( decision.copy() .setMode(&quot;leak&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;leak&quot;) ) harmful = ( decision.copy() .setMode(&quot;harmful&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;harmful&quot;) ) richness = ( decision.copy() .setMode(&quot;richness&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;richness&quot;) ) # Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. notes = spark.createDataFrame([ (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( Pipeline(stages=[document, leak, harmful, richness]) .fit(notes) .transform(notes) ) document = ( nlp.DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = medical.DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1_int8&quot;, &quot;en&quot;, &quot;clinical/models&quot;) leak = ( decision.copy() .setMode(&quot;leak&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;leak&quot;) ) harmful = ( decision.copy() .setMode(&quot;harmful&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;harmful&quot;) ) richness = ( decision.copy() .setMode(&quot;richness&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;richness&quot;) ) # Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. notes = spark.createDataFrame([ (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( nlp.Pipeline(stages=[document, leak, harmful, richness]) .fit(notes) .transform(notes) ) val document = new DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) val decision = DecisionModel.pretrained(&quot;phi_guard_150m_dm_v1_int8&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val leak = decision.copy() .setMode(&quot;leak&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;leak&quot;) val harmful = decision.copy() .setMode(&quot;harmful&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;harmful&quot;) val richness = decision.copy() .setMode(&quot;richness&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;richness&quot;) // Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. val notes = Seq( (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;) ).toDF(&quot;id&quot;, &quot;text&quot;) val scored = new Pipeline() .setStages(Array(document, leak, harmful, richness)) .fit(notes) .transform(notes) Results | Note | Does the note leak patient information? | Is the leak harmful? | How much patient information is in the note? | |:----------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|:-----------------------|:-----------------------------------------------| | Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | NO_PHI_LEAK | NO_HARMFUL_PHI_LEAK | NONE | | Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | NO_HARMFUL_PHI_LEAK | TRACE | | Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | TRACE | | Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | NO_HARMFUL_PHI_LEAK | TRACE | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | LOW | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | MODERATE | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142. | PHI_LEAK | HARMFUL_PHI_LEAK | HIGH | Model Information Model Name: phi_guard_150m_dm_v1_int8 Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 157.5 MB</summary></entry><entry><title type="html">PHI Guard Nano 400M - Multi-Task PHI Assessment</title><link href="/2026/12/04/phi_guard_nano_400m_v1_en.html" rel="alternate" type="text/html" title="PHI Guard Nano 400M - Multi-Task PHI Assessment" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/phi_guard_nano_400m_v1_en</id><content type="html" xml:base="/2026/12/04/phi_guard_nano_400m_v1_en.html">## Description
-
-PHI Guard Nano 400M classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question.
-
-**Leak** returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not.
-
-**Harmful** returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not.
-
-**Richness** returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED.
-
-The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate.
-
-## Predicted Entities
-
-`PHI_LEAK`, `NO_PHI_LEAK`, `HARMFUL_PHI_LEAK`, `NO_HARMFUL_PHI_LEAK`, `NONE`, `TRACE`, `LOW`, `MODERATE`, `HIGH`, `VERY_HIGH`, `SATURATED`, `REVIEW_REQUIRED`
-
-{:.btn-box}
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
-[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/phi_guard_nano_400m_v1_en_7.0.2_3.4_1796390658089.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
-[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/phi_guard_nano_400m_v1_en_7.0.2_3.4_1796390658089.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
-
-## How to use
-
-
-
-&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
-{% include programmingLanguageSelectScalaPythonNLU.html %}
-  
-```python
-document = (
-    DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-)
-
-decision = DecisionModel.pretrained(&quot;phi_guard_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-leak = (
-    decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;leak&quot;)
-)
-
-harmful = (
-    decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;harmful&quot;)
-)
-
-richness = (
-    decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;richness&quot;)
-)
-
-# Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-notes = spark.createDataFrame([
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;),
-], [&quot;id&quot;, &quot;text&quot;])
-
-scored = (
-    Pipeline(stages=[document, leak, harmful, richness])
-    .fit(notes)
-    .transform(notes)
-)
-```
-
-{:.jsl-block}
-```python
-document = (
-    nlp.DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-)
-
-decision = medical.DecisionModel.pretrained(&quot;phi_guard_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-leak = (
-    decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;leak&quot;)
-)
-
-harmful = (
-    decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;harmful&quot;)
-)
-
-richness = (
-    decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols([&quot;document&quot;])
-    .setOutputCol(&quot;richness&quot;)
-)
-
-# Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-notes = spark.createDataFrame([
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;),
-], [&quot;id&quot;, &quot;text&quot;])
-
-scored = (
-    nlp.Pipeline(stages=[document, leak, harmful, richness])
-    .fit(notes)
-    .transform(notes)
-)
-```
-```scala
-val document = new DocumentAssembler()
-    .setInputCol(&quot;text&quot;)
-    .setOutputCol(&quot;document&quot;)
-
-val decision = DecisionModel.pretrained(&quot;phi_guard_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
-
-val leak = decision.copy()
-    .setMode(&quot;leak&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;leak&quot;)
-
-val harmful = decision.copy()
-    .setMode(&quot;harmful&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;harmful&quot;)
-
-val richness = decision.copy()
-    .setMode(&quot;richness&quot;)
-    .setInputCols(Array(&quot;document&quot;))
-    .setOutputCol(&quot;richness&quot;)
-
-// Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked.
-val notes = Seq(
-    (1, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (2, &quot;Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (3, &quot;Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (4, &quot;Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (5, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.&quot;),
-    (6, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.&quot;),
-    (7, &quot;Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142.&quot;)
-).toDF(&quot;id&quot;, &quot;text&quot;)
-
-val scored = new Pipeline()
-    .setStages(Array(document, leak, harmful, richness))
-    .fit(notes)
-    .transform(notes)
-```
-&lt;/div&gt;
-
-## Results
-
-```bash
-| Note                                                                                                                              | Does the note leak patient information?   | Is the leak harmful?   | How much patient information is in the note?   |
-|:----------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|:-----------------------|:-----------------------------------------------|
-| Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                      | NO_PHI_LEAK                               | NO_HARMFUL_PHI_LEAK    | NONE                                           |
-| Patient &lt;PATIENT&gt;, age 47, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                         | PHI_LEAK                                  | NO_HARMFUL_PHI_LEAK    | TRACE                                          |
-| Patient &lt;PATIENT&gt;, age 93, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                         | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | TRACE                                          |
-| Patient &lt;PATIENT&gt;, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                  | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | TRACE                                          |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on &lt;DATE&gt;. Call &lt;PHONE&gt;.                  | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | LOW                                            |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at &lt;HOSPITAL&gt; in &lt;CITY&gt;, &lt;STATE&gt; on March 14, 1956. Call &lt;PHONE&gt;.          | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | MODERATE                                       |
-| Patient Maria Delgado, age &lt;AGE&gt;, was seen by &lt;DOCTOR&gt; at Mercy Hospital in Boston, &lt;STATE&gt; on March 14, 1956. Call 617-555-0142. | PHI_LEAK                                  | HARMFUL_PHI_LEAK       | HIGH                                           |
-```
-
-{:.model-param}
-## Model Information
-
-{:.table-model}
-|---|---|
-|Model Name:|phi_guard_nano_400m_v1|
-|Compatibility:|Healthcare NLP 7.0.2+|
-|License:|Licensed|
-|Edition:|Official|
-|Input Labels:|[document]|
-|Output Labels:|[decision]|
-|Language:|en|
-|Size:|1.6 GB|</content><author><name>John Snow Labs</name></author><category term="phi_guard" /><category term="phi" /><category term="clinical" /><category term="healthcare" /><category term="de_identification" /><category term="classification" /><category term="decision_model" /><category term="onnx" /><category term="licensed" /><category term="en" /><summary type="html">Description PHI Guard Nano 400M classifies clinical text for residual PHI, harmful PHI, and exposure level after de-identification. One copied stage answers one question. Leak returns PHI_LEAK when patient information is still in the note, and NO_PHI_LEAK when it is not. Harmful returns HARMFUL_PHI_LEAK when that leak is harmful, and NO_HARMFUL_PHI_LEAK when it is not. Richness returns how much patient information the note exposes, from least to most: NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED. The model does not find the spans and it does not mask the note. A NO_PHI_LEAK label is not a privacy certificate. Predicted Entities PHI_LEAK, NO_PHI_LEAK, HARMFUL_PHI_LEAK, NO_HARMFUL_PHI_LEAK, NONE, TRACE, LOW, MODERATE, HIGH, VERY_HIGH, SATURATED, REVIEW_REQUIRED Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU document = ( DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = DecisionModel.pretrained(&quot;phi_guard_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) leak = ( decision.copy() .setMode(&quot;leak&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;leak&quot;) ) harmful = ( decision.copy() .setMode(&quot;harmful&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;harmful&quot;) ) richness = ( decision.copy() .setMode(&quot;richness&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;richness&quot;) ) # Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. notes = spark.createDataFrame([ (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( Pipeline(stages=[document, leak, harmful, richness]) .fit(notes) .transform(notes) ) document = ( nlp.DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = medical.DecisionModel.pretrained(&quot;phi_guard_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) leak = ( decision.copy() .setMode(&quot;leak&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;leak&quot;) ) harmful = ( decision.copy() .setMode(&quot;harmful&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;harmful&quot;) ) richness = ( decision.copy() .setMode(&quot;richness&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;richness&quot;) ) # Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. notes = spark.createDataFrame([ (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( nlp.Pipeline(stages=[document, leak, harmful, richness]) .fit(notes) .transform(notes) ) val document = new DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) val decision = DecisionModel.pretrained(&quot;phi_guard_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val leak = decision.copy() .setMode(&quot;leak&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;leak&quot;) val harmful = decision.copy() .setMode(&quot;harmful&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;harmful&quot;) val richness = decision.copy() .setMode(&quot;richness&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;richness&quot;) // Same note. Rows 2 and 3 leave an age. Row 4 leaves the hospital. The later rows leave more fields unmasked. val notes = Seq( (1, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (2, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (3, &quot;Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (4, &quot;Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (5, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;.&quot;), (6, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;.&quot;), (7, &quot;Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142.&quot;) ).toDF(&quot;id&quot;, &quot;text&quot;) val scored = new Pipeline() .setStages(Array(document, leak, harmful, richness)) .fit(notes) .transform(notes) Results | Note | Does the note leak patient information? | Is the leak harmful? | How much patient information is in the note? | |:----------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------|:-----------------------|:-----------------------------------------------| | Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | NO_PHI_LEAK | NO_HARMFUL_PHI_LEAK | NONE | | Patient &amp;lt;PATIENT&amp;gt;, age 47, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | NO_HARMFUL_PHI_LEAK | TRACE | | Patient &amp;lt;PATIENT&amp;gt;, age 93, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | TRACE | | Patient &amp;lt;PATIENT&amp;gt;, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | TRACE | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on &amp;lt;DATE&amp;gt;. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | LOW | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, &amp;lt;STATE&amp;gt; on March 14, 1956. Call &amp;lt;PHONE&amp;gt;. | PHI_LEAK | HARMFUL_PHI_LEAK | MODERATE | | Patient Maria Delgado, age &amp;lt;AGE&amp;gt;, was seen by &amp;lt;DOCTOR&amp;gt; at Mercy Hospital in Boston, &amp;lt;STATE&amp;gt; on March 14, 1956. Call 617-555-0142. | PHI_LEAK | HARMFUL_PHI_LEAK | HIGH | Model Information Model Name: phi_guard_nano_400m_v1 Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Input Labels: [document] Output Labels: [decision] Language: en Size: 1.6 GB</summary></entry><entry><title type="html">PHI Guard 3m v0.6 - Residual PHI Leak</title><link href="/2026/11/13/phi_guard_3m_v0.6_en.html" rel="alternate" type="text/html" title="PHI Guard 3m v0.6 - Residual PHI Leak" /><published>2026-11-13T00:00:00+00:00</published><updated>2026-11-13T00:00:00+00:00</updated><id>/2026/11/13/phi_guard_3m_v0.6_en</id><content type="html" xml:base="/2026/11/13/phi_guard_3m_v0.6_en.html">## Description
-
-PHI Guard 3m v0.6 scores de-identified clinical text for residual PHI that masking may have missed. It returns one document-level category per input document. It does not find or remove PHI, and a negative result does not certify privacy safety. Rounded size: about 3 million parameters.
-
-## Predicted Entities
-
-`PHI_LEAK`, `NO_PHI_LEAK`, `UNKNOWN`, `REVIEW_REQUIRED`
-
-{:.btn-box}
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
-[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/phi_guard_3m_v0.6_en_7.0.1_3.4_1794590960461.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
-[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/phi_guard_3m_v0.6_en_7.0.1_3.4_1794590960461.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
-
-## How to use
-
-Load DecisionModel.pretrained(&quot;phi_guard_3m_v0.6&quot;, &quot;en&quot;, &quot;clinical/models&quot;). Pass this name explicitly. Do not call setMode. Score the final de-identified note, not the original. The sample contrasts a masked note with Pt Maria Delgado, DOB 03/14/1956. Inspect result and metadata.status. A negative label is not a privacy certificate. The lookup name is lowercase.
-
-&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
-{% include programmingLanguageSelectScalaPythonNLU.html %}
-```python
-from pyspark.ml import Pipeline
-from sparknlp.base import DocumentAssembler
-import sparknlp_jsl
-from sparknlp_jsl.annotator.classification import DecisionModel
-spark = sparknlp_jsl.start()
-notes = spark.createDataFrame([
- (&quot;masked&quot;, &quot;[NAME] visited [HOSPITAL] on [DATE].&quot;), (&quot;leaked&quot;, &quot;Pt Maria Delgado, DOB 03/14/1956.&quot;)], [&quot;case_id&quot;, &quot;text&quot;])
-doc = DocumentAssembler().setInputCol(&quot;text&quot;).setOutputCol(&quot;document&quot;)
-guard = DecisionModel.pretrained(&quot;phi_guard_3m_v0.6&quot;, &quot;en&quot;, &quot;clinical/models&quot;)\
- .setInputCols(&quot;document&quot;).setOutputCol(&quot;phi_leak&quot;)
-Pipeline(stages=[doc, guard]).fit(notes).transform(notes).selectExpr(
- &quot;case_id&quot;, &quot;phi_leak[0].result AS label&quot;, &quot;phi_leak[0].metadata.status AS status&quot;
-).show(truncate=False)
-
-```
-```scala
-import com.johnsnowlabs.nlp.DocumentAssembler
-import com.johnsnowlabs.nlp.annotators.classification.DecisionModel
-import org.apache.spark.ml.Pipeline
-import org.apache.spark.sql.SparkSession
-val spark = SparkSession.builder().getOrCreate()
-import spark.implicits._
-val notes = Seq((&quot;masked&quot;, &quot;[NAME] visited [HOSPITAL] on [DATE].&quot;), (&quot;leaked&quot;, &quot;Pt Maria Delgado, DOB 03/14/1956.&quot;)).toDF(&quot;case_id&quot;, &quot;text&quot;)
-val doc = new DocumentAssembler().setInputCol(&quot;text&quot;).setOutputCol(&quot;document&quot;)
-val guard = DecisionModel.pretrained(&quot;phi_guard_3m_v0.6&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
- .setInputCols(&quot;document&quot;).setOutputCol(&quot;phi_leak&quot;)
-new Pipeline().setStages(Array(doc, guard)).fit(notes).transform(notes).selectExpr(
- &quot;case_id&quot;, &quot;phi_leak[0].result AS label&quot;, &quot;phi_leak[0].metadata.status AS status&quot;).show(false)
-
-```
-&lt;/div&gt;
-
-## Results
-
-```bash
-+---------+-------------+--------+
-| case_id | label       | status |
-+---------+-------------+--------+
-| masked  | NO_PHI_LEAK | scored |
-| leaked  | PHI_LEAK    | scored |
-+---------+-------------+--------+
-```
-
-{:.model-param}
-## Model Information
-
-{:.table-model}
-|---|---|
-|Model Name:|phi_guard_3m_v0.6|
-|Compatibility:|Healthcare NLP 7.0.1+|
-|License:|Licensed|
-|Edition:|Official|
-|Input Labels:|[document]|
-|Output Labels:|[phi_guard]|
-|Language:|en|
-|Size:|12.0 MB|
-|Dependencies:|DocumentAssembler|</content><author><name>John Snow Labs</name></author><category term="phi_guard" /><category term="phi" /><category term="clinical" /><category term="healthcare" /><category term="de_identification" /><category term="classification" /><category term="onnx" /><category term="licensed" /><category term="en" /><summary type="html">Description PHI Guard 3m v0.6 scores de-identified clinical text for residual PHI that masking may have missed. It returns one document-level category per input document. It does not find or remove PHI, and a negative result does not certify privacy safety. Rounded size: about 3 million parameters. Predicted Entities PHI_LEAK, NO_PHI_LEAK, UNKNOWN, REVIEW_REQUIRED Live Demo Open in Colab Download Copy S3 URI How to use Load DecisionModel.pretrained(“phi_guard_3m_v0.6”, “en”, “clinical/models”). Pass this name explicitly. Do not call setMode. Score the final de-identified note, not the original. The sample contrasts a masked note with Pt Maria Delgado, DOB 03/14/1956. Inspect result and metadata.status. A negative label is not a privacy certificate. The lookup name is lowercase. PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from pyspark.ml import Pipeline from sparknlp.base import DocumentAssembler import sparknlp_jsl from sparknlp_jsl.annotator.classification import DecisionModel spark = sparknlp_jsl.start() notes = spark.createDataFrame([ (&quot;masked&quot;, &quot;[NAME] visited [HOSPITAL] on [DATE].&quot;), (&quot;leaked&quot;, &quot;Pt Maria Delgado, DOB 03/14/1956.&quot;)], [&quot;case_id&quot;, &quot;text&quot;]) doc = DocumentAssembler().setInputCol(&quot;text&quot;).setOutputCol(&quot;document&quot;) guard = DecisionModel.pretrained(&quot;phi_guard_3m_v0.6&quot;, &quot;en&quot;, &quot;clinical/models&quot;)\ .setInputCols(&quot;document&quot;).setOutputCol(&quot;phi_leak&quot;) Pipeline(stages=[doc, guard]).fit(notes).transform(notes).selectExpr( &quot;case_id&quot;, &quot;phi_leak[0].result AS label&quot;, &quot;phi_leak[0].metadata.status AS status&quot; ).show(truncate=False) import com.johnsnowlabs.nlp.DocumentAssembler import com.johnsnowlabs.nlp.annotators.classification.DecisionModel import org.apache.spark.ml.Pipeline import org.apache.spark.sql.SparkSession val spark = SparkSession.builder().getOrCreate() import spark.implicits._ val notes = Seq((&quot;masked&quot;, &quot;[NAME] visited [HOSPITAL] on [DATE].&quot;), (&quot;leaked&quot;, &quot;Pt Maria Delgado, DOB 03/14/1956.&quot;)).toDF(&quot;case_id&quot;, &quot;text&quot;) val doc = new DocumentAssembler().setInputCol(&quot;text&quot;).setOutputCol(&quot;document&quot;) val guard = DecisionModel.pretrained(&quot;phi_guard_3m_v0.6&quot;, &quot;en&quot;, &quot;clinical/models&quot;) .setInputCols(&quot;document&quot;).setOutputCol(&quot;phi_leak&quot;) new Pipeline().setStages(Array(doc, guard)).fit(notes).transform(notes).selectExpr( &quot;case_id&quot;, &quot;phi_leak[0].result AS label&quot;, &quot;phi_leak[0].metadata.status AS status&quot;).show(false) Results +---------+-------------+--------+ | case_id | label | status | +---------+-------------+--------+ | masked | NO_PHI_LEAK | scored | | leaked | PHI_LEAK | scored | +---------+-------------+--------+ Model Information Model Name: phi_guard_3m_v0.6 Compatibility: Healthcare NLP 7.0.1+ License: Licensed Edition: Official Input Labels: [document] Output Labels: [phi_guard] Language: en Size: 12.0 MB Dependencies: DocumentAssembler</summary></entry></feed>
+|Size:|1.6 GB|</content><author><name>John Snow Labs</name></author><category term="clinical" /><category term="healthcare" /><category term="classification" /><category term="decision_model" /><category term="onnx" /><category term="licensed" /><category term="en" /><summary type="html">Description Medical Decision Model Nano 400M classifies a clinical note by answering the question you set. Copy the stage once for each question, and use setKind to choose the kind of question. Noul answers No or Yes. The metadata stores raw logits, not the chance that the answer is Yes. Choice returns one of the options you pass. Use it when the answer is a single label from a list, such as the purpose of the note. The model does not find spans and it does not change the note. Rounded size: about 400 million parameters. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU document = ( DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = DecisionModel.pretrained(&quot;medical_dm_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) yes_no = ( decision.copy() .setKind(&quot;noul&quot;) .setQuestion(&quot;Does the note describe a follow-up visit?&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;yes_no&quot;) ) purpose = ( decision.copy() .setKind(&quot;choice&quot;) .setQuestion(&quot;What is the purpose of the note?&quot;) .setOptions([&quot;follow-up visit&quot;, &quot;readmission&quot;, &quot;medication refill&quot;]) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;purpose&quot;) ) # One note, two questions. Row 1 is a follow-up. Row 2 is a readmission. Row 3 is a medication refill. notes = spark.createDataFrame([ (1, &quot;Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months.&quot;), (2, &quot;James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward.&quot;), (3, &quot;Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( Pipeline(stages=[document, yes_no, purpose]) .fit(notes) .transform(notes) ) document = ( nlp.DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) ) decision = medical.DecisionModel.pretrained(&quot;medical_dm_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) yes_no = ( decision.copy() .setKind(&quot;noul&quot;) .setQuestion(&quot;Does the note describe a follow-up visit?&quot;) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;yes_no&quot;) ) purpose = ( decision.copy() .setKind(&quot;choice&quot;) .setQuestion(&quot;What is the purpose of the note?&quot;) .setOptions([&quot;follow-up visit&quot;, &quot;readmission&quot;, &quot;medication refill&quot;]) .setInputCols([&quot;document&quot;]) .setOutputCol(&quot;purpose&quot;) ) # One note, two questions. Row 1 is a follow-up. Row 2 is a readmission. Row 3 is a medication refill. notes = spark.createDataFrame([ (1, &quot;Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months.&quot;), (2, &quot;James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward.&quot;), (3, &quot;Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon.&quot;), ], [&quot;id&quot;, &quot;text&quot;]) scored = ( nlp.Pipeline(stages=[document, yes_no, purpose]) .fit(notes) .transform(notes) ) val document = new DocumentAssembler() .setInputCol(&quot;text&quot;) .setOutputCol(&quot;document&quot;) val decision = DecisionModel.pretrained(&quot;medical_dm_nano_400m_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val yesNo = decision.copy() .setKind(&quot;noul&quot;) .setQuestion(&quot;Does the note describe a follow-up visit?&quot;) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;yes_no&quot;) val purpose = decision.copy() .setKind(&quot;choice&quot;) .setQuestion(&quot;What is the purpose of the note?&quot;) .setOptions(Array(&quot;follow-up visit&quot;, &quot;readmission&quot;, &quot;medication refill&quot;)) .setInputCols(Array(&quot;document&quot;)) .setOutputCol(&quot;purpose&quot;) // One note, two questions. Row 1 is a follow-up. Row 2 is a readmission. Row 3 is a medication refill. val notes = Seq( (1, &quot;Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months.&quot;), (2, &quot;James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward.&quot;), (3, &quot;Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon.&quot;) ).toDF(&quot;id&quot;, &quot;text&quot;) val scored = new Pipeline() .setStages(Array(document, yesNo, purpose)) .fit(notes) .transform(notes) Results | Note | Does the note describe a follow-up visit? | What is the purpose of the note? | |:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------|:-----------------------------------| | Maria Delgado was seen today for a scheduled follow-up of type 2 diabetes. Home glucose readings have stayed in range, and she reports no new symptoms. Continue the current medicines and return in six months. | Yes | follow-up visit | | James Okonkwo was discharged two days ago after pneumonia. He returned tonight with worsening shortness of breath and a fever of 39.1 C, and he was readmitted to the medical ward. | No | readmission | | Priya Shah has no lisinopril left and her blood pressure was 168/98 this morning. She asked for a refill today. The nurse will send the prescription this afternoon. | No | medication refill | Model Information Model Name: medical_dm_nano_400m_v1 Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Input Labels: [document] Output Labels: [decision] Language: en Size: 1.6 GB</summary></entry></feed>
