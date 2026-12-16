@@ -1,562 +1,498 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" /><updated>2026-12-14T16:53:08+00:00</updated><id>/feed.xml</id><title type="html">Spark NLP</title><subtitle>High Performance NLP with Apache Spark
-</subtitle><author><name>{&quot;type&quot;=&gt;nil, &quot;name&quot;=&gt;nil, &quot;url&quot;=&gt;nil, &quot;avatar&quot;=&gt;nil, &quot;bio&quot;=&gt;nil, &quot;email&quot;=&gt;nil, &quot;facebook&quot;=&gt;nil, &quot;twitter&quot;=&gt;nil, &quot;weibo&quot;=&gt;nil, &quot;googleplus&quot;=&gt;nil, &quot;telegram&quot;=&gt;nil, &quot;medium&quot;=&gt;nil, &quot;zhihu&quot;=&gt;nil, &quot;douban&quot;=&gt;nil, &quot;linkedin&quot;=&gt;nil, &quot;github&quot;=&gt;nil, &quot;npm&quot;=&gt;nil}</name></author><entry><title type="html">Clinical Deidentification Pipeline Flashbert v1 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v1 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.2">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" /><updated>2026-12-16T23:18:53+00:00</updated><id>/feed.xml</id><title type="html">Spark NLP</title><subtitle>High Performance NLP with Apache Spark
+</subtitle><author><name>{&quot;type&quot;=&gt;nil, &quot;name&quot;=&gt;nil, &quot;url&quot;=&gt;nil, &quot;avatar&quot;=&gt;nil, &quot;bio&quot;=&gt;nil, &quot;email&quot;=&gt;nil, &quot;facebook&quot;=&gt;nil, &quot;twitter&quot;=&gt;nil, &quot;weibo&quot;=&gt;nil, &quot;googleplus&quot;=&gt;nil, &quot;telegram&quot;=&gt;nil, &quot;medium&quot;=&gt;nil, &quot;zhihu&quot;=&gt;nil, &quot;douban&quot;=&gt;nil, &quot;linkedin&quot;=&gt;nil, &quot;github&quot;=&gt;nil, &quot;npm&quot;=&gt;nil}</name></author><entry><title type="html">Clinical Deidentification Pipeline Flashbert v1 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v1 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v1_en.html">## Description
 
-&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
-The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, SSN, ACCOUNT, VIN, URL entities.&lt;/p&gt;
+This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, SSN, ACCOUNT, VIN, URL entities.
 
-&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
-&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v1_en_7.0.2_3.4_1797265746675.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
-&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v1_en_7.0.2_3.4_1797265746675.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+{:.btn-box}
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
+[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v1_en_7.0.2_3.4_1797265746675.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
+[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v1_en_7.0.2_3.4_1797265746675.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
 
-&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
+## How to use
 
-&lt;div class=&quot;tabs-box&quot;&gt;
-  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
-  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
 
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v1&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
 
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
+{% include programmingLanguageSelectScalaPythonNLU.html %}
+```python
+
+from sparknlp.pretrained import PretrainedPipeline
+
+deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+deid_result = deid_pipeline.fullAnnotate(text)
 
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+```
 
-  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+{:.jsl-block}
+```python
 
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v1&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+from sparknlp.pretrained import PretrainedPipeline
 
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+deid_result = deid_pipeline.fullAnnotate(text)
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
-  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+```
+```scala
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v1&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+val deid_result = deid_pipeline.fullAnnotate(text)
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+```
 &lt;/div&gt;
 
-&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+## Results
 
-&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;Masked
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
-The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
-The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
-
-Obfuscated
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 10/06/2024.
-The patient’s medical record number is 78689012.
-The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
-
-&lt;table class=&quot;table-model&quot;&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Model Name:&lt;/td&gt;
-      &lt;td&gt;clinical_deidentification_flashbert_subentity_v1&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Type:&lt;/td&gt;
-      &lt;td&gt;pipeline&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Compatibility:&lt;/td&gt;
-      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;License:&lt;/td&gt;
-      &lt;td&gt;Licensed&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Edition:&lt;/td&gt;
-      &lt;td&gt;Official&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Language:&lt;/td&gt;
-      &lt;td&gt;en&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Size:&lt;/td&gt;
-      &lt;td&gt;606.0 MB&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;DocumentAssembler&lt;/li&gt;
-  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, SSN, ACCOUNT, VIN, URL entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/06/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v1 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v2 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v2 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
-
-&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
-The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.&lt;/p&gt;
-
-&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
-&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v2_en_7.0.2_3.4_1797266671011.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
-&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v2_en_7.0.2_3.4_1797266671011.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
-
-&lt;div class=&quot;tabs-box&quot;&gt;
-  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
-  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v2&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
-The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
-
-  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v2&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
-The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
-  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
-
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v2&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
-
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
-The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
-
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
-
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
-&lt;/div&gt;
-
-&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
-
-&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+```bash
 Masked
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
-The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
-The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+------------------------------
+Dr. &lt;DOCTOR&gt;, from &lt;HOSPITAL&gt; in &lt;CITY&gt;, attended to the patient on &lt;DATE&gt;.
+The patient’s medical record number is &lt;IDNUM&gt;.
+The patient, &lt;PATIENT&gt;, is &lt;AGE&gt;, her Contact number: &lt;PHONE&gt; .
 
 Obfuscated
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 10/07/2024.
+------------------------------
+Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/06/2024.
 The patient’s medical record number is 78689012.
-The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 .
+```
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+{:.model-param}
+## Model Information
 
-&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+{:.table-model}
+|---|---|
+|Model Name:|clinical_deidentification_flashbert_subentity_v1|
+|Type:|pipeline|
+|Compatibility:|Healthcare NLP 7.0.2+|
+|License:|Licensed|
+|Edition:|Official|
+|Language:|en|
+|Size:|606.0 MB|
 
-&lt;table class=&quot;table-model&quot;&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Model Name:&lt;/td&gt;
-      &lt;td&gt;clinical_deidentification_flashbert_subentity_v2&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Type:&lt;/td&gt;
-      &lt;td&gt;pipeline&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Compatibility:&lt;/td&gt;
-      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;License:&lt;/td&gt;
-      &lt;td&gt;Licensed&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Edition:&lt;/td&gt;
-      &lt;td&gt;Official&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Language:&lt;/td&gt;
-      &lt;td&gt;en&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Size:&lt;/td&gt;
-      &lt;td&gt;606.0 MB&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
+## Included Models
 
-&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+- DocumentAssembler
+- InternalDocumentSplitter
+- TokenizerModel
+- TokenizerModel
+- MedicalFlashBertForTokenClassifier
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- ChunkMergeModel
+- ChunkMergeModel
+- ChunkMergeModel
+- LightDeIdentification
+- LightDeIdentification</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, SSN, ACCOUNT, VIN, URL entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v1&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/06/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v1 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v2 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v2 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v2_en.html">## Description
 
-&lt;ul&gt;
-  &lt;li&gt;DocumentAssembler&lt;/li&gt;
-  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/07/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v2 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v3 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v3 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.
 
-&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
-The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.&lt;/p&gt;
+{:.btn-box}
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
+[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v2_en_7.0.2_3.4_1797266671011.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
+[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v2_en_7.0.2_3.4_1797266671011.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
 
-&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
-&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v3_en_7.0.2_3.4_1797266590092.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
-&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v3_en_7.0.2_3.4_1797266590092.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+## How to use
 
-&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
 
-&lt;div class=&quot;tabs-box&quot;&gt;
-  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
-  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
 
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v3&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
+{% include programmingLanguageSelectScalaPythonNLU.html %}
+```python
 
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+from sparknlp.pretrained import PretrainedPipeline
+
+deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+deid_result = deid_pipeline.fullAnnotate(text)
 
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+```
 
-  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+{:.jsl-block}
+```python
 
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v3&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+from sparknlp.pretrained import PretrainedPipeline
 
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+deid_result = deid_pipeline.fullAnnotate(text)
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
-  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+```
+```scala
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v3&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+val deid_result = deid_pipeline.fullAnnotate(text)
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+```
 &lt;/div&gt;
 
-&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+## Results
 
-&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+```bash
+
 Masked
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
-The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
-The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+------------------------------
+Dr. &lt;DOCTOR&gt;, from &lt;HOSPITAL&gt; in &lt;CITY&gt;, attended to the patient on &lt;DATE&gt;.
+The patient’s medical record number is &lt;IDNUM&gt;.
+The patient, &lt;PATIENT&gt;, is &lt;AGE&gt;, her Contact number: &lt;PHONE&gt; .
 
 Obfuscated
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 02/07/2024.
+------------------------------
+Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/07/2024.
 The patient’s medical record number is 78689012.
-The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 .
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+```
 
-&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+{:.model-param}
+## Model Information
 
-&lt;table class=&quot;table-model&quot;&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Model Name:&lt;/td&gt;
-      &lt;td&gt;clinical_deidentification_flashbert_subentity_v3&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Type:&lt;/td&gt;
-      &lt;td&gt;pipeline&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Compatibility:&lt;/td&gt;
-      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;License:&lt;/td&gt;
-      &lt;td&gt;Licensed&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Edition:&lt;/td&gt;
-      &lt;td&gt;Official&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Language:&lt;/td&gt;
-      &lt;td&gt;en&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Size:&lt;/td&gt;
-      &lt;td&gt;606.0 MB&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
+{:.table-model}
+|---|---|
+|Model Name:|clinical_deidentification_flashbert_subentity_v2|
+|Type:|pipeline|
+|Compatibility:|Healthcare NLP 7.0.2+|
+|License:|Licensed|
+|Edition:|Official|
+|Language:|en|
+|Size:|606.0 MB|
 
-&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+## Included Models
 
-&lt;ul&gt;
-  &lt;li&gt;DocumentAssembler&lt;/li&gt;
-  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 02/07/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v3 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v1 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v1 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en.html">&lt;h2 id=&quot;description&quot;&gt;Description&lt;/h2&gt;
+- DocumentAssembler
+- InternalDocumentSplitter
+- TokenizerModel
+- TokenizerModel
+- MedicalFlashBertForTokenClassifier
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- ChunkMergeModel
+- ChunkMergeModel
+- ChunkMergeModel
+- LightDeIdentification
+- LightDeIdentification</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v2&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 10/07/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v2 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v3 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v3 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v3_en.html">## Description
 
-&lt;p&gt;This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
-The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.&lt;/p&gt;
+This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.
 
-&lt;p class=&quot;btn-box&quot;&gt;&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Live Demo&lt;/button&gt;
-&lt;button class=&quot;button button-orange&quot; disabled=&quot;&quot;&gt;Open in Colab&lt;/button&gt;
-&lt;a href=&quot;https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v4_en_7.0.2_3.4_1797266406294.zip&quot; class=&quot;button button-orange button-orange-trans arr button-icon hidden&quot;&gt;Download&lt;/a&gt;
-&lt;a href=&quot;s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v4_en_7.0.2_3.4_1797266406294.zip&quot; class=&quot;button button-orange button-orange-trans button-icon button-copy-s3&quot;&gt;Copy S3 URI&lt;/a&gt;&lt;/p&gt;
+{:.btn-box}
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
+[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v3_en_7.0.2_3.4_1797266590092.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
+[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v3_en_7.0.2_3.4_1797266590092.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
 
-&lt;h2 id=&quot;how-to-use&quot;&gt;How to use&lt;/h2&gt;
+## How to use
 
-&lt;div class=&quot;tabs-box&quot;&gt;
-  &lt;div class=&quot;tabs-model-aproach-head&quot;&gt;&lt;button class=&quot;tab-li-model-aproach tabheader_active&quot;&gt;Python&lt;strong&gt;Healthcare NLP&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-jsl&quot;&gt;Python&lt;strong&gt;JohnSnowLabs&lt;/strong&gt;&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach&quot;&gt;Scala&lt;/button&gt;&lt;button class=&quot;tab-li-model-aproach tab-li-nlu&quot;&gt;NLU&lt;/button&gt;&lt;/div&gt;
-  &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
 
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v4&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
 
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
+{% include programmingLanguageSelectScalaPythonNLU.html %}
+```python
+
+from sparknlp.pretrained import PretrainedPipeline
+
+deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+deid_result = deid_pipeline.fullAnnotate(text)
 
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+```
 
-  &lt;div class=&quot;language-python jsl-block highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;sparknlp.pretrained&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;
+{:.jsl-block}
+```python
 
-&lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nlp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v4&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+from sparknlp.pretrained import PretrainedPipeline
 
-&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;n&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+deid_result = deid_pipeline.fullAnnotate(text)
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
-  &lt;div class=&quot;language-scala highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
-&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;com.johnsnowlabs.nlp.pretrained.PretrainedPipeline&lt;/span&gt;
+```
+```scala
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PretrainedPipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;clinical_deidentification_flashbert_subentity_v4&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;en&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;clinical/models&quot;&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
 The patient’s medical record number is 56467890.
-The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;&lt;/span&gt;
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
 
-&lt;span class=&quot;k&quot;&gt;val&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_result&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;deid_pipeline&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;fullAnnotate&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;text&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;)&lt;/span&gt;
+val deid_result = deid_pipeline.fullAnnotate(text)
 
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;  &lt;/div&gt;
+```
 &lt;/div&gt;
 
-&lt;h2 id=&quot;results&quot;&gt;Results&lt;/h2&gt;
+## Results
 
-&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;
+```bash
+
 Masked
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;.
-The patient’s medical record number is &amp;lt;IDNUM&amp;gt;.
-The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
+------------------------------
+Dr. &lt;DOCTOR&gt;, from &lt;HOSPITAL&gt; in &lt;CITY&gt;, attended to the patient on &lt;DATE&gt;.
+The patient’s medical record number is &lt;IDNUM&gt;.
+The patient, &lt;PATIENT&gt;, is &lt;AGE&gt;, her Contact number: &lt;PHONE&gt; .
 
 Obfuscated
-&lt;span class=&quot;nt&quot;&gt;------------------------------&lt;/span&gt;
-Dr. Valerie Aho, from Mercy Hospital Aurora &lt;span class=&quot;k&quot;&gt;in &lt;/span&gt;Berea, attended to the patient on 20/06/2024.
+------------------------------
+Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 02/07/2024.
 The patient’s medical record number is 78689012.
-The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 &lt;span class=&quot;nb&quot;&gt;.&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 .
 
-&lt;h2 class=&quot;model-param&quot; id=&quot;model-information&quot;&gt;Model Information&lt;/h2&gt;
+```
 
-&lt;table class=&quot;table-model&quot;&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Model Name:&lt;/td&gt;
-      &lt;td&gt;clinical_deidentification_flashbert_subentity_v4&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Type:&lt;/td&gt;
-      &lt;td&gt;pipeline&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Compatibility:&lt;/td&gt;
-      &lt;td&gt;Healthcare NLP 7.0.2+&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;License:&lt;/td&gt;
-      &lt;td&gt;Licensed&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Edition:&lt;/td&gt;
-      &lt;td&gt;Official&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Language:&lt;/td&gt;
-      &lt;td&gt;en&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Size:&lt;/td&gt;
-      &lt;td&gt;606.0 MB&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
+{:.model-param}
+## Model Information
 
-&lt;h2 id=&quot;included-models&quot;&gt;Included Models&lt;/h2&gt;
+{:.table-model}
+|---|---|
+|Model Name:|clinical_deidentification_flashbert_subentity_v3|
+|Type:|pipeline|
+|Compatibility:|Healthcare NLP 7.0.2+|
+|License:|Licensed|
+|Edition:|Official|
+|Language:|en|
+|Size:|606.0 MB|
 
-&lt;ul&gt;
-  &lt;li&gt;DocumentAssembler&lt;/li&gt;
-  &lt;li&gt;InternalDocumentSplitter&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;TokenizerModel&lt;/li&gt;
-  &lt;li&gt;MedicalFlashBertForTokenClassifier&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;RegexMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;TextMatcherInternalModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ContextualParserModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;ChunkMergeModel&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-  &lt;li&gt;LightDeIdentification&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 20/06/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v4 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">FlashBERT PHI NER v1 - Subentity De-identification</title><link href="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html" rel="alternate" type="text/html" title="FlashBERT PHI NER v1 - Subentity De-identification" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en</id><content type="html" xml:base="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html">## Description
+## Included Models
+
+- DocumentAssembler
+- InternalDocumentSplitter
+- TokenizerModel
+- TokenizerModel
+- MedicalFlashBertForTokenClassifier
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- ChunkMergeModel
+- ChunkMergeModel
+- ChunkMergeModel
+- LightDeIdentification
+- LightDeIdentification</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v3&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 02/07/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v3 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">Clinical Deidentification Pipeline Flashbert v1 (Document Wise)</title><link href="/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en.html" rel="alternate" type="text/html" title="Clinical Deidentification Pipeline Flashbert v1 (Document Wise)" /><published>2026-12-14T00:00:00+00:00</published><updated>2026-12-14T00:00:00+00:00</updated><id>/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en</id><content type="html" xml:base="/2026/12/14/clinical_deidentification_flashbert_subentity_v4_en.html">## Description
+
+This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text.
+The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities.
+
+{:.btn-box}
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Live Demo&lt;/button&gt;
+&lt;button class=&quot;button button-orange&quot; disabled&gt;Open in Colab&lt;/button&gt;
+[Download](https://s3.amazonaws.com/auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v4_en_7.0.2_3.4_1797266406294.zip){:.button.button-orange.button-orange-trans.arr.button-icon.hidden}
+[Copy S3 URI](s3://auxdata.johnsnowlabs.com/clinical/models/clinical_deidentification_flashbert_subentity_v4_en_7.0.2_3.4_1797266406294.zip){:.button.button-orange.button-orange-trans.button-icon.button-copy-s3}
+
+## How to use
+
+
+
+&lt;div class=&quot;tabs-box&quot; markdown=&quot;1&quot;&gt;
+{% include programmingLanguageSelectScalaPythonNLU.html %}
+```python
+
+from sparknlp.pretrained import PretrainedPipeline
+
+deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
+
+deid_result = deid_pipeline.fullAnnotate(text)
+
+
+```
+
+{:.jsl-block}
+```python
+
+from sparknlp.pretrained import PretrainedPipeline
+
+deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
+
+deid_result = deid_pipeline.fullAnnotate(text)
+
+```
+```scala
+
+import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline
+
+val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;)
+
+val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024.
+The patient’s medical record number is 56467890.
+The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot;
+
+val deid_result = deid_pipeline.fullAnnotate(text)
+
+```
+&lt;/div&gt;
+
+## Results
+
+```bash
+
+Masked
+------------------------------
+Dr. &lt;DOCTOR&gt;, from &lt;HOSPITAL&gt; in &lt;CITY&gt;, attended to the patient on &lt;DATE&gt;.
+The patient’s medical record number is &lt;IDNUM&gt;.
+The patient, &lt;PATIENT&gt;, is &lt;AGE&gt;, her Contact number: &lt;PHONE&gt; .
+
+Obfuscated
+------------------------------
+Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 20/06/2024.
+The patient’s medical record number is 78689012.
+The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 .
+```
+
+{:.model-param}
+## Model Information
+
+{:.table-model}
+|---|---|
+|Model Name:|clinical_deidentification_flashbert_subentity_v4|
+|Type:|pipeline|
+|Compatibility:|Healthcare NLP 7.0.2+|
+|License:|Licensed|
+|Edition:|Official|
+|Language:|en|
+|Size:|606.0 MB|
+
+## Included Models
+
+- DocumentAssembler
+- InternalDocumentSplitter
+- TokenizerModel
+- TokenizerModel
+- MedicalFlashBertForTokenClassifier
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- RegexMatcherInternalModel
+- ContextualParserModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- TextMatcherInternalModel
+- ContextualParserModel
+- ContextualParserModel
+- ChunkMergeModel
+- ChunkMergeModel
+- ChunkMergeModel
+- LightDeIdentification
+- LightDeIdentification</content><author><name>John Snow Labs</name></author><category term="deidentification" /><category term="deid" /><category term="en" /><category term="licensed" /><category term="clinical" /><category term="pipeline" /><category term="docwise" /><summary type="html">Description This pipeline can be used to deidentify PHI information from medical texts. The PHI information will be masked and obfuscated in the resulting text. The pipeline can mask and obfuscate AGE, CITY, COUNTRY, DATE, DLN, DOCTOR, EMAIL, HOSPITAL, IDNUM, IP, LICENSE, LOCATION, MEDICALRECORD, ORGANIZATION, PATIENT, PHONE, PLATE, PROFESSION, STATE, STREET, USERNAME, ZIP, ACCOUNT, SSN, URL, VIN entities. Live Demo Open in Colab Download Copy S3 URI How to use PythonHealthcare NLPPythonJohnSnowLabsScalaNLU from sparknlp.pretrained import PretrainedPipeline deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) from sparknlp.pretrained import PretrainedPipeline deid_pipeline = nlp.PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; deid_result = deid_pipeline.fullAnnotate(text) import com.johnsnowlabs.nlp.pretrained.PretrainedPipeline val deid_pipeline = PretrainedPipeline(&quot;clinical_deidentification_flashbert_subentity_v4&quot;, &quot;en&quot;, &quot;clinical/models&quot;) val text = &quot;&quot;&quot;Dr. John Lee, from Royal Medical Clinic in Chicago, attended to the patient on 11/05/2024. The patient’s medical record number is 56467890. The patient, Emma Wilson, is 50 years old, her Contact number: 444-456-7890 .&quot;&quot;&quot; val deid_result = deid_pipeline.fullAnnotate(text) Results Masked ------------------------------ Dr. &amp;lt;DOCTOR&amp;gt;, from &amp;lt;HOSPITAL&amp;gt; in &amp;lt;CITY&amp;gt;, attended to the patient on &amp;lt;DATE&amp;gt;. The patient’s medical record number is &amp;lt;IDNUM&amp;gt;. The patient, &amp;lt;PATIENT&amp;gt;, is &amp;lt;AGE&amp;gt;, her Contact number: &amp;lt;PHONE&amp;gt; . Obfuscated ------------------------------ Dr. Valerie Aho, from Mercy Hospital Aurora in Berea, attended to the patient on 20/06/2024. The patient’s medical record number is 78689012. The patient, Johnathon Bunde, is 55 years old, her Contact number: 666-678-9012 . Model Information Model Name: clinical_deidentification_flashbert_subentity_v4 Type: pipeline Compatibility: Healthcare NLP 7.0.2+ License: Licensed Edition: Official Language: en Size: 606.0 MB Included Models DocumentAssembler InternalDocumentSplitter TokenizerModel TokenizerModel MedicalFlashBertForTokenClassifier ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel ContextualParserModel RegexMatcherInternalModel RegexMatcherInternalModel RegexMatcherInternalModel ContextualParserModel TextMatcherInternalModel TextMatcherInternalModel TextMatcherInternalModel ContextualParserModel ContextualParserModel ChunkMergeModel ChunkMergeModel ChunkMergeModel LightDeIdentification LightDeIdentification</summary></entry><entry><title type="html">FlashBERT PHI NER v1 - Subentity De-identification</title><link href="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html" rel="alternate" type="text/html" title="FlashBERT PHI NER v1 - Subentity De-identification" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en</id><content type="html" xml:base="/2026/12/04/flashbert_token_classifier_ner_deid_subentity_v1_en.html">## Description
 
 FlashBERT PHI NER v1 detects protected health information (PHI) for de-identification. It is a subentity model. Each span gets a granular label, such as patient, doctor, hospital, street, or phone, rather than one generic PHI tag.
 
