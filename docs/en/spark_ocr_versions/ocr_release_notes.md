@@ -48,6 +48,9 @@ Two PHI flagging Decision Models:
 
 * `visual_deidentification_v2_fast`: this model covers the same categories as v1, but it adds: Sex / gender, and Diagnosis.
 
+You can see these two models in action here: [SparkOcrDicomVisualDeIdentificationV2Fast.ipynb](https://github.com/JohnSnowLabs/visual-nlp-workshop/blob/master/jupyter/Dicom/SparkOcrDicomVisualDeIdentificationV2Fast.ipynb)
+
+
 </div><div class="h3-box" markdown="1">
 
 ## New Style Matching Option for Obfuscation

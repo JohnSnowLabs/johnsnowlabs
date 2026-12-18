@@ -36,7 +36,7 @@ Release date: 16-12-2026
 
 ## New Decision Models
 
-Two PHI flagging Decision Models:
+Two PHI flagging Models:
 
 * `visual_deidentification_v1_fast`: it flags the following PHI categories:
   * Names: Patient, physician, technician, including technician initials.
@@ -47,6 +47,8 @@ Two PHI flagging Decision Models:
   * Address, phone number, and email address.
 
 * `visual_deidentification_v2_fast`: this model covers the same categories as v1, but it adds: Sex / gender, and Diagnosis.
+
+You can see these two models in action here: [SparkOcrDicomVisualDeIdentificationV2Fast.ipynb](https://github.com/JohnSnowLabs/visual-nlp-workshop/blob/master/jupyter/Dicom/SparkOcrDicomVisualDeIdentificationV2Fast.ipynb)
 
 </div><div class="h3-box" markdown="1">
 
