@@ -638,9 +638,13 @@ function wrapWordInSpan(data, wordToWrap) {
         <th>Model Size</th>
         <th>Modality</th>
         <th>Available quantizations</th>
-        <th>GPU Memory <br /> Required</th>
-        <th>Token/sec</th>
-        <th>Max Context <br /> Window</th>
+        <th>GPU Memory Required</th>
+        <th>Token/sec H100 80GB</th>
+        <th>Token/sec A100 40GB</th>
+        <th>Token/sec RTX A6000 48GB</th>
+        <th>Token/sec A10 24GB</th>
+        <th>Token/sec CPU</th>
+        <th>Max Context Window</th>
         <th>Tasks</th>
       </tr>
     </thead>
@@ -652,7 +656,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2024/10/06/jsl_medm_q4_v3_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2024/10/08/jsl_medm_q8_v3_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2024/10/23/jsl_medm_q16_v3_en.html">q16</a>]</td>
         <td>24GB</td>
-        <td>[79, 84, 253]</td>
+        <td>[126.4, 115.5, 83.1]</td>
+        <td>[82.2, 65.0, 42.7]</td>
+        <td>[57.1, 36.9, 21.2]</td>
+        <td>[48.4, 33.5, ]</td>
+        <td>—</td>
         <td>32,768</td>
         <td>Summarization, Q&amp;A, RAG, and Chat</td>
       </tr>
@@ -663,7 +671,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2024/10/05/jsl_meds_q4_v3_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2024/10/05/jsl_meds_q8_v3_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2024/10/05/jsl_meds_q16_v3_en.html">q16</a>]</td>
         <td>10GB</td>
-        <td>[28.5, 18.7, 50.2]</td>
+        <td>[268.0, 236.1, 190.5]</td>
+        <td>[186.4, 148.5, 108.6]</td>
+        <td>[148.5, 108.6, 67.7]</td>
+        <td>[127.5, 95.8, 61.2]</td>
+        <td>[19.5, —, —]</td>
         <td>131,072</td>
         <td>Summarization, Q&amp;A, RAG</td>
       </tr>
@@ -674,7 +686,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2025/08/05/jsl_meds_4b_q4_v5_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/05/jsl_meds_4b_q8_v5_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/05/jsl_meds_4b_q16_v5_en.html">q16</a>]</td>
         <td>16GB</td>
-        <td>[40, 32, 95]</td>
+        <td>[235.8, 212.4, 194.5]</td>
+        <td>[152.4, 141.5, 108.4]</td>
+        <td>[141.5, 104.8, 67.0]</td>
+        <td>[121.5, 94.5, 60.3]</td>
+        <td>[22.6, —, —]</td>
         <td>32,768</td>
         <td>Summarization, Q&amp;A, RAG</td>
       </tr>
@@ -685,7 +701,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2025/08/05/jsl_meds_8b_q4_v4_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/05/jsl_meds_8b_q8_v4_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/05/jsl_meds_8b_q16_v4_en.html">q16</a>]</td>
         <td>16GB</td>
-        <td>[83, 84, 272]</td>
+        <td>[206.1, 188.6, 143.7]</td>
+        <td>[133.6, 114.2, 75.4]</td>
+        <td>[95.9, 65.0, 38.3]</td>
+        <td>[86.1, 59.1, 34.8]</td>
+        <td>[15.5, —, —]</td>
         <td>32,768</td>
         <td>Summarization, Q&amp;A, RAG</td>
       </tr>
@@ -696,7 +716,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2025/07/01/jsl_meds_ner_q4_v4_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2025/07/01/jsl_meds_ner_q8_v4_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2025/07/01/jsl_meds_ner_q16_v4_en.html">q16</a>]</td>
         <td>10GB</td>
-        <td>[28.5, 18.7]</td>
+        <td>[268.0, 236.1, 190.5]</td>
+        <td>[186.4, 148.5, 108.6]</td>
+        <td>[148.5, 108.6, 67.7]</td>
+        <td>[127.5, 95.8, 61.2]</td>
+        <td>—</td>
         <td>131,072</td>
         <td>Extract and link medical named entities</td>
       </tr>
@@ -707,6 +731,10 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td><a href="https://nlp.johnsnowlabs.com/2026/04/09/jsl_meds_ner_q16_v5_en.html">q16</a></td>
         <td>10GB</td>
+        <td>193.2</td>
+        <td>108.6</td>
+        <td>67.7</td>
+        <td>61.2</td>
         <td>—</td>
         <td>131,072</td>
         <td>Clinical trial eligibility parsing</td>
@@ -718,7 +746,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2024/10/05/jsl_meds_rag_q4_v1_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2024/10/05/jsl_meds_rag_q8_v1_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2024/10/05/jsl_meds_rag_q16_v1_en.html">q16</a>]</td>
         <td>10GB</td>
-        <td>[30, 20, 53]</td>
+        <td>[267.3, 236.1, 190.5]</td>
+        <td>[186.4, 148.5, 108.6]</td>
+        <td>[148.5, 108.6, 67.7]</td>
+        <td>[127.5, 95.8, 61.2]</td>
+        <td>—</td>
         <td>32,768</td>
         <td>LLM component of Retrieval Augmented Generation (RAG)</td>
       </tr>
@@ -729,7 +761,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>text-only</td>
         <td><a href="https://nlp.johnsnowlabs.com/2025/04/09/jsl_meds_text2soap_v1_en.html">base</a></td>
         <td>10GB</td>
-        <td>53</td>
+        <td>255.1</td>
+        <td>149.2</td>
+        <td>84.9</td>
+        <td>77.0</td>
+        <td>—</td>
         <td>32,768</td>
         <td>Generate structured SOAP (Subjective, Objective, Assessment, Plan) summaries</td>
       </tr>
@@ -740,7 +776,11 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>multimodal</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2025/08/08/jsl_meds_vlm_3b_q8_v1_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/08/jsl_meds_vlm_3b_q4_v1_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/08/jsl_meds_vlm_3b_q16_v1_en.html">q16</a>]</td>
         <td>10GB</td>
-        <td>[8, 11, 40.1]</td>
+        <td>[232.2, 224.7, 203.4]</td>
+        <td>[188.1, 171.1, 134.3]</td>
+        <td>[141.4, 113.0, 72.6]</td>
+        <td>[144.2, 109.7, 71.3]</td>
+        <td>—</td>
         <td>128,000</td>
         <td>Extract and link structured medical named entities</td>
       </tr>
@@ -751,18 +791,38 @@ function wrapWordInSpan(data, wordToWrap) {
         <td>multimodal</td>
         <td>[<a href="https://nlp.johnsnowlabs.com/2025/08/10/jsl_meds_ner_vlm_2b_q4_v2_en.html">q4</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/10/jsl_meds_ner_vlm_2b_q8_v2_en.html">q8</a>, <a href="https://nlp.johnsnowlabs.com/2025/08/10/jsl_meds_ner_vlm_2b_q16_v2_en.html">q16</a>]</td>
         <td>10GB</td>
-        <td>[25.5, 13.7, 48.9]</td>
+        <td>[285.9, 288.7, 257.8]</td>
+        <td>[213.6, 221.3, 192.6]</td>
+        <td>[193.6, 161.3, 120.5]</td>
+        <td>[213.8, 176.3, 122.8]</td>
+        <td>—</td>
         <td>32,768</td>
         <td>Extract and link structured medical named entities</td>
       </tr>
     </tbody>
   </table>
 
-  <p><strong>You can explore these models on our</strong> <a href="https://colab.research.google.com/github/JohnSnowLabs/spark-nlp-workshop/blob/master/healthcare-nlp/36.0.Loading_Medical_and_Open_Source_LLMs.ipynb" title="https://colab.research.google.com/github/johnsnowlabs/spark-nlp-workshop/blob/master/healthcare-nlp/36.0.loading_medical_and_open_source_llms.ipynb">Colab notebook</a> <strong>and see how these models can enhance your healthcare workflows.</strong></p>
+  <p><strong>You can explore these models on our</strong> <a href="https://colab.research.google.com/github/JohnSnowLabs/spark-nlp-workshop/blob/master/healthcare-nlp/36.0.Loading_Medical_and_Open_Source_LLMs.ipynb">Colab notebook</a> <strong>and see how these models can enhance your healthcare workflows.</strong></p>
+
+  <h2 id="speed-benchmarks">Speed benchmarks</h2>
+
+  <p>The <strong>Token/sec</strong> columns show how fast each model generates text on a single GPU, one request at a time. They measure the speed one user sees, not the throughput of a busy server, so <strong>higher is faster</strong>. Each cell lists the values for <strong>[q4, q8, q16]</strong>, in that order.</p>
+
+  <h3 id="speed-by-gpu">Speed by GPU</h3>
+
+  <p><img src="/en/LLMs/images/small_llm_speed_by_gpu.png" alt="Generation speed by GPU at q4" /></p>
+
+  <p>Speed follows memory bandwidth. The H100 is the fastest GPU on every model, and 1.5 to 2 times as fast as the A100 on the 14B model. Very small models gain less from a faster GPU, because per-token software overhead then limits them rather than memory speed. JSL_MedS_NER_VLM_2B_v2 at q4, for example, runs at about the same speed on the A10 and the A100.</p>
+
+  <h3 id="speed-by-quantization">Speed by quantization</h3>
+
+  <p><img src="/en/LLMs/images/small_llm_speed_by_quantization.png" alt="Generation speed by quantization on the A100" /></p>
+
+  <p>Lighter quantization is faster, because every generated token has to read all the model’s weights from memory. On every GPU, <strong>q16 is the slowest</strong> and q4 is the fastest in almost every case. The exception is the smallest model, JSL_MedS_NER_VLM_2B_v2, whose q4 and q8 speeds are about equal on the H100 and A100 because overhead limits it there.</p>
 
 </div>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2026-11-19T00:00:00+00:00">Nov 19, 2026</time>
+      <time itemprop="dateModified" datetime="2026-12-16T00:00:00+00:00">Dec 16, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>
