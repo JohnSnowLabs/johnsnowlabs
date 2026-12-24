@@ -626,11 +626,11 @@ function wrapWordInSpan(data, wordToWrap) {
             <i class="far fa-edit"></i></a></div><meta itemprop="headline" content="Vision OCR LLMs"><meta itemprop="author" content=""/><div class="js-article-content"><div class="docs-wrapper">
 <div class="layout--article"><!-- start custom article top snippet -->
 
-<!-- end custom article top snippet --><div class="article__content" itemprop="articleBody"><p>Industry Benchmarks and Academic Research strongly agree that Task-optimized OCR models beat general-purpose frontier systems on crucial tasks for document pipelines: grounding every token to a precise bounding box, and turning a page into schema-valid structured output.
+<!-- end custom article top snippet --><div class="article__content" itemprop="articleBody"><p>Task-optimized OCR models are small enough to run on a single GPU inside your own infrastructure, and they cost a fraction of a general-purpose model per page. They target the tasks that document pipelines depend on: grounding every token to a precise bounding box, and turning a page into schema-valid structured output.
 At John Snow Labs, we’ve built a focused pair of OCR models for exactly those tasks.</p>
 
-<p><strong>Vision OCR LLM</strong> and <strong>Vision OCR Structured LLM</strong> are benchmarked head-to-head against the leading closed frontier systems (GPT 5.5, Claude Opus 4.8, and Gemini 3.5 Flash) across table structure, bounding-box grounding, and structured JSON. Closed frontier models should not run on patient records, ours can. 
-Licensed for on-premise or private cloud deployment, keeps PII and PHI inside your infrastructure, HIPAA-friendly, without giving up accuracy where it matters most.</p>
+<p><strong>Vision OCR LLM</strong> and <strong>Vision OCR Structured LLM</strong> are benchmarked against three leading closed frontier models (Claude Sonnet 5.5, GPT-6 Luna, and Gemini 4 Hydrogen) across table structure, bounding-box grounding, and structured JSON, and measured for speed and cost per page. Closed frontier models should not run on patient records, ours can.
+Licensed for on-premise or private cloud deployment, keeps PII and PHI inside your infrastructure, HIPAA-friendly.</p>
 
 <h3 id="vision-ocr-offering">Vision OCR Offering</h3>
 
@@ -660,7 +660,7 @@ Licensed for on-premise or private cloud deployment, keeps PII and PHI inside yo
       <td>128K</td>
       <td>17 GB</td>
       <td>1, 2, 4</td>
-      <td><a href="https://nlp.johnsnowlabs.com/docs/en/LLMs/on_prem_deploy">On-Premise</a> <br /> <a href="https://aws.amazon.com/marketplace/pp/prodview-rrpnzcxjmhtfy">AWS</a> <br /> <a href="https://marketplace.microsoft.com/en-us/product/virtual-machine/johnsnowlabsinc1646051154808.visual_language_ocr_structured_llm?tab=Overview">Azure</a> <br /> <a href="https://marketplace.databricks.com/details/e5063101-57bb-4523-baa0-48da9cf6d4ab/John-Snow-Labs_Vision-OCR-Structured">Databricks</a> <br />  <a href="https://app.snowflake.com/marketplace/listing/GZTYZ4386LJXF/john-snow-labs-vision-ocr-structured-llm">Snowflake</a></td>
+      <td><a href="https://nlp.johnsnowlabs.com/docs/en/LLMs/on_prem_deploy">On-Premise</a> <br /> <a href="https://aws.amazon.com/marketplace/pp/prodview-rrpnzcxjmhtfy">AWS</a> <br /> <a href="https://marketplace.microsoft.com/en-us/product/virtual-machine/johnsnowlabsinc1646051154808.visual_language_ocr_structured_llm?tab=Overview">Azure</a> <br /> <a href="https://marketplace.databricks.com/details/e5063101-57bb-4523-baa0-48da9cf6d4ab/John-Snow-Labs_Vision-OCR-Structured">Databricks</a> <br /> <a href="https://app.snowflake.com/marketplace/listing/GZTYZ4386LJXF/john-snow-labs-vision-ocr-structured-llm">Snowflake</a></td>
     </tr>
   </tbody>
 </table>
@@ -674,11 +674,11 @@ Licensed for on-premise or private cloud deployment, keeps PII and PHI inside yo
 
 <h3 id="introduction">Introduction</h3>
 
-<p>John Snow Labs’ Vision OCR models hit competitive accuracy on the benchmarks that matter in production while staying small enough to deploy privately. <strong>Vision OCR LLM</strong> posts the top table-structure score of every model tested (0.784 TEDS-S) and top-tier grounding (0.938) on a single commodity GPU; <strong>Vision OCR Structured LLM</strong> handles schema-constrained JSON extraction (0.708) ahead of two of the three closed frontier systems. All models run inside your firewall, where the closed frontier cannot, ideal for hospitals and clinics where cost, speed, and privacy matter.</p>
+<p>John Snow Labs’ Vision OCR models are small and deploy privately on a single GPU. <strong>Vision OCR LLM</strong> posts the highest table-structure score of the models tested (0.797 TEDS-S) and a grounding score (0.938) in line with the frontier models. Self-hosted on one A100, Vision OCR LLM costs $0.09 to $0.13 per 1,000 pages and Vision OCR Structured LLM $0.36, less than every comparison model. All models run inside your firewall, where the closed frontier cannot, ideal for hospitals and clinics where cost, speed, and privacy matter.</p>
 
 <h3 id="table-structure-recognition-performance">Table Structure Recognition Performance</h3>
 
-<p>TEDS-S (structure-only tree-edit-distance similarity) scores table-structure recovery on a complexity-balanced 50-table slice of PubTabNet. Vision OCR LLM beats every closed frontier model.</p>
+<p>TEDS-S (structure-only tree-edit-distance similarity) scores table-structure recovery on a complexity-balanced 50-table slice of PubTabNet.</p>
 
 <p><img src="/en/LLMs/images/table_structure.png" alt="Table structure recognition · TEDS-S" /></p>
 
@@ -686,78 +686,87 @@ Licensed for on-premise or private cloud deployment, keeps PII and PHI inside yo
   <thead>
     <tr>
       <th>Model</th>
-      <th>TEDS-S</th>
+      <th style="text-align: right">TEDS-S</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Vision OCR LLM</strong></td>
-      <td><strong>0.784</strong></td>
+      <td style="text-align: right"><strong>0.797</strong></td>
     </tr>
     <tr>
-      <td>GPT 5.5</td>
-      <td>0.704</td>
+      <td>Claude Sonnet 5.5</td>
+      <td style="text-align: right">0.766</td>
     </tr>
     <tr>
-      <td>Claude Opus 4.8</td>
-      <td>0.684</td>
+      <td>GPT-6 Luna</td>
+      <td style="text-align: right">0.734</td>
     </tr>
     <tr>
-      <td>Gemini 3.5 Flash</td>
-      <td>0.668</td>
+      <td>Gemini 4 Hydrogen</td>
+      <td style="text-align: right">0.732</td>
     </tr>
   </tbody>
 </table>
 
 <blockquote>
-  <p><strong>Leads the frontier on table structure, privately.</strong> Vision OCR LLM posts the highest TEDS-S of every model tested (0.784), 8 points ahead of the best frontier system, running single-GPU inside your firewall.</p>
+  <p><strong>Highest table-structure score, privately.</strong> Vision OCR LLM posts the highest TEDS-S of the models tested (0.797), 3.1 points ahead of the best of the three frontier models (Claude Sonnet 5.5, 0.766), running single-GPU inside your firewall.</p>
 </blockquote>
 
 <p><em>Dataset: PubTabNet validation set. 50 tables selected by structural complexity — every table scored (spanning cells, row and cell counts), split into 5 complexity quintiles, 10 sampled evenly from each — so the slice spans simple to very dense rather than favoring either. All four models on the identical 50.</em></p>
 
 <h3 id="bounding-box-grounding-ocr-performance">Bounding-Box Grounding OCR Performance</h3>
 
-<p>Grounding is scored on FUNSD as 1 minus canonical CER (the reading-order, region-matched metric behind our published AWS Marketplace figure).
-Predicted boxes are first IoU-matched to gold regions (0.78 overlap threshold), then CER measures how accurately it read the text inside those matched regions. Vision OCR LLM lands in the top tier, ahead of GPT 5.5 and Claude Opus 4.8, and is the only model here that pairs a top-tier score with full-page coverage.</p>
+<p>Grounding is scored on FUNSD as 1 minus canonical CER (the reading-order, region-matched metric). Predicted boxes are first IoU-matched to gold regions (0.78 overlap threshold), then CER measures how accurately it read the text inside those matched regions. Because only matched text is scored, the score must be read together with <strong>coverage</strong>, the share of the page’s characters and regions that were scored.</p>
 
-<p><img src="/en/LLMs/images/bbox_grounding.png" alt="Bounding-box grounding · 1 minus canonical CER" /></p>
+<p><img src="/en/LLMs/images/bbox_grounding.png" alt="Bounding-box grounding · 1 minus canonical CER, with coverage" /></p>
 
 <table class="table-model-big">
   <thead>
     <tr>
       <th>Model</th>
-      <th>1 − canonical CER</th>
+      <th style="text-align: right">1 − canonical CER</th>
+      <th style="text-align: right">Characters covered</th>
+      <th style="text-align: right">Regions covered</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Vision OCR LLM</strong></td>
-      <td>0.938</td>
+      <td style="text-align: right">0.938</td>
+      <td style="text-align: right">45.8%</td>
+      <td style="text-align: right">38.7%</td>
     </tr>
     <tr>
-      <td>GPT 5.5</td>
-      <td>0.848</td>
+      <td>Gemini 4 Hydrogen</td>
+      <td style="text-align: right"><strong>0.943</strong></td>
+      <td style="text-align: right">39.3%</td>
+      <td style="text-align: right">34.8%</td>
     </tr>
     <tr>
-      <td>Claude Opus 4.8</td>
-      <td>0.921</td>
+      <td>Claude Sonnet 5.5</td>
+      <td style="text-align: right">0.942</td>
+      <td style="text-align: right">26.7%</td>
+      <td style="text-align: right">20.3%</td>
     </tr>
     <tr>
-      <td>Gemini 3.5 Flash</td>
-      <td><strong>0.968</strong></td>
+      <td>GPT-6 Luna</td>
+      <td style="text-align: right">0.917</td>
+      <td style="text-align: right">16.7%</td>
+      <td style="text-align: right">10.5%</td>
     </tr>
   </tbody>
 </table>
 
 <blockquote>
-  <p><strong>Top-tier grounding, full-page coverage.</strong> Vision OCR LLM scores 0.938, ahead of GPT 5.5 and Claude Opus 4.8. Canonical CER rewards only tightly localized regions, so a high frontier score can mean partial page coverage; Vision OCR LLM combines its score with full-page coverage.</p>
+  <p><strong>Comparable grounding, with the most coverage.</strong> Vision OCR LLM scores 0.938, within 0.02 of the three frontier models (0.917 to 0.943). It also covers the most of the page under this metric: 45.8% of the characters and 38.7% of the regions, against 16.7% to 39.3% of the characters for the others. No model covers the full page.</p>
 </blockquote>
 
 <p><em>Dataset: FUNSD official 2019 test split — all 50 test forms (the complete test set, not a sub-sample), with word-level box + text ground truth. All four models on the identical 50.</em></p>
 
 <h3 id="structured-json-extraction">Structured JSON Extraction</h3>
 
-<p>OmniOCR scores schema-constrained document-to-JSON as field accuracy, the task production extraction pipelines are built on. Vision OCR Structured LLM is competitive with the frontier, ahead of GPT 5.5 and Claude Opus 4.8, and matches its published AWS Marketplace figure (0.714).</p>
+<p>OmniOCR scores schema-constrained document-to-JSON as field accuracy, the task production extraction pipelines are built on.</p>
 
 <p><img src="/en/LLMs/images/structured_json.png" alt="Structured JSON extraction · JSON accuracy" /></p>
 
@@ -765,47 +774,469 @@ Predicted boxes are first IoU-matched to gold regions (0.78 overlap threshold), 
   <thead>
     <tr>
       <th>Model</th>
-      <th>JSON accuracy</th>
+      <th style="text-align: right">JSON accuracy</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Vision OCR Structured LLM</strong></td>
-      <td>0.708</td>
+      <td style="text-align: right"><strong>0.908</strong></td>
     </tr>
     <tr>
-      <td>GPT 5.5</td>
-      <td>0.623</td>
+      <td>Gemini 4 Hydrogen</td>
+      <td style="text-align: right">0.884</td>
     </tr>
     <tr>
-      <td>Claude Opus 4.8</td>
-      <td>0.643</td>
+      <td>Claude Sonnet 5.5</td>
+      <td style="text-align: right">0.873</td>
     </tr>
     <tr>
-      <td>Gemini 3.5 Flash</td>
-      <td><strong>0.813</strong></td>
+      <td>GPT-6 Luna</td>
+      <td style="text-align: right">0.861</td>
     </tr>
   </tbody>
 </table>
 
-<blockquote>
-  <p><strong>Frontier-competitive structured extraction, private by design.</strong> Vision OCR Structured LLM reaches 0.708 JSON accuracy, ahead of GPT 5.5 and Claude Opus 4.8, while licensed for deployment inside your firewall.</p>
-</blockquote>
-
-<p><em>Dataset: OmniOCR (<code class="language-plaintext highlighter-rouge">getomni-ai/ocr-benchmark</code>, pinned revision), test split — the first 100 documents. All four models on the identical 100.</em></p>
+<p><em>Dataset: OmniOCR (</em><code class="language-plaintext highlighter-rouge">getomni-ai/ocr-benchmark</code><em>, pinned revision), test split — the first 100 documents. All four models on the identical 100.</em></p>
 
 <h3 id="how-the-models-compare">How the Models Compare</h3>
 
-<p>Across all three task families, a John Snow Labs model beats the closed-frontier average, each model shown on its target task.</p>
+<p>Plotted against cost per 1,000 pages, Vision OCR LLM sits in the top group on table structure and form grounding at a small fraction of the cost of any comparison model.</p>
 
-<p><img src="/en/LLMs/images/jsl_vs_frontier_avg.png" alt="John Snow Labs vs the closed-frontier average" /></p>
+<p><img src="/en/LLMs/images/ocr_score_vs_cost.png" alt="Score against cost per page" /></p>
 
-<p>Vision OCR LLM leads on table structure (0.784) and top-tier grounding (0.938, with full-page coverage); Vision OCR Structured LLM stays ahead of two of three frontier systems on structured JSON. The whole family runs single-GPU on-premise, which the closed frontier cannot.</p>
+<p><strong>Vision OCR LLM gives the same or better accuracy at a fraction of the cost.</strong> Self-hosted on one A100, it processes 1,000 pages for $0.09 to $0.13.</p>
 
-<p><em>All numbers measured on our own harness under identical conditions (same prompt, 0 errored docs). BBox is shown as 1 − canonical CER (higher is better) — the reading-order, region-matched metric behind our published AWS Marketplace figures (raw canonical CER 0.039 for Vision OCR LLM on FUNSD; 0.714 JSON accuracy for Vision OCR Structured LLM on OmniOCR).</em></p>
+<ul>
+  <li><strong>Tables:</strong> it scores highest (0.797, against 0.732 to 0.766) and costs 13 times less than GPT-6 Luna, about 140 times less than Claude Sonnet 5.5 and about 300 times less than Gemini 4 Hydrogen.</li>
+  <li><strong>Forms:</strong> its score (0.938) is above GPT-6 Luna (0.917) and within 0.005 of Claude Sonnet 5.5 (0.942) and Gemini 4 Hydrogen (0.943), while costing 11 times less than Luna, about 200 times less than Sonnet and about 340 times less than Hydrogen.</li>
+  <li><strong>At volume:</strong> 10 million form pages cost about $1,334 on Vision OCR LLM, against $14,386 on GPT-6 Luna, $265,108 on Claude Sonnet 5.5 and $448,530 on Gemini 4 Hydrogen.</li>
+</ul>
 
+<p><em>All models were run on the identical items with the same prompts, image size (1536 px), decoding and scorer. The comparison models used their default reasoning with a 12,288-token output limit. Higher scores are better.</em></p>
+
+<h3 id="speed">Speed</h3>
+
+<p>Speed was measured on four GPUs, one page at a time: a page image of about 1,280 pixels and a transcription prompt, with exactly 256 generated tokens (median of 10 runs). Tokens per second is generation speed.</p>
+
+<p><img src="/en/LLMs/images/ocr_speed_by_gpu.png" alt="Generation speed by GPU" /></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: right">H100 80GB</th>
+      <th style="text-align: right">A100 40GB</th>
+      <th style="text-align: right">RTX A6000 48GB</th>
+      <th style="text-align: right">A10 24GB</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: right">648.0</td>
+      <td style="text-align: right">414.1</td>
+      <td style="text-align: right">318.9</td>
+      <td style="text-align: right">281.6</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR Structured LLM</strong></td>
+      <td style="text-align: right">157.6</td>
+      <td style="text-align: right">76.6</td>
+      <td style="text-align: right">37.1</td>
+      <td style="text-align: right">35.8</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Throughput was measured on one A100 40GB with 64 pages in flight at once and, for latency, one page at a time. Prefix caching and the multimodal processor cache were switched off, so repeated pages cannot inflate the result. The pages come from the three benchmarks, which differ a lot in image size and output length.</p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: left">Pages</th>
+      <th style="text-align: right">Pages per second, 64 at once</th>
+      <th style="text-align: right">Median latency, 64 at once</th>
+      <th style="text-align: right">90th percentile, 64 at once</th>
+      <th style="text-align: right">Pages per second, one at a time</th>
+      <th style="text-align: right">Median latency, one at a time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: left">Table pages (PubTabNet)</td>
+      <td style="text-align: right">6.36</td>
+      <td style="text-align: right">7.7 s</td>
+      <td style="text-align: right">15.1 s</td>
+      <td style="text-align: right">0.47</td>
+      <td style="text-align: right">2.0 s</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: left">Form pages (FUNSD)</td>
+      <td style="text-align: right">4.14</td>
+      <td style="text-align: right">11.2 s</td>
+      <td style="text-align: right">19.8 s</td>
+      <td style="text-align: right">0.43</td>
+      <td style="text-align: right">2.2 s</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR Structured LLM</strong></td>
+      <td style="text-align: left">Documents (OmniOCR)</td>
+      <td style="text-align: right">1.53</td>
+      <td style="text-align: right">23.1 s</td>
+      <td style="text-align: right">48.5 s</td>
+      <td style="text-align: right">0.18</td>
+      <td style="text-align: right">5.2 s</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="cost-analysis">Cost Analysis</h3>
+
+<p>Running a vision OCR model privately means paying for GPU time instead of paying per token. This section compares the estimated cost of processing pages with our two models on a rented A100 with the list-price cost of three frontier models. For the comparison models, cost per page uses the tokens each model actually used on the benchmark pages, reasoning tokens included.</p>
+
+<h4 id="estimated-infrastructure-cost">Estimated Infrastructure Cost</h4>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Metric</th>
+      <th style="text-align: right">Vision OCR LLM (table pages)</th>
+      <th style="text-align: right">Vision OCR LLM (form pages)</th>
+      <th style="text-align: right">Vision OCR Structured LLM (documents)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Reference hardware</td>
+      <td style="text-align: right">1x A100 (40 GB)</td>
+      <td style="text-align: right">1x A100 (40 GB)</td>
+      <td style="text-align: right">1x A100 (40 GB)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Throughput (64 concurrent requests)</td>
+      <td style="text-align: right">6.36 pages/s</td>
+      <td style="text-align: right">4.14 pages/s</td>
+      <td style="text-align: right">1.53 pages/s</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Assumed GPU cost per hour</td>
+      <td style="text-align: right">$1.99</td>
+      <td style="text-align: right">$1.99</td>
+      <td style="text-align: right">$1.99</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Estimated cost per 1,000 pages</td>
+      <td style="text-align: right">$0.09</td>
+      <td style="text-align: right">$0.13</td>
+      <td style="text-align: right">$0.36</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Estimated cost per 1 million pages</td>
+      <td style="text-align: right">$87</td>
+      <td style="text-align: right">$133</td>
+      <td style="text-align: right">$360</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="comparison-with-frontier-models">Comparison with Frontier Models</h4>
+
+<p>Cost per 1,000 pages for the same pages, with our model for that task as the reference (1x).</p>
+
+<p><strong>Table structure pages (PubTabNet)</strong></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: left">Basis</th>
+      <th style="text-align: right">Input tokens per page</th>
+      <th style="text-align: right">Output tokens per page</th>
+      <th style="text-align: right">Cost per 1,000 pages</th>
+      <th style="text-align: right">Cost per 1M pages</th>
+      <th style="text-align: right">Relative to ours</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: left">1x A100 (40 GB), $1.99/h</td>
+      <td style="text-align: right">370</td>
+      <td style="text-align: right">882</td>
+      <td style="text-align: right">$0.09</td>
+      <td style="text-align: right">$87</td>
+      <td style="text-align: right">1x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claude Sonnet 5.5</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">280</td>
+      <td style="text-align: right">1,160</td>
+      <td style="text-align: right">$12.16</td>
+      <td style="text-align: right">$12,158</td>
+      <td style="text-align: right">~140x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GPT-6 Luna</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">214</td>
+      <td style="text-align: right">2,221</td>
+      <td style="text-align: right">$1.13</td>
+      <td style="text-align: right">$1,132</td>
+      <td style="text-align: right">~13x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gemini 4 Hydrogen</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">1,198</td>
+      <td style="text-align: right">3,225</td>
+      <td style="text-align: right">$25.99</td>
+      <td style="text-align: right">$25,985</td>
+      <td style="text-align: right">~299x</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Form pages (FUNSD)</strong></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: left">Basis</th>
+      <th style="text-align: right">Input tokens per page</th>
+      <th style="text-align: right">Output tokens per page</th>
+      <th style="text-align: right">Cost per 1,000 pages</th>
+      <th style="text-align: right">Cost per 1M pages</th>
+      <th style="text-align: right">Relative to ours</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: left">1x A100 (40 GB), $1.99/h</td>
+      <td style="text-align: right">813</td>
+      <td style="text-align: right">1,040</td>
+      <td style="text-align: right">$0.13</td>
+      <td style="text-align: right">$133</td>
+      <td style="text-align: right">1x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gemini 4 Hydrogen</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">1,289</td>
+      <td style="text-align: right">5,723</td>
+      <td style="text-align: right">$44.85</td>
+      <td style="text-align: right">$44,853</td>
+      <td style="text-align: right">~336x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claude Sonnet 5.5</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">1,199</td>
+      <td style="text-align: right">2,411</td>
+      <td style="text-align: right">$26.51</td>
+      <td style="text-align: right">$26,511</td>
+      <td style="text-align: right">~199x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GPT-6 Luna</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">1,087</td>
+      <td style="text-align: right">2,660</td>
+      <td style="text-align: right">$1.44</td>
+      <td style="text-align: right">$1,439</td>
+      <td style="text-align: right">~11x</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Documents (OmniOCR, JSON extraction)</strong></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: left">Basis</th>
+      <th style="text-align: right">Input tokens per page</th>
+      <th style="text-align: right">Output tokens per page</th>
+      <th style="text-align: right">Cost per 1,000 pages</th>
+      <th style="text-align: right">Cost per 1M pages</th>
+      <th style="text-align: right">Relative to ours</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR Structured LLM</strong></td>
+      <td style="text-align: left">1x A100 (40 GB), $1.99/h</td>
+      <td style="text-align: right">2,082</td>
+      <td style="text-align: right">624</td>
+      <td style="text-align: right">$0.36</td>
+      <td style="text-align: right">$360</td>
+      <td style="text-align: right">1x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gemini 4 Hydrogen</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">1,412</td>
+      <td style="text-align: right">1,770</td>
+      <td style="text-align: right">$15.40</td>
+      <td style="text-align: right">$15,395</td>
+      <td style="text-align: right">~43x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claude Sonnet 5.5</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">2,305</td>
+      <td style="text-align: right">707</td>
+      <td style="text-align: right">$11.68</td>
+      <td style="text-align: right">$11,678</td>
+      <td style="text-align: right">~32x</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GPT-6 Luna</td>
+      <td style="text-align: left">API list price</td>
+      <td style="text-align: right">1,956</td>
+      <td style="text-align: right">816</td>
+      <td style="text-align: right">$0.60</td>
+      <td style="text-align: right">$604</td>
+      <td style="text-align: right">~1.7x</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/en/LLMs/images/ocr_cost_per_1000_pages.png" alt="Cost per 1,000 pages" /></p>
+
+<p><strong>Self-hosted on one A100, Vision OCR LLM costs a small fraction of any comparison model per page. Vision OCR Structured LLM is cheaper too, but by a much smaller margin against GPT-6 Luna.</strong> Gemini 4 Hydrogen costs the most per page because it writes the most output tokens, although Claude Sonnet 5.5 has the higher price per token.</p>
+
+<h4 id="cost-projection-by-processing-volume">Cost Projection by Processing Volume</h4>
+
+<p>Assuming linear scaling of pages processed and compute costs:</p>
+
+<p><strong>Table structure pages</strong></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: right">1 million pages</th>
+      <th style="text-align: right">10 million pages</th>
+      <th style="text-align: right">100 million pages</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: right">$87</td>
+      <td style="text-align: right">$869</td>
+      <td style="text-align: right">$8,692</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claude Sonnet 5.5</td>
+      <td style="text-align: right">$12,158</td>
+      <td style="text-align: right">$121,580</td>
+      <td style="text-align: right">$1,215,800</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GPT-6 Luna</td>
+      <td style="text-align: right">$1,132</td>
+      <td style="text-align: right">$11,320</td>
+      <td style="text-align: right">$113,204</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gemini 4 Hydrogen</td>
+      <td style="text-align: right">$25,985</td>
+      <td style="text-align: right">$259,851</td>
+      <td style="text-align: right">$2,598,513</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Form pages</strong></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: right">1 million pages</th>
+      <th style="text-align: right">10 million pages</th>
+      <th style="text-align: right">100 million pages</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR LLM</strong></td>
+      <td style="text-align: right">$133</td>
+      <td style="text-align: right">$1,334</td>
+      <td style="text-align: right">$13,343</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gemini 4 Hydrogen</td>
+      <td style="text-align: right">$44,853</td>
+      <td style="text-align: right">$448,530</td>
+      <td style="text-align: right">$4,485,303</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claude Sonnet 5.5</td>
+      <td style="text-align: right">$26,511</td>
+      <td style="text-align: right">$265,108</td>
+      <td style="text-align: right">$2,651,076</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GPT-6 Luna</td>
+      <td style="text-align: right">$1,439</td>
+      <td style="text-align: right">$14,386</td>
+      <td style="text-align: right">$143,857</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Documents (JSON extraction)</strong></p>
+
+<table class="table-model-big">
+  <thead>
+    <tr>
+      <th style="text-align: left">Model</th>
+      <th style="text-align: right">1 million pages</th>
+      <th style="text-align: right">10 million pages</th>
+      <th style="text-align: right">100 million pages</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Vision OCR Structured LLM</strong></td>
+      <td style="text-align: right">$360</td>
+      <td style="text-align: right">$3,605</td>
+      <td style="text-align: right">$36,050</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gemini 4 Hydrogen</td>
+      <td style="text-align: right">$15,395</td>
+      <td style="text-align: right">$153,955</td>
+      <td style="text-align: right">$1,539,549</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claude Sonnet 5.5</td>
+      <td style="text-align: right">$11,678</td>
+      <td style="text-align: right">$116,775</td>
+      <td style="text-align: right">$1,167,752</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GPT-6 Luna</td>
+      <td style="text-align: right">$604</td>
+      <td style="text-align: right">$6,038</td>
+      <td style="text-align: right">$60,378</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Note: The GPU hourly rate of $1.99 is an illustrative pricing assumption and is not an official John Snow Labs price. The self-hosted figures are at 64 concurrent requests and leave out idle time, storage and operations. Model prices are API list prices of December 2026 (per million input / output tokens: Claude Sonnet 5.5 $2.00 / $10.00, GPT-6 Luna $0.10 / $0.50, Gemini 4 Hydrogen $1.50 / $7.50). Self-hosted speed and cost are for bf16 weights on an A100.</em></p>
 </div><div class="d-print-none"><footer class="article__footer"><span class="footer_date">Last updated
-      <time itemprop="dateModified" datetime="2026-11-19T00:00:00+00:00">Nov 19, 2026</time>
+      <time itemprop="dateModified" datetime="2026-12-17T00:00:00+00:00">Dec 17, 2026</time>
     </span><!-- start custom article footer snippet -->
 
 <!-- end custom article footer snippet --></footer>
