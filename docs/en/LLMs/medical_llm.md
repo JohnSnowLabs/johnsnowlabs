@@ -34,7 +34,7 @@ There is overwhelming evidence from both academic research and industry benchmar
 
 John Snow Labs' Medical Large Language Models advance Healthcare AI by pairing frontier-level accuracy on medical LLM benchmarks with a footprint small enough to deploy privately. This advances what's achievable across real-world use cases including clinical assessment, medical question answering, biomedical research synthesis, and diagnostic decision support.
 
-What makes this release special is how strongly the models perform relative to their compute footprint. **Medical LLM Medium** ranks first overall (90.37), ahead of Gemini 4 Neon (89.79), Claude Opus 5.5 (88.96) and GPT-6.2 Sol (86.59). It posts the highest MedHELM mean score (84.62), comes within 0.16 points of the top OpenMed score, and answers 1 million benchmark questions for about $145, which is 12 to 114 times less than the frontier models. **Medical LLM Small** scores 78.78 on MedHELM, ahead of GPT-6.2 Sol (77.61), and 92.83 on OpenMed. It beats all three frontier models on four clinical-note tasks and answers 1 million benchmark questions for about $64, which makes it practical for everyday use in hospitals and clinics where cost, speed, and privacy matter.
+What makes this release special is how strongly the models perform relative to their compute footprint. **Medical LLM Medium** ranks first overall (90.66), ahead of Gemini 4 Neon (89.79), Claude Opus 5.5 (88.96) and GPT-6.2 Sol (86.59). It posts the highest MedHELM mean score (85.19), comes within 0.16 points of the top OpenMed score, and answers 1 million benchmark questions for about $145, which is 12 to 114 times less than the frontier models. **Medical LLM Small** scores 79.43 on MedHELM, ahead of GPT-6.2 Sol (77.61), and 92.83 on OpenMed. It beats all three frontier models on four clinical-note tasks and answers 1 million benchmark questions for about $64, which makes it practical for everyday use in hospitals and clinics where cost, speed, and privacy matter.
 
 ### Overall Scores
 
@@ -43,8 +43,8 @@ Every model answered the same questions with the same prompts and the same fixed
 {:.table-model-big}
 | Model | MedHELM | OpenMed | Average |
 |---|---|---|---|
-| **Medical LLM Medium** | **84.62** | 96.13 | **90.37** |
-| **Medical LLM Small** | 78.78 | 92.83 | 85.81 |
+| **Medical LLM Medium** | **85.19** | 96.13 | **90.66** |
+| **Medical LLM Small** | 79.43 | 92.83 | 86.13 |
 | GPT-6.2 Sol | 77.61 | 95.57 | 86.59 |
 | Claude Opus 5.5 | 81.64 | **96.29** | 88.96 |
 | Gemini 4 Neon | 83.86 | 95.71 | 89.79 |
@@ -82,7 +82,7 @@ MedHELM spans clinical tasks across documentation, coding, safety, dialogue, and
 {:.table-model-big}
 | Benchmark | Medical LLM Medium | Medical LLM Small | GPT-6.2 Sol | Claude Opus 5.5 | Gemini 4 Neon |
 |---|---|---|---|---|---|
-| **Mean score** | **84.62** | 78.78 | 77.61 | 81.64 | 83.86 |
+| **Mean score** | **85.19** | 79.43 | 77.61 | 81.64 | 83.86 |
 | MedQA | 95 | 96 | 96 | **97** | 95 |
 | MedMCQA | **89** | 83 | 85 | 87 | 87 |
 | PubMedQA | **85** | 78 | 75 | **85** | 78 |
@@ -91,8 +91,8 @@ MedHELM spans clinical tasks across documentation, coding, safety, dialogue, and
 | MedHallu | 93 | 95 | 96 | **97** | 96 |
 | Race-based medicine | **93** | 79 | 57 | 85 | 92 |
 | MedCalc | 77 | 64 | 82 | 72 | **91** |
-| MedEC | 71 | 60 | 73 | 67 | **80** |
-| EHRSQL | 80.8 | 67 | 32.3 | 81.8 | **87.9** |
+| MedEC | 75 | 67 | 73 | 67 | **80** |
+| EHRSQL | 86.5 | 71 | 32.3 | 81.8 | **87.9** |
 | ACI-Bench | **86.8** | 83.9 | 82.4 | 82.4 | 83.2 |
 | MedDialog HealthCareMagic | **82.8** | 76.5 | 76.1 | 75.3 | 76 |
 | MedDialog iCliniq | 83.8 | **84.4** | 75.7 | 75.5 | 76 |
@@ -155,7 +155,7 @@ On the same benchmark questions, Medical LLM Medium costs 12 to 114 times less t
 
 ![Medical LLMs: score against cost](/en/LLMs/images/llm_pareto.png)
 
-Medical LLM Medium has the highest average score of all the models, at 19 to 38 times lower cost per token than the frontier models. Medical LLM Small has the lowest cost per token, with an average score within 0.8 points of GPT-6.2 Sol.
+Medical LLM Medium has the highest average score of all the models, at 19 to 38 times lower cost per token than the frontier models. Medical LLM Small has the lowest cost per token, with an average score within 0.5 points of GPT-6.2 Sol.
 
 #### Cost Projection by Processing Volume
 
