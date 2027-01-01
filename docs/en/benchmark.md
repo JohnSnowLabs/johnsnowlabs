@@ -17,209 +17,111 @@ sidebar:
 
 ### NER (BiLSTM-CNN-Char Architecture) Benchmark Experiment
 
-- **Dataset:** 1000 Clinical Texts from MTSamples Oncology Dataset, approx. 500 tokens per text.
+- **Dataset:** 1,000 clinical texts from the MTSamples Oncology Dataset, approx. 500 tokens per text.
 - **Driver :** Standard_D4s_v3 - 16 GB Memory - 4 Cores
 - **Enable Autoscaling :** False
-- **Cluster Mode :** Standart
+- **Cluster Mode :** Multi-node
 - **Worker :**
   - Standard_D4s_v3 - 16 GB Memory - 4 Cores
-  - Standard_D4s_v2 - 28 GB Memory - 8 Cores
+  - 2, 4, 8, 16 or 32 workers (8, 16, 32, 64 or 128 worker cores)
 - **Versions:**
-  - **Databricks Runtime Version :** 8.3(Scala 2.12, Spark 3.1.1)
-  - **spark-nlp Version:** v5.4.1
-  - **spark-nlp-jsl Version :** v5.4.1
-  - **Spark Version :** v5.4.1
+  - **Databricks Runtime Version :** 13.3 LTS (Scala 2.12, Spark 3.4.1)
+  - **spark-nlp Version:** v7.0.2
+  - **spark-nlp-jsl Version :** v7.0.2
+  - **Spark Version :** v3.4.1
 - **Spark NLP Pipeline:**
 
 ```
 # NER Pipelime
 nlpPipeline = Pipeline(stages=[
-      documentAssembler,
-      sentenceDetector,
-      tokenizer,  
-      embeddings_clinical,  
-      clinical_ner,  
-      ner_converter
-      ])
+    documentAssembler,
+    sentenceDetector,
+    tokenizer,
+    embeddings_clinical,
+    ner_deid_subentity_docwise,
+    ner_converter
+])
 
 # Multi (2) NER Pipeline
 nlpPipeline = Pipeline(stages=[
-      documentAssembler,
-      sentenceDetector,
-      tokenizer,  
-      embeddings_clinical,  
-      clinical_ner,  
-      ner_converter,
-      clinical_ner,  
-      ner_converter,
-      ])
+    documentAssembler,
+    sentenceDetector,
+    tokenizer,
+    embeddings_clinical,
+    ner_deid_subentity_docwise,
+    ner_converter_1,
+    ner_clinical_large,
+    ner_converter_2,
+    chunk_merger
+])
 
 # Multi (4) NER Pipeline
 nlpPipeline = Pipeline(stages=[
-      documentAssembler,
-      sentenceDetector,
-      tokenizer,  
-      embeddings_clinical,  
-      clinical_ner,  
-      ner_converter,
-      clinical_ner,  
-      ner_converter,
-      clinical_ner,  
-      ner_converter,
-      clinical_ner,  
-      ner_converter
-      ])
+    documentAssembler,
+    sentenceDetector,
+    tokenizer,
+    embeddings_clinical,
+    ner_deid_subentity_docwise,
+    ner_converter_1,
+    ner_clinical_large,
+    ner_converter_2,
+    ner_deid_subentity_augmented_docwise,
+    ner_converter_3,
+    ner_posology,
+    ner_converter_4,
+    chunk_merger
+])
 
 # NER & RE Pipeline
 nlpPipeline = Pipeline(stages=[
-      documentAssembler,
-      sentenceDetector,
-      tokenizer,  
-      embeddings_clinical,  
-      clinical_ner,  
-      ner_converter,
-      pos_tagger,
-      dependency_parser,
-      re_model
-      ])
+    documentAssembler,
+    sentenceDetector,
+    tokenizer,
+    embeddings_clinical,
+    ner_clinical_large,
+    ner_converter,
+    pos_clinical,
+    dependency_conllu,
+    re_clinical
+])
+
+# ZeroShot Medium Pipeline
+nlpPipeline = Pipeline(stages=[
+    documentAssembler,
+    sentenceDetector,
+    zeroshot_ner_deid_subentity_merged_medium
+])
+
+# FlashBERT v4 Pipeline
+nlpPipeline = Pipeline(stages=[
+    documentAssembler,
+    sentenceDetector,
+    flashbert_token_classifier_ner_deid_subentity_v4
+])
 ```
   
 **NOTES:**
 
-+ **The first experiment with 5 different cluster configurations :** `ner_chunk`  as a column in Spark NLP Pipeline (`ner_converter`) output data frame, exploded (lazy evaluation) as `ner_chunk` and `ner_label`. Then results were written as **parquet** and **delta** formats.
-
-+ **A second experiment with 2 different cluster configuration :** Spark NLP Pipeline output data frame (except `word_embeddings` column) was written as **parquet** and **delta** formats.
-
-+ In the first experiment with the most basic driver node and worker **(1 worker x 4 cores)** configuration selection, it took **4.64 mins** and **4.53 mins** to write **4 partitioned data** as parquet and delta formats respectively.
-
-+ With basic driver node and **8 workers (x8 cores)** configuration selection, it took **40 seconds** and **22 seconds** to write **1000 partitioned data** as parquet and delta formats respectively.
-
-+ In the second experiment with basic driver node and **4 workers (x 4 cores)** configuration selection, it took **1.41 mins** as parquet and **1.42 mins** as delta format to write **16 partitioned (exploded results) data**.  **Without explode it took 1.08 mins as parquet and 1.12 mins as delta format to write the data frame.**
-
-+ Since given computation durations are highly dependent on different parameters including driver node and worker node configurations as well as partitions, **results show that explode method increases duration  %10-30  on chosen configurations.**
++ Each pipeline processed 125 texts as a warm-up before the timed run on all 1,000 texts.
++ The number of partitions was twice the total number of worker cores, excluding the driver.
 
 </div><div class="h3-box" markdown="1">
 
 #### NER Benchmark Tables
 
-- 4 Cores setup:
-    - Driver: Standard_D4s_v3, 4 core, 16 GB memory
-    - Worker: Standard_D4s_v3, 4 core, 16 GB memory, total worker number: 1
-    - Input Data Count: 1000
+Each cell shows the elapsed time **(mm:ss)** for one run, from the start of `transform()` through the full Parquet write. Timings exclude model loading and warm-up.
 
 {:.table-model-big}
-| action          | partition |  NER<br>timing  | 2_NER<br>timing |  4_NER<br>timing | NER+RE<br>timing |
-|-----------------|----------:|----------------:|----------------:|-----------------:|-----------------:|
-| write_parquet   |     4     |    4 min 47 sec |    8 min 37 sec |    19 min 34 sec |     7 min 20 sec |
-| write_deltalake |     4     |    4 min 36 sec |    8 min 50 sec |    20 min 54 sec |     7 min 49 sec |
-| write_parquet   |     8     |    4 min 14 sec |    8 min 32 sec |    19 min 43 sec |     7 min 27 sec |
-| write_deltalake |     8     |    4 min 45 sec |    8 min 31 sec |    20 min 42 sec |     7 min 54 sec |
-| write_parquet   |     16    |    4 min 20 sec |    8 min 31 sec |    19 min 13 sec |     7 min 24 sec |
-| write_deltalake |     16    |    4 min 45 sec |    8 min 56 sec |    19 min 53 sec |     7 min 35 sec |
-| write_parquet   |     32    |    4 min 26 sec |    8 min 16 sec |    19 min 39 sec |     7 min 22 sec |
-| write_deltalake |     32    |    4 min 37 sec |    8 min 32 sec |    20 min 11 sec |     7 min 35 sec |
-| write_parquet   |     64    |    4 min 25 sec |    8 min 19 sec |    18 min 57 sec |     7 min 37 sec |
-| write_deltalake |     64    |    4 min 45 sec |    8 min 43 sec |    19 min 26 sec |     7 min 46 sec |
-| write_parquet   |    100    |    4 min 37 sec |    8 min 40 sec |    19 min 22 sec |     7 min 50 sec |
-| write_deltalake |    100    |    4 min 48 sec |    8 min 57 sec |     20 min 1 sec |     7 min 53 sec |
-| write_parquet   |    1000   |    5 min 32 sec |    9 min 49 sec |    22 min 41 sec |     8 min 46 sec |
-| write_deltalake |    1000   |    5 min 38 sec |    9 min 55 sec |    22 min 32 sec |     8 min 42 sec |
+| Pipeline        | 8 cores | 16 cores | 32 cores | 64 cores | 128 cores |
+|:----------------|--------:|---------:|---------:|---------:|----------:|
+| NER             |   03:52 |    02:01 |    01:13 |    00:38 |     00:27 |
+| 2 NER           |   04:46 |    03:48 |    02:07 |    01:08 |     00:37 |
+| 4 NER           |   10:35 |    08:07 |    04:13 |    02:15 |     01:10 |
+| NER + RE        |   03:54 |    03:08 |    01:36 |    00:56 |     00:29 |
+| ZeroShot Medium |   99:59 |    68:49 |    35:35 |    12:24 |     08:18 |
+| FlashBERT v4    |   37:55 |    19:02 |    10:31 |    04:48 |     02:34 |
 
-
-
-- 8 Cores setup:
-  - Driver: Standard_D4s_v3, 4 core, 16 GB memory
-  - Worker: Standard_D4s_v3, 4 core, 16 GB memory, total worker number: 2
-  - Input Data Count: 1000
-
-{:.table-model-big}
-| action          | partition |  NER<br>timing  | 2_NER<br>timing |  4_NER<br>timing | NER+RE<br>timing |
-|-----------------|----------:|----------------:|----------------:|-----------------:|-----------------:|
-| write_parquet   |     4     |    3 min 28 sec |     6 min 9 sec |    13 min 46 sec |     5 min 32 sec |
-| write_deltalake |     4     |    3 min 19 sec |    6 min 18 sec |    14 min 12 sec |     5 min 34 sec |
-| write_parquet   |     8     |    2 min 58 sec |    4 min 56 sec |    11 min 31 sec |     4 min 37 sec |
-| write_deltalake |     8     |    2 min 38 sec |    5 min 11 sec |    11 min 50 sec |     4 min 41 sec |
-| write_parquet   |     16    |    2 min 43 sec |    5 min 12 sec |    11 min 27 sec |     4 min 35 sec |
-| write_deltalake |     16    |    2 min 53 sec |     5 min 5 sec |    11 min 46 sec |     4 min 41 sec |
-| write_parquet   |     32    |    2 min 42 sec |    4 min 55 sec |    11 min 15 sec |     4 min 25 sec |
-| write_deltalake |     32    |    2 min 45 sec |    5 min 14 sec |    11 min 41 sec |     4 min 41 sec |
-| write_parquet   |     64    |    2 min 39 sec |     5 min 7 sec |    11 min 22 sec |     4 min 29 sec |
-| write_deltalake |     64    |    2 min 45 sec |    5 min 11 sec |    11 min 31 sec |     4 min 30 sec |
-| write_parquet   |    100    |    2 min 41 sec |     5 min 0 sec |    11 min 26 sec |     4 min 37 sec |
-| write_deltalake |    100    |    2 min 42 sec |     5 min 0 sec |    11 min 43 sec |     4 min 48 sec |
-| write_parquet   |    1000   |    3 min 10 sec |    5 min 36 sec |     13 min 3 sec |     5 min 10 sec |
-| write_deltalake |    1000   |    3 min 20 sec |    5 min 44 sec |    12 min 55 sec |     5 min 14 sec |
-
-
-- 16 Cores setup:
-  - Driver: Standard_D4s_v3, 4 core, 16 GB memory
-  - Worker: Standard_D4s_v3, 4 core, 16 GB memory, total worker number: 4
-  - Input Data Count: 1000
-
-{:.table-model-big}
-| action          | partition |  NER<br>timing  | 2_NER<br>timing |  4_NER<br>timing | NER+RE<br>timing |
-|-----------------|----------:|----------------:|----------------:|-----------------:|-----------------:|
-| write_parquet   |     4     |    3 min 13 sec |    5 min 35 sec |     12 min 8 sec |     4 min 57 sec |
-| write_deltalake |     4     |    3 min 26 sec |     6 min 8 sec |    12 min 46 sec |     5 min 12 sec |
-| write_parquet   |     8     |    1 min 55 sec |    3 min 35 sec |     8 min 19 sec |      3 min 8 sec |
-| write_deltalake |     8     |     2 min 3 sec |     4 min 9 sec |     8 min 35 sec |     3 min 15 sec |
-| write_parquet   |     16    |    1 min 36 sec |    3 min 11 sec |     7 min 14 sec |     2 min 35 sec |
-| write_deltalake |     16    |    1 min 41 sec |     3 min 2 sec |     6 min 58 sec |     2 min 39 sec |
-| write_parquet   |     32    |    1 min 42 sec |    3 min 16 sec |     7 min 22 sec |     2 min 41 sec |
-| write_deltalake |     32    |    1 min 42 sec |    3 min 13 sec |     7 min 14 sec |     2 min 38 sec |
-| write_parquet   |     64    |    1 min 24 sec |    2 min 32 sec |     5 min 57 sec |     2 min 22 sec |
-| write_deltalake |     64    |    1 min 21 sec |    2 min 42 sec |     5 min 43 sec |     2 min 25 sec |
-| write_parquet   |    100    |    1 min 24 sec |    2 min 39 sec |     5 min 59 sec |     2 min 16 sec |
-| write_deltalake |    100    |    1 min 28 sec |    2 min 56 sec |     5 min 48 sec |     2 min 43 sec |
-| write_parquet   |    1000   |    1 min 41 sec |    2 min 44 sec |     6 min 12 sec |     2 min 27 sec |
-| write_deltalake |    1000   |    1 min 40 sec |    2 min 53 sec |     6 min 18 sec |     2 min 34 sec |
-
-- 32 Cores setup:
-  - Driver: Standard_D4s_v3, 4 core, 16 GB memory
-  - Worker: Standard_D4s_v3, 4 core, 16 GB memory, total worker number: 8
-  - Input Data Count: 1000
-
-{:.table-model-big}
-| action          | partition |  NER<br>timing  | 2_NER<br>timing |  4_NER<br>timing | NER+RE<br>timing |
-|-----------------|----------:|----------------:|----------------:|-----------------:|-----------------:|
-| write_parquet   |     4     |    3 min 24 sec |    5 min 24 sec |    16 min 50 sec |     8 min 17 sec |
-| write_deltalake |     4     |     3 min 5 sec |    4 min 15 sec |     12 min 7 sec |     4 min 45 sec |
-| write_parquet   |     8     |    1 min 47 sec |    2 min 57 sec |     6 min 19 sec |     2 min 42 sec |
-| write_deltalake |     8     |    1 min 32 sec |    2 min 52 sec |     6 min 12 sec |     2 min 32 sec |
-| write_parquet   |     16    |     1 min 0 sec |    1 min 57 sec |     4 min 23 sec |     1 min 38 sec |
-| write_deltalake |     16    |     1 min 4 sec |    1 min 55 sec |     4 min 18 sec |     1 min 40 sec |
-| write_parquet   |     32    |          49 sec |    1 min 42 sec |     3 min 32 sec |     1 min 21 sec |
-| write_deltalake |     32    |          54 sec |    1 min 36 sec |     3 min 41 sec |     1 min 45 sec |
-| write_parquet   |     64    |    1 min 13 sec |    1 min 45 sec |     3 min 42 sec |     1 min 28 sec |
-| write_deltalake |     64    |          53 sec |    1 min 30 sec |     3 min 29 sec |     1 min 39 sec |
-| write_parquet   |    100    |     1 min 4 sec |    1 min 27 sec |     3 min 23 sec |     1 min 23 sec |
-| write_deltalake |    100    |          46 sec |    1 min 22 sec |     3 min 27 sec |     1 min 22 sec |
-| write_parquet   |    1000   |          54 sec |    1 min 31 sec |     3 min 18 sec |     1 min 20 sec |
-| write_deltalake |    1000   |          57 sec |    1 min 30 sec |     3 min 20 sec |     1 min 20 sec |
-
-
-- 64 Cores setup:
-  - Driver: Standard_D4s_v3, 4 core, 16 GB memory
-  - Worker: Standard_D4s_v2, 8 core, 28 GB memory, total worker number: 8
-  - Input Data Count: 1000
-
-{:.table-model-big}
-| action          | partition |  NER<br>timing  | 2_NER<br>timing | 4_NER<br>timing | NER+RE<br>timing |
-|-----------------| ---------:|----------------:|----------------:|----------------:|-----------------:|
-| write_parquet   |     4     | 1 min 36 sec    | 3 min 1 sec     | 6 min 32 sec    |  3 min 12 sec    |
-| write_deltalake |     4     | 1 min 38 sec    | 3 min 2 sec     | 6 min 30 sec    |  3 min 18 sec    |
-| write_parquet   |     8     | 48 sec          | 1 min 32 sec    | 3 min 21 sec    |  1 min 38 sec    |
-| write_deltalake |     8     | 51 sec          | 1 min 36 sec    | 3 min 26 sec    |  1 min 43 sec    |
-| write_parquet   |     16    | 28 sec          | 1 min 16 sec    |  2 min 2 sec    |  56 sec          |
-| write_deltalake |     16    | 31 sec          | 57 sec          |  2 min 2 sec    |  58 sec          |
-| write_parquet   |     32    | 20 sec          | 39 sec          | 1 min 22 sec    |  50 sec          |
-| write_deltalake |     32    | 22 sec          | 41 sec          | 1 min 45 sec    |  35 sec          |
-| write_parquet   |     64    | 17 sec          | 31 sec          |  1 min 8 sec    |  27 sec          |
-| write_deltalake |     64    | 17 sec          | 32 sec          | 1 min 11 sec    |  29 sec          |
-| write_parquet   |    100    | 18 sec          | 33 sec          | 1 min 13 sec    |  30 sec          |
-| write_deltalake |    100    | 20 sec          | 33 sec          | 1 min 32 sec    |  32 sec          |
-| write_parquet   |    1000   | 22 sec          | 36 sec          | 1 min 12 sec    |  31 sec          |
-| write_deltalake |    1000   | 23 sec          | 34 sec          | 1 min 33 sec    |  52 sec          |
+Compare times across worker counts within each row. The pipelines extract different types of entities and produce different outputs.
 
 </div><div class="h3-box" markdown="1">
 
