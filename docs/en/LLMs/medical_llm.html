@@ -676,7 +676,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p>John Snow Labs’ Medical Large Language Models advance Healthcare AI by pairing frontier-level accuracy on medical LLM benchmarks with a footprint small enough to deploy privately. This advances what’s achievable across real-world use cases including clinical assessment, medical question answering, biomedical research synthesis, and diagnostic decision support.</p>
 
-  <p>What makes this release special is how strongly the models perform relative to their compute footprint. <strong>Medical LLM Medium</strong> ranks first overall (90.37), ahead of Gemini 4 Neon (89.79), Claude Opus 5.5 (88.96) and GPT-6.2 Sol (86.59). It posts the highest MedHELM mean score (84.62), comes within 0.16 points of the top OpenMed score, and answers 1 million benchmark questions for about $145, which is 12 to 114 times less than the frontier models. <strong>Medical LLM Small</strong> scores 78.78 on MedHELM, ahead of GPT-6.2 Sol (77.61), and 92.83 on OpenMed. It beats all three frontier models on four clinical-note tasks and answers 1 million benchmark questions for about $64, which makes it practical for everyday use in hospitals and clinics where cost, speed, and privacy matter.</p>
+  <p>What makes this release special is how strongly the models perform relative to their compute footprint. <strong>Medical LLM Medium</strong> ranks first overall (90.66), ahead of Gemini 4 Neon (89.79), Claude Opus 5.5 (88.96) and GPT-6.2 Sol (86.59). It posts the highest MedHELM mean score (85.19), comes within 0.16 points of the top OpenMed score, and answers 1 million benchmark questions for about $145, which is 12 to 114 times less than the frontier models. <strong>Medical LLM Small</strong> scores 79.43 on MedHELM, ahead of GPT-6.2 Sol (77.61), and 92.83 on OpenMed. It beats all three frontier models on four clinical-note tasks and answers 1 million benchmark questions for about $64, which makes it practical for everyday use in hospitals and clinics where cost, speed, and privacy matter.</p>
 
   <h3 id="overall-scores">Overall Scores</h3>
 
@@ -694,15 +694,15 @@ function wrapWordInSpan(data, wordToWrap) {
     <tbody>
       <tr>
         <td><strong>Medical LLM Medium</strong></td>
-        <td><strong>84.62</strong></td>
+        <td><strong>85.19</strong></td>
         <td>96.13</td>
-        <td><strong>90.37</strong></td>
+        <td><strong>90.66</strong></td>
       </tr>
       <tr>
         <td><strong>Medical LLM Small</strong></td>
-        <td>78.78</td>
+        <td>79.43</td>
         <td>92.83</td>
-        <td>85.81</td>
+        <td>86.13</td>
       </tr>
       <tr>
         <td>GPT-6.2 Sol</td>
@@ -834,8 +834,8 @@ function wrapWordInSpan(data, wordToWrap) {
     <tbody>
       <tr>
         <td><strong>Mean score</strong></td>
-        <td><strong>84.62</strong></td>
-        <td>78.78</td>
+        <td><strong>85.19</strong></td>
+        <td>79.43</td>
         <td>77.61</td>
         <td>81.64</td>
         <td>83.86</td>
@@ -906,16 +906,16 @@ function wrapWordInSpan(data, wordToWrap) {
       </tr>
       <tr>
         <td>MedEC</td>
-        <td>71</td>
-        <td>60</td>
+        <td>75</td>
+        <td>67</td>
         <td>73</td>
         <td>67</td>
         <td><strong>80</strong></td>
       </tr>
       <tr>
         <td>EHRSQL</td>
-        <td>80.8</td>
-        <td>67</td>
+        <td>86.5</td>
+        <td>71</td>
         <td>32.3</td>
         <td>81.8</td>
         <td><strong>87.9</strong></td>
@@ -1127,7 +1127,7 @@ function wrapWordInSpan(data, wordToWrap) {
 
   <p><img src="/en/LLMs/images/llm_pareto.png" alt="Medical LLMs: score against cost" /></p>
 
-  <p>Medical LLM Medium has the highest average score of all the models, at 19 to 38 times lower cost per token than the frontier models. Medical LLM Small has the lowest cost per token, with an average score within 0.8 points of GPT-6.2 Sol.</p>
+  <p>Medical LLM Medium has the highest average score of all the models, at 19 to 38 times lower cost per token than the frontier models. Medical LLM Small has the lowest cost per token, with an average score within 0.5 points of GPT-6.2 Sol.</p>
 
   <h4 id="cost-projection-by-processing-volume">Cost Projection by Processing Volume</h4>
 
